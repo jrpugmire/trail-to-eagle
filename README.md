@@ -1,7 +1,7 @@
-# Trail to Eagle Night — Troop 527
+# Trail to Eagle — Troop 527
 
-A one-page, unofficial planning guide for Star and Life Scouts working toward Eagle
-(Troop 527, Silver Sage District, Crossroads of the West Council).
+A one-page, unofficial guide for any Star or Life Scout working toward Eagle, used year-round
+as each Scout needs it (Troop 527, Silver Sage District, Crossroads of the West Council).
 
 Live site: https://jrpugmire.github.io/trail-to-eagle/
 
