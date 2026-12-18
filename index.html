@@ -256,8 +256,6 @@
         <summary>What counts as "active"? <span class="lab off">Official</span></summary>
         <p>The <em>Guide to Advancement</em> (4.2.3.1) uses three tests: you are registered; you are in good standing (not dismissed or suspended for discipline); and you meet your troop's reasonable expectations, or a lower level of activity is explained by other positive activities or noteworthy circumstances. Ask your Scoutmaster what the troop's expectations are.</p>
       </details>
-      <h3>Other milestones</h3>
-      <label class="check"><input type="checkbox" data-bind="dash.appSent"><span>Eagle application turned in</span></label>
     </div>
     <div>
       <p class="muted" style="margin:0">Overall progress</p>
@@ -583,7 +581,7 @@
 
 <section id="workflow">
   <h2>From idea to Eagle: the workflow</h2>
-  <p>Click a step to see what happens, who signs, and what's official. Steps turn green as you fill in your project planner and dashboard.</p>
+  <p>Click a step to see what happens, who signs, and what's official. Each step turns green when you mark it done: steps 1–6 in the project planner, step 7 in the final packet, and step 8 in the board of review section. Click a step and it tells you exactly which box to fill in.</p>
   <ol class="wf" id="wfSteps"></ol>
   <div class="wfdetail" id="wfDetail" aria-live="polite"></div>
 
@@ -638,7 +636,7 @@
       <input type="text" id="pjBen" data-bind="proj.benef" autocomplete="off">
       <label class="field" for="pjBenRole">Contact's role (for example, parks director)</label>
       <input type="text" id="pjBenRole" data-bind="proj.benefRole" autocomplete="off">
-      <label class="check"><input type="checkbox" data-bind="proj.benefAgreed"><span>The beneficiary has said they want this project</span></label>
+      <label class="check" id="benefBox"><input type="checkbox" data-bind="proj.benefAgreed"><span>The beneficiary has said they want this project</span></label>
       <label class="field" for="pjSuccess">How will you know it worked?</label>
       <textarea id="pjSuccess" data-bind="proj.success"></textarea>
       <label class="field" for="pjWhy">Why this project matters to me</label>
@@ -739,7 +737,7 @@
     <div><label class="field" for="pjInB">Input from my beneficiary on the plan</label><textarea id="pjInB" data-bind="proj.inBenef"></textarea></div>
     <div><label class="field" for="pjInS">Input from my Scoutmaster on the plan</label><textarea id="pjInS" data-bind="proj.inSM"></textarea></div>
   </div>
-  <label class="check"><input type="checkbox" data-bind="proj.planDone"><span><strong>My project plan is written in the workbook and approved by the beneficiary and Scoutmaster</strong> <small>Required before any work begins <span class="lab off">Official</span></small></span></label>
+  <label class="check" id="planDoneBox"><input type="checkbox" data-bind="proj.planDone"><span><strong>My project plan is written in the workbook and approved by the beneficiary and Scoutmaster</strong> <small>Required before any work begins <span class="lab off">Official</span></small></span></label>
 
   <h3 id="pl-do">7. Carrying it out and the final report</h3>
   <div class="howto"><ol>
@@ -760,10 +758,10 @@
   <textarea id="pjChanges" data-bind="proj.changes"></textarea>
   <label class="field" for="pjLearned">What I learned about leading</label>
   <textarea id="pjLearned" data-bind="proj.learned"></textarea>
-  <label class="check"><input type="checkbox" data-bind="proj.execDone"><span><strong>Project work is finished</strong></span></label>
+  <label class="check" id="execDoneBox"><input type="checkbox" data-bind="proj.execDone"><span><strong>Project work is finished</strong></span></label>
   <label class="field" for="pjRepDate">Date I signed and dated my report</label>
   <input type="date" id="pjRepDate" data-bind="proj.reportDate" style="max-width:14rem">
-  <label class="check"><input type="checkbox" data-bind="proj.reportSigned"><span><strong>Final report finished, signed, and dated by me</strong> <small>Before my 18th birthday; the same date goes on page 2 of the Eagle application. The beneficiary and Scoutmaster also sign (their signatures may come after 18). <span class="lab off">Official</span></small></span></label>
+  <label class="check" id="reportBox"><input type="checkbox" data-bind="proj.reportSigned"><span><strong>Final report finished, signed, and dated by me</strong> <small>Before my 18th birthday; the same date goes on page 2 of the Eagle application. The beneficiary and Scoutmaster also sign (their signatures may come after 18). <span class="lab off">Official</span></small></span></label>
 
   <h3>Planning exercise <span class="lab sug">Suggested</span></h3>
   <p>Trade planners with a partner. Each of you writes down the three things most likely to go wrong in the other's project and one way to prevent each. Then trade back and add the best ones to your hazards and backup plans.</p>
@@ -819,6 +817,7 @@
   <p class="fillhead">Fill in</p>
   <p class="stat" id="packetCount">0 / 0</p>
   <div id="packetList"></div>
+  <label class="check" id="appSentBox"><input type="checkbox" data-bind="dash.appSent"><span><strong>Eagle application turned in for council verification</strong> <small>Marks workflow step 7 done</small></span></label>
   <h3>Personal statement</h3>
   <p>The application asks for a statement of your ambitions and purpose in life, plus your leadership roles and honors. <span class="lab off">Official</span> Roughly one page works well, though that isn't an official length. <span class="lab sug">Suggested</span> Think about school, career, values, service, and how you plan to keep giving back.</p>
   <label class="field" for="kStmt">Draft: my ambitions and purpose in life</label>
@@ -864,7 +863,7 @@
     <div><label class="field" for="dBoardDate">Board date</label><input type="date" id="dBoardDate" data-bind="dash.boardDate"></div>
     <div><label class="field" for="dBoardNotes">Stories and examples I want to remember</label><textarea id="dBoardNotes" data-bind="dash.boardNotes"></textarea></div>
   </div>
-  <label class="check"><input type="checkbox" data-bind="dash.board"><span><strong>Board of review passed</strong> <small>Requirement 7</small></span></label>
+  <label class="check" id="boardBox"><input type="checkbox" data-bind="dash.board"><span><strong>Board of review passed</strong> <small>Requirement 7</small></span></label>
 </section>
 
 <section id="myths">
@@ -1235,21 +1234,21 @@
 
   /* ---------- Workflow ---------- */
   var WF = [
-    { t: "Idea and need", who: "You", lab: "sug", go: ["#pl-idea", "Fill in planner step 1"], done: function () { return !!(S.proj.idea && S.proj.need); },
+    { t: "Idea and need", who: "You", lab: "sug", go: ["#pl-idea", "Fill in planner step 1"], mark: ["#pl-idea", "In planner step 1, fill in \"Project idea, in one sentence\" and \"What need does it meet\"."], done: function () { return !!(S.proj.idea && S.proj.need); },
       d: "Find a real need before you pick a project. Talk to organizations, look around your community, and write the need in one or two sentences." },
-    { t: "Beneficiary", who: "You and the beneficiary", lab: "off", go: ["#pl-idea", "Record the beneficiary in planner step 1"], done: function () { return !!(S.proj.benef && S.proj.benefAgreed); },
+    { t: "Beneficiary", who: "You and the beneficiary", lab: "off", go: ["#pl-idea", "Record the beneficiary in planner step 1"], mark: ["#benefBox", "In planner step 1, enter the beneficiary organization and check \"The beneficiary has said they want this project\"."], done: function () { return !!(S.proj.benef && S.proj.benefAgreed); },
       d: "The beneficiary must be a school, religious group, or community organization, not Scouting America or a business. Meet with them and confirm they want the project." },
-    { t: "Proposal approved", who: "Beneficiary, Scoutmaster, unit committee representative, council Eagle coordinator", lab: "off", go: ["#pl-proposal", "Draft the proposal in planner step 4, then record approvals in step 5"], done: function () { return approvalsDone() === 4; },
+    { t: "Proposal approved", who: "Beneficiary, Scoutmaster, unit committee representative, council Eagle coordinator", lab: "off", go: ["#pl-proposal", "Draft the proposal in planner step 4, then record approvals in step 5"], mark: ["#pl-approve", "In planner step 5, enter the date each of the four approvers signed your proposal."], done: function () { return approvalsDone() === 4; },
       d: "Write the proposal yourself in the current workbook, filling it in front to back, then get all four signatures. In Crossroads of the West, the council Eagle coordinator for Silver Sage District gives the council approval. Don't start any project work before this." },
-    { t: "Project plan", who: "You write it; beneficiary and Scoutmaster approve it", lab: "off", go: ["#pl-plan", "Fill in planner step 6"], done: function () { return !!S.proj.planDone; },
+    { t: "Project plan", who: "You write it; beneficiary and Scoutmaster approve it", lab: "off", go: ["#pl-plan", "Fill in planner step 6"], mark: ["#planDoneBox", "At the end of planner step 6, check \"My project plan is written in the workbook and approved by the beneficiary and Scoutmaster\"."], done: function () { return !!S.proj.planDone; },
       d: "Work out materials, volunteers, schedule, budget, permits, and safety in the workbook's plan section. Under the 2026 workbook (and for every Scout from January 1, 2027), the beneficiary and Scoutmaster must approve the plan before work begins. If you'll fundraise, get the fundraising application (Appendix D) approved first." },
-    { t: "Do the project", who: "You lead; volunteers help; at least two registered adults 21+ present", lab: "off", go: ["#pl-do", "Log hours and changes in planner step 7"], done: function () { return !!S.proj.execDone; },
+    { t: "Do the project", who: "You lead; volunteers help; at least two registered adults 21+ present", lab: "off", go: ["#pl-do", "Log hours and changes in planner step 7"], mark: ["#execDoneBox", "In planner step 7, check \"Project work is finished\"."], done: function () { return !!S.proj.execDone; },
       d: "Lead the work. Delegate jobs, keep everyone safe, keep a sign-in sheet, and take photos. At least two registered adults, age 21 or older, must be at every work session. Adapt when things change and write down what changed." },
-    { t: "Final report", who: "You sign and date it; beneficiary and Scoutmaster sign", lab: "off", go: ["#pl-do", "Record your report date in planner step 7"], done: reportDone,
+    { t: "Final report", who: "You sign and date it; beneficiary and Scoutmaster sign", lab: "off", go: ["#pl-do", "Record your report date in planner step 7"], mark: ["#reportBox", "In planner step 7, enter \"Date I signed and dated my report\" or check \"Final report finished, signed, and dated by me\"."], done: reportDone,
       d: "Write the report in the workbook: what happened, what changed, what you learned, and the hours. The project is complete when you finish, sign, and date the report, which must happen before your 18th birthday. Put that same date on page 2 of the Eagle application. The beneficiary's and Scoutmaster's signatures may come after you turn 18." },
-    { t: "Eagle application", who: "You, your unit advancement coordinator, the council office", lab: "loc", go: ["#packet", "Open the final packet checklist"], done: function () { return !!S.dash.appSent; },
+    { t: "Eagle application", who: "You, your unit advancement coordinator, the council office", lab: "loc", go: ["#packet", "Open the final packet checklist"], mark: ["#appSentBox", "In the final packet section, check \"Eagle application turned in for council verification\"."], done: function () { return !!S.dash.appSent; },
       d: "Crossroads of the West: fill in the whole application, including references. Your unit advancement coordinator helps assemble the packet and submits the application to the council office for verification, in person or by email. Then the workbook, application, verification, reference letters, and your statement go to your district's council advancement vice chair." },
-    { t: "Board of review", who: "A council advancement committee member schedules it; 3–6 adults, all 21+", lab: "off", go: ["#board", "Prepare for the board of review"], done: function () { return !!S.dash.board; },
+    { t: "Board of review", who: "A council advancement committee member schedules it; 3–6 adults, all 21+", lab: "off", go: ["#board", "Prepare for the board of review"], mark: ["#boardBox", "In the board of review section, check \"Board of review passed\"."], done: function () { return !!S.dash.board; },
       d: "A conversation about your experience, growth, and readiness, usually 30 to 45 minutes. It's held only after the council verifies your application, and it can't be postponed because references didn't respond. It may be held up to 24 months after your 18th birthday. Your unit leader may sit in only to observe. Parents and guardians shouldn't attend the board itself; if they insist after being counseled, they may observe (Guide to Advancement 8.0.1.0)." }
   ];
   var wfSel = -1;
@@ -1275,7 +1274,12 @@
     d.appendChild(el("p", null, s.d));
     if (s.go) { var gp = el("p"); gp.appendChild(el("a", { href: s.go[0], "class": "go" }, s.go[1] + " →")); d.appendChild(gp); }
     var who = el("p", { "class": "muted" }); who.textContent = "Who's involved: " + s.who; d.appendChild(who);
-    d.appendChild(el("p", { "class": s.done() ? "alert ok" : "alert warn" }, s.done() ? "Marked done in your planner or dashboard." : "Not marked done yet."));
+    var st = el("p", { "class": s.done() ? "alert ok" : "alert warn" });
+    if (s.done()) st.textContent = "Done. ";
+    else st.appendChild(el("strong", null, "Not done yet. To mark it done: "));
+    st.appendChild(document.createTextNode(s.done() ? "You marked this in the page. " : s.mark[1] + " "));
+    st.appendChild(el("a", { href: s.mark[0], "class": "go" }, s.done() ? "Go there →" : "Take me there →"));
+    d.appendChild(st);
   }
 
   /* ---------- Dashboard ---------- */
