@@ -181,7 +181,7 @@
   <div class="legend">
     <span><span class="lab off">Official</span>A Scouting America requirement or rule. Check the source when in doubt.</span>
     <span><span class="lab sug">Suggested</span>Planning advice from this page. Not a requirement.</span>
-    <span><span class="lab loc">Check locally</span>Varies by council or district. Ask your district Eagle contact.</span>
+    <span><span class="lab loc">Crossroads council</span>How Crossroads of the West Council and Silver Sage District do it, from the council's Eagle page.</span>
   </div>
   <p class="muted">Sections with a green top edge are yours to fill in. What you type stays in this browser on this device. Use <strong>Export</strong> to back it up or move it to another device.</p>
 </section>
@@ -360,7 +360,7 @@
       <li><strong>AI.</strong> The workbook and its Appendix C cover AI use. Talk with your leaders at the very start about whether and how you'll use AI, and disclose any AI use.</li>
       <li><strong>Safety.</strong> At least two registered adults, age 21 or older, must be present at every work session. Attach copies of any permits to your plan.</li>
     </ul>
-    <strong>Crossroads of the West:</strong> fill in the workbook in order, front to back, and don't begin the project until every required approval signature is in. <span class="lab loc">Council procedure</span>
+    <strong>Crossroads of the West:</strong> fill in the workbook in order, front to back, and don't begin the project until every required approval signature is in. <span class="lab loc">Crossroads council</span>
   </div>
   <p>Approvers are there to help you succeed. Nobody (troop, district, or council) may add requirements, such as a minimum number of hours.</p>
 </section>
@@ -441,7 +441,7 @@
       <div id="fundRow" class="grid"><div><label class="field" for="apF">Fundraising application approved</label><input type="date" id="apF" data-bind="proj.apFund"></div></div>
     </div>
   </div>
-  <h4>Safety <span class="lab loc">Check the Guide to Safe Scouting</span></h4>
+  <h4>Safety <span class="lab off">Official: Guide to Safe Scouting</span></h4>
   <div id="safetyList"></div>
   <label class="field" for="pjHaz">Hazards and how you'll handle them</label>
   <textarea id="pjHaz" data-bind="proj.hazards"></textarea>
@@ -499,7 +499,7 @@
   <ul>
     <li>Three to six board members, all at least 21. Eagle boards usually run 30 to 45 minutes.</li>
     <li>It's held only after the council verifies your application. In Crossroads of the West, a council advancement committee member schedules and runs it.</li>
-    <li><strong>Who's in the room:</strong> parents and guardians shouldn't attend the board in any capacity. If they insist after being counseled, they must be allowed to observe. Your unit leader may stay, but only to observe, not to take part (<em>Guide to Advancement</em> 8.0.1.0). <span class="lab off">Official</span> Crossroads of the West encourages your unit leader and parents to come with you, for support before and after. <span class="lab loc">Council procedure</span></li>
+    <li><strong>Who's in the room:</strong> parents and guardians shouldn't attend the board in any capacity. If they insist after being counseled, they must be allowed to observe. Your unit leader may stay, but only to observe, not to take part (<em>Guide to Advancement</em> 8.0.1.0). <span class="lab off">Official</span> Crossroads of the West encourages your unit leader and parents to come with you, for support before and after. <span class="lab loc">Crossroads council</span></li>
   </ul>
   <h3>Practice questions <span class="lab sug">Suggested</span></h3>
   <p class="muted">These are practice questions, not an official list. Answer honestly in your own words; don't memorize scripts.</p>
@@ -516,14 +516,14 @@
 </section>
 
 <section id="packet" class="mine">
-  <h2>Final Eagle packet <span class="lab loc">Crossroads of the West procedure</span></h2>
+  <h2>Final Eagle packet <span class="lab loc">Crossroads council</span></h2>
   <p>This follows the council's <a href="https://www.utahscouts.org/eagle" target="_blank" rel="noopener">Eagle Scout Resources</a> page (read December 2026). Your unit advancement coordinator helps you assemble it.</p>
   <p class="stat" id="packetCount">0 / 0</p>
   <div id="packetList"></div>
   <h3>Personal statement</h3>
   <p>The application asks for a statement of your ambitions and purpose in life, plus your leadership roles and honors. <span class="lab off">Official</span> Roughly one page works well, though that isn't an official length. <span class="lab sug">Suggested</span> Think about school, career, values, service, and how you plan to keep giving back.</p>
   <h3>References</h3>
-  <p>Ask the references on your application to write letters about how you live the Scout Oath and Law. Crossroads of the West prefers letters: give each reference a stamped envelope addressed to your district's council advancement vice chair, with your name on the back. You may help deliver them. The vice chair follows up with references, and your board of review won't be delayed if a letter never arrives (<em>Guide to Advancement</em> 9.0.1.7). <span class="lab loc">Council procedure</span></p>
+  <p>Ask the references on your application to write letters about how you live the Scout Oath and Law. Crossroads of the West prefers letters: give each reference a stamped envelope addressed to your district's council advancement vice chair, with your name on the back. You may help deliver them. The vice chair follows up with references, and your board of review won't be delayed if a letter never arrives (<em>Guide to Advancement</em> 9.0.1.7). <span class="lab loc">Crossroads council</span></p>
 </section>
 
 <section id="plan" class="mine">
@@ -910,7 +910,7 @@
     });
     var s = WF[wfSel], d = $("wfDetail"); d.innerHTML = "";
     var h = el("h3", null, "Step " + (wfSel + 1) + ": " + s.t);
-    var labText = { off: "Official", sug: "Suggested", loc: "Check locally" };
+    var labText = { off: "Official", sug: "Suggested", loc: "Crossroads council" };
     h.appendChild(el("span", { "class": "lab " + s.lab }, labText[s.lab]));
     d.appendChild(h);
     d.appendChild(el("p", null, s.d));
