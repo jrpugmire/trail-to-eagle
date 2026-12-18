@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trail to Eagle Night</title>
+<meta name="description" content="An unofficial planning guide for Star and Life Scouts working toward the Eagle rank.">
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --ink: #1f2a24; --muted: #5b675f;
+    --accent: #2f6b4f; --accent-soft: #e3efe8; --warn: #8a5a00; --warn-soft: #fff4dc;
+    --bad: #a23b2a; --bad-soft: #fbe6e2; --line: #dcdcd4; --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header.hero { background: var(--accent); color: #fff; padding: 2.5rem 1rem 2rem; }
+  header.hero .wrap { max-width: 960px; margin: 0 auto; }
+  header.hero h1 { margin: 0 0 .4rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  header.hero p { margin: 0; max-width: 46rem; opacity: .92; }
+  .badge-unofficial { display: inline-block; margin-top: 1rem; font-size: .8rem; background: rgba(255,255,255,.15); padding: .25rem .6rem; border-radius: 99px; }
+  nav.toc { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); overflow-x: auto; white-space: nowrap; }
+  nav.toc .wrap { max-width: 960px; margin: 0 auto; padding: 0 .5rem; }
+  nav.toc a { display: inline-block; padding: .8rem .6rem; color: var(--muted); text-decoration: none; font-size: .9rem; }
+  nav.toc a:hover { color: var(--accent); }
+  main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.2rem; margin: 1.2rem 0; }
+  h2 { margin: 0 0 .8rem; font-size: 1.45rem; color: var(--accent); }
+  h3 { margin: 1.4rem 0 .5rem; font-size: 1.1rem; }
+  p, li { max-width: 70ch; }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: .6rem 0 1rem; font-size: .95rem; }
+  th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--accent-soft); font-weight: 600; }
+  .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .8rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1rem 0; }
+  .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .tile { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; background: #fbfbf8; }
+  .tile h4 { margin: 0 0 .3rem; font-size: 1rem; }
+  .tile p { margin: 0; font-size: .93rem; color: var(--muted); }
+  .big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; text-align: center; }
+  .big3 div { background: var(--accent); color: #fff; border-radius: var(--radius); padding: 1rem .5rem; }
+  .big3 strong { display: block; font-size: 1.3rem; }
+  button, .btn { font: inherit; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: .5rem .95rem; border-radius: 8px; }
+  button.ghost { background: #fff; color: var(--accent); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+  .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; }
+  .check { display: flex; gap: .55rem; align-items: flex-start; padding: .35rem 0; }
+  .check input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+  .check small { color: var(--muted); display: block; }
+  .meter { height: 14px; background: #ebebe4; border-radius: 99px; overflow: hidden; }
+  .meter > span { display: block; height: 100%; background: var(--accent); width: 0; transition: width .25s; }
+  .stat { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+  .two { display: grid; gap: 1.2rem; grid-template-columns: 1fr 1fr; }
+  label.field { display: block; font-weight: 600; font-size: .92rem; margin: .5rem 0 .2rem; }
+  input[type=text], input[type=date], input[type=number], select { font: inherit; padding: .45rem .55rem; border: 1px solid #bfc4bc; border-radius: 6px; width: 100%; background: #fff; }
+  .scenario { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; margin: .7rem 0; }
+  .scenario .q { font-weight: 600; margin-bottom: .5rem; }
+  .scenario .fb { margin-top: .6rem; padding: .6rem .8rem; border-radius: 8px; display: none; }
+  .scenario.right .fb { display: block; background: var(--accent-soft); }
+  .scenario.wrong .fb { display: block; background: var(--bad-soft); }
+  .flash { border: 2px dashed var(--accent); border-radius: var(--radius); padding: 1.4rem; text-align: center; font-size: 1.2rem; min-height: 6rem; display: flex; align-items: center; justify-content: center; margin: .6rem 0; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .timeline { list-style: none; padding: 0; margin: .6rem 0; border-left: 3px solid var(--accent); }
+  .timeline li { position: relative; padding: .3rem 0 .9rem 1.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: -9px; top: .55rem; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+  .timeline .when { font-weight: 700; color: var(--accent); display: block; }
+  .tag { display: inline-block; font-size: .75rem; padding: .05rem .45rem; border-radius: 99px; margin-left: .3rem; background: var(--accent-soft); color: var(--accent); vertical-align: middle; }
+  .tag.proj { background: #e6eefb; color: #2b4f8a; }
+  .tag.app { background: var(--warn-soft); color: var(--warn); }
+  .alert { padding: .6rem .8rem; border-radius: 8px; margin: .5rem 0; }
+  .alert.bad { background: var(--bad-soft); color: var(--bad); }
+  .alert.ok { background: var(--accent-soft); color: var(--accent); }
+  footer { max-width: 960px; margin: 0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size: .85rem; }
+  @media (max-width: 700px) { .two, .big3 { grid-template-columns: 1fr; } section { padding: 1.1rem; } }
+  @media print {
+    nav.toc, button, .no-print { display: none !important; }
+    body { background: #fff; } section { border: none; padding: 0; page-break-inside: avoid; }
+    header.hero { background: #fff; color: #000; padding: 0 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Trail to Eagle Night</h1>
+    <p>A working night for Star and Life Scouts who are close to Eagle. Every Scout leaves with a checklist, two or three project ideas, a timeline, and a clear picture of the application and board of review.</p>
+    <span class="badge-unofficial">Unofficial troop resource. Not produced or endorsed by Scouting America. Always check the official sources linked below.</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a href="#requirements">Requirements</a>
+    <a href="#badges">Merit badges</a>
+    <a href="#project">The project</a>
+    <a href="#quiz">Would it qualify?</a>
+    <a href="#ideas">Ideas</a>
+    <a href="#process">Approvals</a>
+    <a href="#board">Board of review</a>
+    <a href="#packet">Final packet</a>
+    <a href="#plan">My plan</a>
+    <a href="#myths">Myths</a>
+    <a href="#leaders">For leaders</a>
+    <a href="#resources">Resources</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="requirements">
+  <h2>The seven Eagle requirements</h2>
+  <table>
+    <thead><tr><th>Requirement</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>1. Be active</td><td>Be active in your troop for at least six months after earning Life.</td></tr>
+      <tr><td>2. Scout spirit</td><td>Live the Scout Oath and Law in daily life, discuss duty to God, and list people who can serve as references.</td></tr>
+      <tr><td>3. Merit badges</td><td>Earn 21 merit badges: 13 Eagle-required and 8 more of your choice.</td></tr>
+      <tr><td>4. Leadership</td><td>Serve six months in an approved position of responsibility while a Life Scout.</td></tr>
+      <tr><td>5. Eagle project</td><td>While a Life Scout, plan, develop, and lead others in a service project for a school, religious group, or the community (not Scouting America).</td></tr>
+      <tr><td>6. Scoutmaster conference</td><td>Have a Scoutmaster conference while a Life Scout.</td></tr>
+      <tr><td>7. Board of review</td><td>Complete an Eagle board of review.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <strong>The 18th birthday deadline.</strong> Requirements 1–6 must be finished before you turn 18. The board of review may be held after your birthday. A board held more than three months after the birthday needs a written explanation for the delay (see <em>Guide to Advancement</em> 8.0.3.1).
+  </div>
+  <div class="callout warn">
+    <strong>Star Scouts:</strong> your first job is earning Life. You can finish Eagle-required merit badges and look for project ideas now, but the project itself and the six-month clocks only start once you are a Life Scout. If you are already 17½, talk to your Scoutmaster this week.
+  </div>
+</section>
+
+<section id="badges">
+  <h2>Merit badge checklist</h2>
+  <p>Check off what you have earned. Your checks are saved in this browser only, on this device. Nothing is sent anywhere.</p>
+  <div class="two">
+    <div>
+      <h3>Eagle-required (13)</h3>
+      <div id="reqList"></div>
+    </div>
+    <div>
+      <h3>Progress</h3>
+      <p><span class="stat" id="totalCount">0</span> <span class="muted">of 21 merit badges</span></p>
+      <div class="meter" aria-hidden="true"><span id="totalBar"></span></div>
+      <p class="muted" id="reqCount">0 of 13 required</p>
+      <label class="field" for="electives">Other (elective) merit badges earned</label>
+      <input type="number" id="electives" min="0" max="120" value="0" inputmode="numeric">
+      <p class="muted">You need at least 8 electives. Extra badges from an either/or group (for example, both Swimming and Hiking) also count as electives.</p>
+      <div id="badgeMsg" class="alert ok" role="status"></div>
+      <button class="ghost" id="badgeReset" type="button">Reset checklist</button>
+    </div>
+  </div>
+  <div class="callout warn">
+    <strong>Citizenship in Society</strong> was discontinued on February 27, 2026, which dropped the required list from 14 to 13. A Scout who had started it before then may finish it during 2026 and count it toward Eagle. That window ends December 31, 2026.
+  </div>
+  <h3>Start these now: they take weeks</h3>
+  <table>
+    <thead><tr><th>Merit badge</th><th>Why it takes time</th></tr></thead>
+    <tbody>
+      <tr><td>Personal Fitness</td><td>A 12-week fitness program</td></tr>
+      <tr><td>Personal Management</td><td>13 weeks of tracking income and spending</td></tr>
+      <tr><td>Family Life</td><td>90 days of home chores</td></tr>
+      <tr><td>Camping</td><td>20 days and nights of camping</td></tr>
+      <tr><td>Cooking</td><td>Several meals planned and cooked in camp and on the trail</td></tr>
+    </tbody>
+  </table>
+  <p>Run these at the same time instead of one after another. Confirm the current requirements with each counselor.</p>
+</section>
+
+<section id="project">
+  <h2>What makes an Eagle project</h2>
+  <p>The Eagle project is a <strong>leadership</strong> project, not just a service project. You plan it, develop it, and lead other people in doing it.</p>
+  <div class="big3">
+    <div><strong>Plan</strong>Decide what needs doing and how.</div>
+    <div><strong>Develop</strong>Line up people, materials, and logistics.</div>
+    <div><strong>Lead</strong>Direct others as they carry it out.</div>
+  </div>
+  <h3>Required, and not required</h3>
+  <table>
+    <thead><tr><th>Required</th><th>Not required</th></tr></thead>
+    <tbody>
+      <tr><td>You do the planning</td><td>A minimum number of hours (there is none)</td></tr>
+      <tr><td>You lead other people</td><td>A minimum cost</td></tr>
+      <tr><td>Real benefit to an eligible organization</td><td>Fundraising</td></tr>
+      <tr><td>Approval before you start work</td><td>Construction or woodworking</td></tr>
+      <tr><td>A safety plan</td><td>Something permanent</td></tr>
+      <tr><td>The official workbook, completed</td><td>Only Scouts as volunteers, or a big crew</td></tr>
+    </tbody>
+  </table>
+  <p>Projects shouldn't be mostly routine maintenance, fundraising for someone else, help for a business, or work you do alone.</p>
+
+  <h3>What the approvers look for (<em>Guide to Advancement</em> 9.0.2)</h3>
+  <div class="grid">
+    <div class="tile"><h4>1. Leadership</h4><p>Is there room to plan, develop, and direct other people?</p></div>
+    <div class="tile"><h4>2. Feasibility</h4><p>Can it really be done with the time, money, and help available?</p></div>
+    <div class="tile"><h4>3. Safety</h4><p>Have you spotted the hazards and planned for them?</p></div>
+    <div class="tile"><h4>4. Further planning</h4><p>Do you know what still needs to be worked out before you start?</p></div>
+    <div class="tile"><h4>5. Learning</h4><p>Will it help you grow as a leader?</p></div>
+  </div>
+  <p class="muted">The proposal doesn't need every measurement and quantity. Those go in the project plan that follows.</p>
+
+  <h3>Be ready to answer</h3>
+  <ul>
+    <li>Who benefits, and why do they need this?</li>
+    <li>How did you find the need?</li>
+    <li>What will the finished project do?</li>
+    <li>Who will you recruit, and what will you hand off to them?</li>
+    <li>Where will supplies come from?</li>
+    <li>What could go wrong?</li>
+    <li>How will you know it worked?</li>
+  </ul>
+</section>
+
+<section id="quiz">
+  <h2>Activity: Would it qualify?</h2>
+  <p>Read each idea and decide. Discuss as a group before you click.</p>
+  <p class="stat" id="quizScore" aria-live="polite">0 / 0 correct</p>
+  <div id="quizList"></div>
+  <button class="ghost" id="quizReset" type="button">Reset activity</button>
+</section>
+
+<section id="ideas">
+  <h2>Project ideas</h2>
+  <p>Start with an organization and a real need, not with "I want to build something."</p>
+  <div class="grid">
+    <div class="tile"><h4>Parks and trails</h4><p>Trail signs, interpretive displays, trail repair, native plant gardens, erosion control.</p></div>
+    <div class="tile"><h4>Schools</h4><p>Outdoor classrooms, playground learning stations, reading programs, science kits, school gardens.</p></div>
+    <div class="tile"><h4>Science and astronomy</h4><p>Scale solar-system walks, hands-on displays, telescope or astronomy kits, sundials, outreach nights.</p></div>
+    <div class="tile"><h4>Community help</h4><p>Emergency-preparedness programs, hygiene kits, food pantry reorganization, accessibility improvements.</p></div>
+    <div class="tile"><h4>History</h4><p>Cemetery records, historical markers, museum displays, oral histories, veterans memorials.</p></div>
+    <div class="tile"><h4>Conservation</h4><p>Pollinator habitat, invasive-weed removal with replanting, wildlife habitat, water-conservation education.</p></div>
+  </div>
+  <h3>Places to ask</h3>
+  <p>City and county offices, schools, public libraries, historical societies, senior centers, food banks, churches, and the local college.</p>
+  <h3>Turn service into a leadership project</h3>
+  <table>
+    <thead><tr><th>Ordinary service</th><th>Eagle-level version</th></tr></thead>
+    <tbody>
+      <tr><td>Picking up litter</td><td>Organizing a community cleanup with volunteer teams and a waste-removal plan</td></tr>
+      <tr><td>Donating books</td><td>Finding a reading need, then running collection, sorting, and delivery</td></tr>
+      <tr><td>Building a bench</td><td>Finding a seating need, designing the fix, and leading teams to build and install it</td></tr>
+      <tr><td>Teaching kids science</td><td>Designing a science night with trained volunteers at stations</td></tr>
+      <tr><td>Pulling weeds</td><td>Planning habitat restoration: removal, replanting, and volunteer crews</td></tr>
+    </tbody>
+  </table>
+  <h3>Activity: one-minute pitch</h3>
+  <ol>
+    <li>What problem would I like to fix?</li>
+    <li>Who could my beneficiary be?</li>
+    <li>What would I accomplish?</li>
+    <li>Who could I recruit?</li>
+    <li>How would I show leadership?</li>
+    <li>What is my first step?</li>
+  </ol>
+  <p>Each Scout pitches for one minute. The group suggests improvements and spots problems.</p>
+</section>
+
+<section id="process">
+  <h2>Approvals and steps</h2>
+  <ol>
+    <li>Find a beneficiary and a real need.</li>
+    <li>Write the proposal in the current workbook.</li>
+    <li>Get the four proposal approvals (below).</li>
+    <li>Write the detailed project plan.</li>
+    <li>Get fundraising approval, if your fundraising needs it.</li>
+    <li>Carry out the project and lead your volunteers.</li>
+    <li>Write the project report and get the sign-offs.</li>
+  </ol>
+  <table>
+    <thead><tr><th>Approver</th><th>What they care about</th></tr></thead>
+    <tbody>
+      <tr><td>Beneficiary</td><td>It meets a real need of theirs.</td></tr>
+      <tr><td>Scoutmaster</td><td>It's right for you and your growth.</td></tr>
+      <tr><td>Troop committee</td><td>It's feasible and meets expectations.</td></tr>
+      <tr><td>District or council representative</td><td>It meets Eagle project standards.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <strong>Don't start project work before you have the approvals.</strong> The workbook was revised in 2026. Some guides describe new rules: the plan must be approved before work begins, the report must be signed before age 18, and any AI help must be limited and disclosed. Read the current workbook's own instructions and checklist to confirm these before relying on them.
+  </div>
+  <p>Approvers are there to help you succeed. Nobody (troop, district, or council) may add requirements, such as a minimum number of hours.</p>
+</section>
+
+<section id="board">
+  <h2>The board of review</h2>
+  <p>The board isn't a test of Scout skills or merit badge facts. It's a conversation about your experience in Scouting, how you've grown, and whether you're ready for Eagle (<em>Guide to Advancement</em> 8.0.1 and 8.0.3). A project doesn't have to go perfectly to show good leadership.</p>
+  <h3>Practice questions</h3>
+  <p class="muted">These are practice questions, not an official list. Answer honestly in your own words; don't memorize scripts.</p>
+  <div class="row no-print">
+    <label for="boardCat" class="muted">Topic</label>
+    <select id="boardCat" style="width:auto"></select>
+    <button id="boardNext" type="button">Next question</button>
+  </div>
+  <div class="flash no-print" id="boardQ" aria-live="polite">Press "Next question" to practice.</div>
+  <details>
+    <summary>See all questions</summary>
+    <div id="boardAll"></div>
+  </details>
+</section>
+
+<section id="packet">
+  <h2>Final Eagle packet</h2>
+  <p>Check items off as you gather them (saved in this browser only). Your council may want more or fewer items, so ask your district Eagle contact.</p>
+  <p class="stat" id="packetCount">0 / 0</p>
+  <div id="packetList"></div>
+  <button class="ghost" id="packetReset" type="button">Reset packet</button>
+  <h3>Personal statement</h3>
+  <p>The application asks for a statement of your ambitions and purpose in life, plus your leadership roles and honors. Roughly one page works well, though that isn't an official length. Think about school, career, values, service, and how you plan to keep giving back.</p>
+  <h3>References</h3>
+  <p>You list the references; your council handles contacting them. Many councils, including Crossroads of the West, prefer written letters. A board shouldn't be held up just because a reference didn't respond after reasonable effort.</p>
+</section>
+
+<section id="plan">
+  <h2>My Trail to Eagle plan</h2>
+  <p>Fill this in before you leave. It stays in this browser only. Use Copy or Print to keep it.</p>
+  <div class="two">
+    <div>
+      <label class="field" for="pName">First name</label>
+      <input type="text" id="pName" autocomplete="off">
+      <label class="field" for="pRank">Current rank</label>
+      <select id="pRank"><option>Star</option><option>Life</option></select>
+      <label class="field" for="pLife">Date I earned (or expect to earn) Life</label>
+      <input type="date" id="pLife">
+      <label class="field" for="pBday">My 18th birthday</label>
+      <input type="date" id="pBday">
+    </div>
+    <div>
+      <label class="field" for="pBadges">Target: all merit badges done</label>
+      <input type="date" id="pBadges">
+      <label class="field" for="pProposal">Target: proposal approved</label>
+      <input type="date" id="pProposal">
+      <label class="field" for="pProject">Target: project carried out</label>
+      <input type="date" id="pProject">
+      <label class="field" for="pApp">Target: application turned in</label>
+      <input type="date" id="pApp">
+      <label class="field" for="pFirst">My very next step</label>
+      <input type="text" id="pFirst" autocomplete="off">
+    </div>
+  </div>
+  <div id="planMsgs" role="status"></div>
+  <h3>Suggested timeline</h3>
+  <p class="muted">Based on your Life date. This is a planning suggestion, not an extra requirement. Scouts who already have six months as Life can go faster.</p>
+  <ul class="timeline" id="timeline"></ul>
+  <div class="row no-print">
+    <button id="planCopy" type="button">Copy my plan</button>
+    <button class="ghost" id="planPrint" type="button">Print</button>
+    <button class="ghost" id="planClear" type="button">Clear</button>
+    <span class="muted" id="copyMsg" aria-live="polite"></span>
+  </div>
+</section>
+
+<section id="myths">
+  <h2>Common myths</h2>
+  <table>
+    <thead><tr><th>Myth</th><th>Fact</th></tr></thead>
+    <tbody>
+      <tr><td>A project must take 100 hours.</td><td>There is no hour minimum.</td></tr>
+      <tr><td>A project must be construction.</td><td>Education, conservation, and community projects can qualify.</td></tr>
+      <tr><td>A project must cost money.</td><td>It can cost little or nothing.</td></tr>
+      <tr><td>Parents can't help.</td><td>Parents can advise and help, but the Scout leads.</td></tr>
+      <tr><td>Finish all badges before the project.</td><td>Work on both at the same time.</td></tr>
+      <tr><td>All helpers must be Scouts.</td><td>Family, friends, and community members can help.</td></tr>
+      <tr><td>The board must happen before 18.</td><td>It may happen after 18.</td></tr>
+      <tr><td>The committee can add requirements.</td><td>No one may add to the national requirements.</td></tr>
+      <tr><td>A Star Scout can do the Eagle project.</td><td>The project is done as a Life Scout.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="leaders">
+  <h2>For leaders: the 90-minute night</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Activity</th></tr></thead>
+    <tbody>
+      <tr><td>0–5</td><td>Welcome: what it means to be an Eagle Scout</td></tr>
+      <tr><td>5–15</td><td>The seven requirements and recent changes</td></tr>
+      <tr><td>15–30</td><td>Advancement audit: each Scout with an adult and their Scoutbook report</td></tr>
+      <tr><td>30–45</td><td>What makes an Eagle project, and the approvals</td></tr>
+      <tr><td>45–60</td><td>"Would it qualify?" and one-minute pitches</td></tr>
+      <tr><td>60–70</td><td>Walk through the real workbook on a projector</td></tr>
+      <tr><td>70–80</td><td>The application and practice board questions</td></tr>
+      <tr><td>80–90</td><td>Each Scout fills in "My plan"</td></tr>
+    </tbody>
+  </table>
+  <h3>Bring</h3>
+  <ul>
+    <li>Printed Scoutbook advancement reports for each Scout</li>
+    <li>The current Eagle requirements, project workbook, and rank application</li>
+    <li>A list of local organizations that might need help</li>
+    <li>Your district's current Eagle project and board-of-review contacts (from the council website)</li>
+    <li>One or two finished workbooks with personal details removed</li>
+    <li>A laptop and projector</li>
+    <li>A recent Eagle Scout, and your district Eagle representative if they can come</li>
+  </ul>
+  <h3>Keep it going</h3>
+  <div class="grid">
+    <div class="tile"><h4>Night 1: Trail to Eagle</h4><p>Audit, requirements, ideas, timelines.</p></div>
+    <div class="tile"><h4>Night 2: Project workshop</h4><p>Two to four weeks later. Bring ideas, beneficiary contacts, and draft proposals.</p></div>
+    <div class="tile"><h4>Monthly: Eagle check-in</h4><p>10–15 minutes per Scout: milestones, obstacles, next step.</p></div>
+  </div>
+</section>
+
+<section id="resources">
+  <h2>Official resources</h2>
+  <p>This page summarizes; these sources decide. Rules change, so check them before relying on anything here.</p>
+  <ul>
+    <li><a href="https://www.scouting.org/programs/scouts-bsa/advancement-and-awards/eagle-scout-workbook/" target="_blank" rel="noopener">Eagle Scout Service Project Workbook</a>: use the current version</li>
+    <li><a href="https://www.scouting.org/resources/guide-to-advancement/" target="_blank" rel="noopener">Guide to Advancement</a>: national rules (sections 8.0 and 9.0)</li>
+    <li><a href="https://www.scouting.org/program-updates/citizenship-in-society-merit-badge-discontinuance/" target="_blank" rel="noopener">Citizenship in Society discontinuance</a>: the 2026 merit badge change</li>
+    <li><a href="https://www.scouting.org/health-and-safety/gss/" target="_blank" rel="noopener">Guide to Safe Scouting</a>: safety, supervision, and tools</li>
+    <li><a href="https://www.crossroadsbsa.org/" target="_blank" rel="noopener">Crossroads of the West Council</a>: local Eagle procedures and district contacts</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  An unofficial planning aid made for a troop's Trail to Eagle night. Not affiliated with or endorsed by Scouting America.
+  Everything you enter stays in your own browser.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem("t2e." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem("t2e." + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  /* ---------- Merit badges ---------- */
+  var REQUIRED = [
+    { id: "firstaid", name: "First Aid" },
+    { id: "camping", name: "Camping" },
+    { id: "cooking", name: "Cooking" },
+    { id: "citcom", name: "Citizenship in the Community" },
+    { id: "citnat", name: "Citizenship in the Nation" },
+    { id: "citworld", name: "Citizenship in the World" },
+    { id: "comm", name: "Communication" },
+    { id: "fitness", name: "Personal Fitness" },
+    { id: "pm", name: "Personal Management" },
+    { id: "family", name: "Family Life" },
+    { id: "ep", name: "Emergency Preparedness or Lifesaving" },
+    { id: "env", name: "Environmental Science or Sustainability" },
+    { id: "swim", name: "Swimming, Hiking, or Cycling" }
+  ];
+  var badges = store.get("badges", {});
+  function renderBadges() {
+    var box = $("reqList"); box.innerHTML = "";
+    REQUIRED.forEach(function (b) {
+      var lab = el("label", { "class": "check" });
+      var cb = el("input", { type: "checkbox" });
+      cb.checked = !!badges[b.id];
+      cb.addEventListener("change", function () { badges[b.id] = cb.checked; store.set("badges", badges); updateBadges(); });
+      lab.appendChild(cb); lab.appendChild(el("span", null, b.name));
+      box.appendChild(lab);
+    });
+    $("electives").value = store.get("electives", 0);
+    updateBadges();
+  }
+  function updateBadges() {
+    var req = REQUIRED.filter(function (b) { return badges[b.id]; }).length;
+    var elec = Math.max(0, parseInt($("electives").value, 10) || 0);
+    var counted = req + Math.min(elec, 8);
+    var total = req + elec;
+    $("totalCount").textContent = total;
+    $("reqCount").textContent = req + " of 13 required";
+    $("totalBar").style.width = Math.min(100, counted / 21 * 100) + "%";
+    var msg = $("badgeMsg");
+    if (req === 13 && elec >= 8) { msg.className = "alert ok"; msg.textContent = "Merit badge requirement complete."; }
+    else {
+      var parts = [];
+      if (req < 13) parts.push((13 - req) + " required");
+      if (elec < 8) parts.push((8 - elec) + " elective");
+      msg.className = "alert bad"; msg.textContent = "Still to go: " + parts.join(" and ") + ".";
+    }
+  }
+  $("electives").addEventListener("input", function () { store.set("electives", Math.max(0, parseInt(this.value, 10) || 0)); updateBadges(); });
+  $("badgeReset").addEventListener("click", function () { badges = {}; store.set("badges", badges); store.set("electives", 0); renderBadges(); });
+  renderBadges();
+
+  /* ---------- Would it qualify? ---------- */
+  var SCENARIOS = [
+    { q: "Plan and lead a crew of volunteers to build and install six trail-information signs the city parks department asked for.", a: true, why: "A real need from an eligible beneficiary, with planning and leadership of others." },
+    { q: "Run a car wash and give the money to the local animal shelter.", a: false, why: "Fundraising for another organization isn't an Eagle project. Fundraising is only allowed to pay for your own project." },
+    { q: "Spend 120 hours by yourself repainting your church's fence.", a: false, why: "Hours don't make an Eagle project. You must lead others, and routine maintenance done alone doesn't qualify." },
+    { q: "Organize a science night for an elementary school: design five stations, train teen volunteers, and run the event.", a: true, why: "Projects don't have to be construction. This has planning, development, and leadership." },
+    { q: "Build new storage shelves for your troop's equipment trailer.", a: false, why: "The beneficiary can't be Scouting America, including your own unit." },
+    { q: "Build a display stand for a local restaurant.", a: false, why: "Projects may not benefit a business." },
+    { q: "Lead volunteers to collect, sort, and deliver 800 books to a school library that asked for help, then set up a reading corner.", a: true, why: "Collections can qualify when the Scout plans and leads the whole effort to meet a real need." },
+    { q: "Pull weeds at the city park every Saturday for a month with your family.", a: false, why: "Routine maintenance with little planning. It could become a project as a planned habitat restoration with replanting and volunteer crews." },
+    { q: "Plan a county cemetery records project: lead volunteers to photograph and record 400 headstones for the historical society.", a: true, why: "Historical documentation for an eligible group, with clear leadership." }
+  ];
+  var answers = store.get("quiz", {});
+  function renderQuiz() {
+    var box = $("quizList"); box.innerHTML = "";
+    SCENARIOS.forEach(function (s, i) {
+      var d = el("div", { "class": "scenario" });
+      d.appendChild(el("div", { "class": "q" }, (i + 1) + ". " + s.q));
+      var row = el("div", { "class": "row" });
+      var yes = el("button", { type: "button" }, "Qualifies");
+      var no = el("button", { type: "button", "class": "ghost" }, "Doesn't qualify");
+      var fb = el("div", { "class": "fb" });
+      function pick(v) { answers[i] = v; store.set("quiz", answers); show(); }
+      function show() {
+        if (answers[i] === undefined) { d.className = "scenario"; return; }
+        var ok = answers[i] === s.a;
+        d.className = "scenario " + (ok ? "right" : "wrong");
+        fb.textContent = (ok ? "Correct. " : "Not quite. ") + (s.a ? "It qualifies. " : "It doesn't qualify. ") + s.why;
+        updateScore();
+      }
+      yes.addEventListener("click", function () { pick(true); });
+      no.addEventListener("click", function () { pick(false); });
+      row.appendChild(yes); row.appendChild(no);
+      d.appendChild(row); d.appendChild(fb);
+      box.appendChild(d); show();
+    });
+    updateScore();
+  }
+  function updateScore() {
+    var tried = 0, right = 0;
+    SCENARIOS.forEach(function (s, i) { if (answers[i] !== undefined) { tried++; if (answers[i] === s.a) right++; } });
+    $("quizScore").textContent = right + " / " + tried + " correct";
+  }
+  $("quizReset").addEventListener("click", function () { answers = {}; store.set("quiz", answers); renderQuiz(); });
+  renderQuiz();
+
+  /* ---------- Board of review ---------- */
+  var BOARD = {
+    "Scouting experience": ["What has been your most meaningful experience in Scouting?", "Which campout or trip do you remember most, and why?"],
+    "Leadership": ["What is the difference between a leader and a boss?", "Tell us about a time a group you led didn't cooperate. What did you do?"],
+    "Your project": ["Why did you choose your Eagle project?", "How did you recruit and organize your volunteers?", "What went wrong during your project, and how did you handle it?", "What would you do differently next time?"],
+    "Character": ["Which point of the Scout Law is hardest for you to live?", "How do you live the Scout Oath when no one is watching?"],
+    "Duty to God": ["How has your understanding of duty to God grown?"],
+    "Growth and future": ["How are you different from when you joined Scouts?", "How will you keep serving others after Eagle?", "What advice would you give a new Scout?", "What does becoming an Eagle Scout mean to you?"]
+  };
+  var cat = $("boardCat");
+  cat.appendChild(el("option", { value: "" }, "Any topic"));
+  Object.keys(BOARD).forEach(function (k) { cat.appendChild(el("option", { value: k }, k)); });
+  var last = "";
+  $("boardNext").addEventListener("click", function () {
+    var pool = [];
+    Object.keys(BOARD).forEach(function (k) { if (!cat.value || cat.value === k) BOARD[k].forEach(function (q) { pool.push(q); }); });
+    if (pool.length > 1) pool = pool.filter(function (q) { return q !== last; });
+    last = pool[Math.floor(Math.random() * pool.length)];
+    $("boardQ").textContent = last;
+  });
+  var all = $("boardAll");
+  Object.keys(BOARD).forEach(function (k) {
+    all.appendChild(el("h3", null, k));
+    var ul = el("ul"); BOARD[k].forEach(function (q) { ul.appendChild(el("li", null, q)); }); all.appendChild(ul);
+  });
+
+  /* ---------- Final packet ---------- */
+  var PACKET = [
+    ["Eagle Scout Rank Application, filled in and signed", "Dates checked against Scoutbook"],
+    ["Personal statement of ambitions and purpose", "About one page"],
+    ["List of leadership positions and dates", ""],
+    ["Reference names and contact information", "Your council may want letters"],
+    ["Completed Eagle Scout Service Project Workbook", "Proposal, plan, and report, all signed"],
+    ["Project photos (before, during, after)", ""],
+    ["Fundraising application, if you used one", ""],
+    ["Merit badge records match Scoutbook", ""],
+    ["Copies of everything for yourself", "Keep your own set"]
+  ];
+  var packet = store.get("packet", {});
+  function renderPacket() {
+    var box = $("packetList"); box.innerHTML = "";
+    PACKET.forEach(function (p, i) {
+      var lab = el("label", { "class": "check" });
+      var cb = el("input", { type: "checkbox" }); cb.checked = !!packet[i];
+      cb.addEventListener("change", function () { packet[i] = cb.checked; store.set("packet", packet); countPacket(); });
+      var span = el("span", null, p[0]);
+      if (p[1]) span.appendChild(el("small", null, p[1]));
+      lab.appendChild(cb); lab.appendChild(span); box.appendChild(lab);
+    });
+    countPacket();
+  }
+  function countPacket() {
+    var n = PACKET.filter(function (_, i) { return packet[i]; }).length;
+    $("packetCount").textContent = n + " / " + PACKET.length;
+  }
+  $("packetReset").addEventListener("click", function () { packet = {}; store.set("packet", packet); renderPacket(); });
+  renderPacket();
+
+  /* ---------- My plan ---------- */
+  var FIELDS = ["pName", "pRank", "pLife", "pBday", "pBadges", "pProposal", "pProject", "pApp", "pFirst"];
+  var plan = store.get("plan", {});
+  function parseDate(s) { if (!s) return null; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function addMonths(d, m) { var r = new Date(d.getTime()); var day = r.getDate(); r.setDate(1); r.setMonth(r.getMonth() + m); var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate(); r.setDate(Math.min(day, last)); return r; }
+  function fmt(d) { return d ? d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "—"; }
+  function dayBefore(d) { var r = new Date(d.getTime()); r.setDate(r.getDate() - 1); return r; }
+
+  function updatePlan() {
+    var life = parseDate(plan.pLife), bday = parseDate(plan.pBday);
+    var msgs = $("planMsgs"); msgs.innerHTML = "";
+    function alert(cls, txt) { msgs.appendChild(el("div", { "class": "alert " + cls }, txt)); }
+    if (bday) {
+      var deadline = dayBefore(bday);
+      var days = Math.round((bday - new Date()) / 86400000);
+      alert(days < 0 ? "bad" : "ok", "Requirements 1–6 must be done by " + fmt(deadline) + (days >= 0 ? " (" + days + " days from today)." : "."));
+      if (life) {
+        var earliest = addMonths(life, 6);
+        if (earliest >= bday) alert("bad", "Six months after your Life date is " + fmt(earliest) + ", after your 18th birthday. Talk to your Scoutmaster now.");
+        else alert("ok", "Earliest date you can finish the six-month requirements: " + fmt(earliest) + ".");
+      }
+      ["pBadges", "pProposal", "pProject", "pApp"].forEach(function (k) {
+        var d = parseDate(plan[k]);
+        if (d && d >= bday) alert("bad", labelFor(k) + " is on or after your 18th birthday.");
+      });
+    }
+    if (plan.pRank === "Star") alert("ok", "First goal: earn Life. The six-month clocks start then.");
+    renderTimeline(life, bday);
+  }
+  function labelFor(k) { var l = document.querySelector('label[for="' + k + '"]'); return l ? l.textContent.replace("Target: ", "Target date for ") : k; }
+
+  function renderTimeline(life, bday) {
+    var ul = $("timeline"); ul.innerHTML = "";
+    var steps = [
+      [0, "adv", "Earn Life. Start a leadership position. Start Personal Fitness, Personal Management, and Family Life if not done."],
+      [0, "proj", "Talk to possible beneficiaries. Pick a need."],
+      [1, "proj", "Write the proposal. Get the four approvals."],
+      [2, "proj", "Write the detailed project plan. Recruit volunteers. Line up materials."],
+      [3, "proj", "Carry out the project."],
+      [4, "proj", "Write the project report and get the sign-offs. Finish remaining merit badges."],
+      [5, "app", "Write the personal statement. List references. Fill in the application."],
+      [6, "adv", "Six months as Life and in leadership complete. Scoutmaster conference."],
+      [6, "app", "Turn in the application. Schedule the board of review."]
+    ];
+    var tagName = { adv: "Advancement", proj: "Project", app: "Application" };
+    steps.forEach(function (s) {
+      var li = el("li");
+      var when = life ? fmt(addMonths(life, s[0])) : (s[0] === 0 ? "Month 0 (Life)" : "Month " + s[0]);
+      var w = el("span", { "class": "when" }, when);
+      w.appendChild(el("span", { "class": "tag " + s[1] }, tagName[s[1]]));
+      li.appendChild(w); li.appendChild(document.createTextNode(s[2]));
+      if (life && bday && addMonths(life, s[0]) >= bday) li.style.color = "var(--bad)";
+      ul.appendChild(li);
+    });
+  }
+
+  FIELDS.forEach(function (k) {
+    var f = $(k);
+    if (plan[k] !== undefined) f.value = plan[k];
+    f.addEventListener("input", function () { plan[k] = f.value; store.set("plan", plan); updatePlan(); });
+    f.addEventListener("change", function () { plan[k] = f.value; store.set("plan", plan); updatePlan(); });
+  });
+  if (!plan.pRank) plan.pRank = $("pRank").value;
+  updatePlan();
+
+  function planText() {
+    var lines = ["My Trail to Eagle plan", ""];
+    lines.push("Name: " + (plan.pName || ""));
+    lines.push("Current rank: " + (plan.pRank || ""));
+    lines.push("Life date: " + fmt(parseDate(plan.pLife)));
+    if (plan.pBday) lines.push("Finish requirements 1–6 by: " + fmt(dayBefore(parseDate(plan.pBday))));
+    lines.push("");
+    lines.push("Merit badges done: " + fmt(parseDate(plan.pBadges)));
+    lines.push("Proposal approved: " + fmt(parseDate(plan.pProposal)));
+    lines.push("Project carried out: " + fmt(parseDate(plan.pProject)));
+    lines.push("Application turned in: " + fmt(parseDate(plan.pApp)));
+    lines.push("");
+    var req = REQUIRED.filter(function (b) { return !badges[b.id]; }).map(function (b) { return b.name; });
+    lines.push("Required merit badges still to earn: " + (req.length ? req.join(", ") : "none"));
+    var elec = Math.max(0, 8 - (store.get("electives", 0) || 0));
+    lines.push("Electives still needed: " + elec);
+    lines.push("");
+    lines.push("My next step: " + (plan.pFirst || ""));
+    return lines.join("\n");
+  }
+  $("planCopy").addEventListener("click", function () {
+    var t = planText(), msg = $("copyMsg");
+    function done() { msg.textContent = "Copied."; setTimeout(function () { msg.textContent = ""; }, 2500); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback);
+    else fallback();
+    function fallback() {
+      var ta = el("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { msg.textContent = "Copy failed. Select and copy by hand."; }
+      document.body.removeChild(ta);
+    }
+  });
+  $("planPrint").addEventListener("click", function () { window.print(); });
+  $("planClear").addEventListener("click", function () {
+    if (!confirm("Clear your plan on this device?")) return;
+    plan = { pRank: "Star" }; store.set("plan", plan);
+    FIELDS.forEach(function (k) { $(k).value = plan[k] || ""; });
+    $("pRank").value = "Star"; updatePlan();
+  });
+})();
+</script>
+</body>
+</html>
