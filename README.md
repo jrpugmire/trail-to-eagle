@@ -10,7 +10,7 @@ Live site: https://jrpugmire.github.io/trail-to-eagle/
 - Merit badge tracker (13 required + electives, not started / in progress / earned)
 - Project planner: idea, beneficiary, qualification check, leadership plan, approvals, materials, volunteers, budget, fundraising, safety, execution and report
 - Clickable workflow from idea to board of review
-- "Would it qualify?" quiz, practice board questions, final packet checklist, timeline, leader agenda
+- "Would it qualify?" quiz, practice board questions, final packet checklist, timeline
 - Labels: **Official** (Scouting America rule), **Suggested** (planning advice), **Check locally / Council procedure**
 
 ## Privacy
