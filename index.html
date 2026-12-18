@@ -38,6 +38,13 @@
   th { background: var(--accent-soft); font-weight: 600; }
   .callout { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: .8rem 1rem; border-radius: 0 var(--radius) var(--radius) 0; margin: 1rem 0; }
   .callout.warn { border-color: var(--warn); background: var(--warn-soft); }
+  .howto { border: 1px solid var(--line); border-left: 4px solid var(--blue); background: var(--blue-soft); border-radius: 0 var(--radius) var(--radius) 0; padding: .8rem 1rem .6rem; margin: 1rem 0; }
+  .howto h3, .howto h4 { margin: 0 0 .4rem; font-size: 1rem; color: var(--blue); }
+  .howto ol { margin: .2rem 0 .4rem 1.2rem; padding: 0; }
+  .howto li { margin: .25rem 0; }
+  .fillhead { margin: 1.2rem 0 .4rem; font-size: .95rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+  .go { font-weight: 600; white-space: nowrap; }
+  .refgrid { display: grid; gap: 0 1rem; grid-template-columns: 1fr 1fr; }
   .grid { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .tile { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; background: #fbfbf8; }
   .tile h4 { margin: 0 0 .3rem; font-size: 1rem; }
@@ -107,6 +114,7 @@
   .listrow.elective { grid-template-columns: 1fr 9.5rem auto; }
   .listrow.lead { grid-template-columns: 1.4fr 1fr 1fr auto; }
   .listrow.budget { grid-template-columns: 1.6fr .8fr auto; }
+  .listrow.hours { grid-template-columns: 9.5rem 9rem 1fr 5.5rem auto; }
   .listrow select { padding: .3rem .4rem; }
   .listrow button { justify-self: start; }
   .listrow.st-done .bname { color: var(--accent); font-weight: 600; }
@@ -133,6 +141,9 @@
     .listrow.lead { grid-template-columns: 1fr 1fr; }
     .listrow.lead .nm { grid-column: 1 / -1; }
     .listrow.elective { grid-template-columns: 1fr 8rem auto; }
+    .listrow.hours { grid-template-columns: 1fr 1fr; }
+    .listrow.hours .who { grid-column: 1 / -1; }
+    .refgrid { grid-template-columns: 1fr; }
     .wf li::after { display: none; }
     .wf, .wf li, .wf button { width: 100%; }
   }
@@ -140,6 +151,7 @@
     nav.toc, button, .no-print, .toolbar { display: none !important; }
     body { background: #fff; } section { border: none !important; padding: 0; margin: 0 0 1rem; }
     header.hero { background: #fff; color: #000; padding: 0 0 1rem; }
+    .howto { background: #fff; border-left-width: 2px; }
     body.print-mine section:not(.mine), body.print-mine header.hero p, body.print-mine footer { display: none; }
     a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; }
   }
@@ -158,17 +170,18 @@
 
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
+    <a href="#key">Start here</a>
     <a href="#requirements">Requirements</a>
     <a href="#dashboard" class="mine">My dashboard</a>
     <a href="#badges" class="mine">Merit badges</a>
     <a href="#project">The project</a>
+    <a href="#ideas">Ideas</a>
+    <a href="#quiz">Would it qualify?</a>
     <a href="#workflow">Workflow</a>
     <a href="#planner" class="mine">Project planner</a>
-    <a href="#quiz">Would it qualify?</a>
-    <a href="#ideas">Ideas</a>
-    <a href="#board">Board of review</a>
-    <a href="#packet" class="mine">Final packet</a>
     <a href="#plan" class="mine">My timeline</a>
+    <a href="#packet" class="mine">Final packet</a>
+    <a href="#board">Board of review</a>
     <a href="#myths">Myths</a>
     <a href="#resources">Resources</a>
   </div>
@@ -177,27 +190,36 @@
 <main>
 
 <section id="key">
-  <h2>How to read this page</h2>
+  <h2>Start here</h2>
+  <p>Work down this page in order. Each section explains the rule, gives you the steps, then gives you a place to fill in your own progress. Come back to it every few weeks.</p>
+  <ol>
+    <li><a href="#requirements">Read the seven requirements</a> and the 18th-birthday deadline.</li>
+    <li>Sit down with your Scoutmaster or advancement coordinator and your Scoutbook report, and fill in <a href="#dashboard">My dashboard</a> and the <a href="#badges">merit badge tracker</a>.</li>
+    <li>Learn <a href="#project">what makes an Eagle project</a>, find <a href="#ideas">a real need</a>, and test your thinking with <a href="#quiz">Would it qualify?</a></li>
+    <li>Follow the <a href="#workflow">workflow</a> and fill in the <a href="#planner">project planner</a> as you go. The official workbook is still where your real proposal, plan, and report go.</li>
+    <li>Set target dates in <a href="#plan">My timeline</a>.</li>
+    <li>When you're nearly done, use the <a href="#packet">final packet checklist</a> and get ready for the <a href="#board">board of review</a>.</li>
+  </ol>
   <div class="legend">
     <span><span class="lab off">Official</span>A Scouting America requirement or rule. Check the source when in doubt.</span>
     <span><span class="lab sug">Suggested</span>Planning advice from this page. Not a requirement.</span>
     <span><span class="lab loc">Crossroads council</span>How Crossroads of the West Council and Silver Sage District do it, from the council's Eagle page.</span>
   </div>
-  <p class="muted">Sections with a green top edge are yours to fill in. What you type stays in this browser on this device. Use <strong>Export</strong> to back it up or move it to another device.</p>
+  <p class="muted">Sections with a green top edge are yours to fill in. What you type stays in this browser on this device. Use <strong>Export</strong> to back it up or move it to another device. Press <strong>Export</strong> at the end of every session; clearing the browser erases your entries.</p>
 </section>
 
 <section id="requirements">
   <h2>The seven Eagle requirements <span class="lab off">Official</span></h2>
   <table>
-    <thead><tr><th>Requirement</th><th>What it means</th></tr></thead>
+    <thead><tr><th>Requirement</th><th>What it means</th><th>Work on it here</th></tr></thead>
     <tbody>
-      <tr><td>1. Be active</td><td>Be active in your troop for at least six months after earning Life.</td></tr>
-      <tr><td>2. Scout spirit</td><td>Live the Scout Oath and Law in daily life, discuss duty to God, and list people who can serve as references.</td></tr>
-      <tr><td>3. Merit badges</td><td>Earn 21 merit badges: 13 Eagle-required and 8 more of your choice.</td></tr>
-      <tr><td>4. Leadership</td><td>Serve six months in an approved position of responsibility while a Life Scout.</td></tr>
-      <tr><td>5. Eagle project</td><td>While a Life Scout, plan, develop, and lead others in a service project for a school, religious group, or the community (not Scouting America).</td></tr>
-      <tr><td>6. Scoutmaster conference</td><td>Have a Scoutmaster conference while a Life Scout.</td></tr>
-      <tr><td>7. Board of review</td><td>Complete an Eagle board of review.</td></tr>
+      <tr><td>1. Be active</td><td>Be active in your troop for at least six months after earning Life.</td><td><a href="#dashboard">Dashboard</a></td></tr>
+      <tr><td>2. Scout spirit</td><td>As a Life Scout, live the Scout Oath and Law. Tell how you've done your duty to God, how you've lived the Oath and Law, and how they'll guide your life. List references on your application: a parent or guardian, a religious reference (a parent or guardian if you're not affiliated with an organized religion), an educational reference, an employer if you have one, and two others.</td><td><a href="#scoutSpirit">Scout spirit</a></td></tr>
+      <tr><td>3. Merit badges</td><td>Earn 21 merit badges: 13 Eagle-required and 8 more of your choice.</td><td><a href="#badges">Merit badges</a></td></tr>
+      <tr><td>4. Leadership</td><td>Serve six months in one or more approved positions of responsibility while a Life Scout. Assistant patrol leader and bugler don't count.</td><td><a href="#leadership">Leadership</a></td></tr>
+      <tr><td>5. Eagle project</td><td>While a Life Scout, plan, develop, and lead others in a service project for a school, religious group, or the community (not Scouting America).</td><td><a href="#project">The project</a></td></tr>
+      <tr><td>6. Scoutmaster conference</td><td>Have a Scoutmaster conference while a Life Scout.</td><td><a href="#smc">Conference</a></td></tr>
+      <tr><td>7. Board of review</td><td>Complete an Eagle board of review.</td><td><a href="#board">Board of review</a></td></tr>
     </tbody>
   </table>
   <div class="callout">
@@ -210,6 +232,16 @@
 
 <section id="dashboard" class="mine">
   <h2>My Eagle dashboard</h2>
+  <div class="howto">
+    <h3>Your steps</h3>
+    <ol>
+      <li>Ask your Scoutmaster or unit advancement coordinator for your Scoutbook advancement report. <span class="lab sug">Suggested</span></li>
+      <li>Copy your Life date exactly as Scoutbook shows it, and enter your 18th birthday. Everything else on the page counts from these two dates.</li>
+      <li>Mark each merit badge and leadership position below. Scoutbook and your Scoutmaster are the official record; this page is your planning copy.</li>
+      <li>Read "Needs attention" and write your next step in <a href="#plan">My timeline</a>.</li>
+    </ol>
+  </div>
+  <p class="fillhead">Fill in</p>
   <div class="two">
     <div>
       <label class="field" for="pName">First name</label>
@@ -220,11 +252,12 @@
       <input type="date" id="pLife" data-bind="plan.pLife">
       <label class="field" for="pBday">My 18th birthday</label>
       <input type="date" id="pBday" data-bind="plan.pBday">
-      <h3>Things only you can check off</h3>
-      <label class="check"><input type="checkbox" data-bind="dash.spirit"><span>Scout spirit: discussed with my Scoutmaster, and references listed <small>Requirement 2</small></span></label>
-      <label class="check"><input type="checkbox" data-bind="dash.smc"><span>Scoutmaster conference held while a Life Scout <small>Requirement 6</small></span></label>
+      <details>
+        <summary>What counts as "active"? <span class="lab off">Official</span></summary>
+        <p>The <em>Guide to Advancement</em> (4.2.3.1) uses three tests: you are registered; you are in good standing (not dismissed or suspended for discipline); and you meet your troop's reasonable expectations, or a lower level of activity is explained by other positive activities or noteworthy circumstances. Ask your Scoutmaster what the troop's expectations are.</p>
+      </details>
+      <h3>Other milestones</h3>
       <label class="check"><input type="checkbox" data-bind="dash.appSent"><span>Eagle application turned in</span></label>
-      <label class="check"><input type="checkbox" data-bind="dash.board"><span>Board of review passed <small>Requirement 7</small></span></label>
     </div>
     <div>
       <p class="muted" style="margin:0">Overall progress</p>
@@ -238,12 +271,71 @@
   <h3>Needs attention</h3>
   <div id="dashAlerts" role="status"></div>
 
-  <h3>Leadership positions <span class="lab off">Official</span></h3>
-  <p class="muted">Requirement 4: six months in an approved position of responsibility while a Life Scout. Only days after your Life date count, and overlapping positions count once. Leave the end date blank if you still hold the position.</p>
+  <h3 id="scoutSpirit">Scout spirit and references <span class="lab off">Official</span></h3>
+  <p>Requirement 2: as a Life Scout, live the Scout Oath and Law, tell how you've done your duty to God and how the Oath and Law will guide your life, and list references on your Eagle application.</p>
+  <div class="howto">
+    <h4>Your steps</h4>
+    <ol>
+      <li>Think about how you live the Scout Oath and Law, your duty to God, and how they'll guide your future. Write notes below so you're ready to talk about it.</li>
+      <li>Ask each reference ahead of time whether they're willing. <span class="lab sug">Suggested</span></li>
+      <li>Write their names and contact information only on the official application, not on this page.</li>
+    </ol>
+  </div>
+  <p class="fillhead">Fill in</p>
+  <label class="field" for="dSpirit">My notes: how I live the Oath and Law, my duty to God, and how they'll guide my future</label>
+  <textarea id="dSpirit" data-bind="dash.spiritNotes"></textarea>
+  <p class="field" style="margin-bottom:.2rem">References I've asked, and who agreed</p>
+  <div class="refgrid">
+    <label class="check"><input type="checkbox" data-bind="dash.refParent"><span>Parent or guardian</span></label>
+    <label class="check"><input type="checkbox" data-bind="dash.refRelig"><span>Religious reference <small>A parent or guardian if you're not affiliated with an organized religion</small></span></label>
+    <label class="check"><input type="checkbox" data-bind="dash.refEdu"><span>Educational reference</span></label>
+    <label class="check"><input type="checkbox" data-bind="dash.refEmp"><span>Employer <small>Only if you're employed</small></span></label>
+    <label class="check"><input type="checkbox" data-bind="dash.refEmpNA"><span>I'm not employed, so no employer reference</span></label>
+    <label class="check"><input type="checkbox" data-bind="dash.refOther1"><span>Other reference 1</span></label>
+    <label class="check"><input type="checkbox" data-bind="dash.refOther2"><span>Other reference 2</span></label>
+  </div>
+  <p id="refMsg" class="muted"></p>
+  <label class="check"><input type="checkbox" data-bind="dash.spirit"><span><strong>Scout spirit discussed with my Scoutmaster</strong> <small>Requirement 2</small></span></label>
+
+  <h3 id="smc">Scoutmaster conference <span class="lab off">Official</span></h3>
+  <p>Requirement 6: a conversation with your Scoutmaster about your ambitions, life purpose, and goals, plus your feedback on the troop. It isn't a retest of requirements, and you don't "pass" or "fail" it (<em>Guide to Advancement</em> 4.2.3.5). It must happen while you're a Life Scout.</p>
+  <div class="howto">
+    <h4>Your steps</h4>
+    <ol>
+      <li>Ask your Scoutmaster to schedule it. Many troops hold it when your other requirements are nearly done. <span class="lab sug">Suggested</span></li>
+      <li>Bring your notes below.</li>
+    </ol>
+  </div>
+  <p class="fillhead">Fill in</p>
+  <div class="two">
+    <div><label class="field" for="dSmcDate">Date held</label><input type="date" id="dSmcDate" data-bind="dash.smcDate"></div>
+    <div><label class="field" for="dSmcNotes">What I want to talk about</label><textarea id="dSmcNotes" data-bind="dash.smcNotes"></textarea></div>
+  </div>
+  <label class="check"><input type="checkbox" data-bind="dash.smc"><span><strong>Scoutmaster conference held while a Life Scout</strong> <small>Requirement 6</small></span></label>
+
+  <h3 id="leadership">Leadership positions <span class="lab off">Official</span></h3>
+  <p>Requirement 4: six months in one or more approved positions of responsibility while a Life Scout.</p>
+  <div class="howto">
+    <h4>Your steps</h4>
+    <ol>
+      <li>Pick a position from the approved list (it appears as suggestions when you type a position). Assistant patrol leader and bugler don't count. Your troop can't require one particular position, such as senior patrol leader (<em>Guide to Advancement</em> 4.2.3.4). <span class="lab off">Official</span></li>
+      <li>Ask your Scoutmaster what's expected in that position and write it down below. You can't be held to expectations nobody set (4.2.3.4). <span class="lab off">Official</span></li>
+      <li>Enter start and end dates. Only days after your Life date count, and overlapping positions count once. Leave the end date blank if you still hold the position.</li>
+    </ol>
+  </div>
+  <p class="fillhead">Fill in</p>
+  <datalist id="porList">
+    <option value="Patrol leader"><option value="Assistant senior patrol leader"><option value="Senior patrol leader"><option value="Troop guide">
+    <option value="Order of the Arrow troop representative"><option value="Den chief"><option value="Scribe"><option value="Librarian">
+    <option value="Historian"><option value="Quartermaster"><option value="Junior assistant Scoutmaster"><option value="Chaplain aide">
+    <option value="Instructor"><option value="Webmaster"><option value="Outdoor ethics guide">
+  </datalist>
   <div class="listrow lead listhead" aria-hidden="true"><span>Position</span><span>Start</span><span>End</span><span></span></div>
   <div id="leadList"></div>
   <div class="row"><button class="ghost small" id="leadAdd" type="button">+ Add position</button></div>
   <p id="leadSummary" class="alert ok"></p>
+  <label class="field" for="dPorExpect">What my Scoutmaster expects in my position</label>
+  <textarea id="dPorExpect" data-bind="dash.porExpect"></textarea>
 
   <div class="toolbar">
     <button class="act-export" type="button">Export progress</button>
@@ -256,6 +348,19 @@
 
 <section id="badges" class="mine">
   <h2>Merit badge tracker <span class="lab off">Official list</span></h2>
+  <div class="howto">
+    <h3>How to earn a merit badge <span class="lab off">Official</span></h3>
+    <ol>
+      <li>Talk with your Scoutmaster (or their delegate) before you start. They sign your blue card or record it in Scoutbook and give you at least one counselor's contact.</li>
+      <li>Contact the counselor and set up a meeting. Never meet one-on-one with an adult: bring a buddy, parent, or other adult, and copy a parent on emails and messages.</li>
+      <li>Do each requirement exactly as written. Counselors can't add or take away requirements.</li>
+      <li>Partial completions don't expire until your 18th birthday.</li>
+      <li>When the counselor signs you off, give the record to your Scoutmaster so it gets into Scoutbook, then mark it "Earned" here.</li>
+      <li>Start the long ones (marked "Takes weeks") first and run them at the same time. <span class="lab sug">Suggested</span></li>
+    </ol>
+    <p class="muted" style="margin:.2rem 0 0">Source: <em>Guide to Advancement</em> 7.0.0.2–7.0.3.3.</p>
+  </div>
+  <p class="fillhead">Fill in</p>
   <div class="two">
     <div>
       <h3 style="margin-top:0">Eagle-required (13)</h3>
@@ -274,6 +379,8 @@
       <p class="muted">Earning more than one badge from an either/or group (for example, both Swimming and Hiking)? Add the extra one here as an elective.</p>
     </div>
   </div>
+  <label class="field" for="pBadgeNext">Badges I'll start next, and what I'll ask my Scoutmaster for</label>
+  <textarea id="pBadgeNext" data-bind="plan.badgeNext"></textarea>
   <div class="callout warn">
     <strong>Citizenship in Society</strong> was discontinued on February 27, 2026, which dropped the required list from 14 to 13. A Scout who had started it before then may finish it during 2026 and count it toward Eagle. That window ends December 31, 2026.
   </div>
@@ -333,132 +440,60 @@
     <li>What could go wrong?</li>
     <li>How will you know it worked?</li>
   </ul>
+  <div class="howto">
+    <h3>Your steps</h3>
+    <ol>
+      <li>Read what the approvers look for, above.</li>
+      <li>Go to <a href="#ideas">Ideas</a> and find an organization with a real need.</li>
+      <li>Try <a href="#quiz">Would it qualify?</a></li>
+      <li>Answer the "Be ready to answer" questions in the <a href="#planner">project planner</a>, steps 1–3.</li>
+    </ol>
+  </div>
 </section>
 
-<section id="workflow">
-  <h2>From idea to Eagle: the workflow</h2>
-  <p>Click a step to see what happens, who signs, and what's official. Steps turn green as you fill in your project planner and dashboard.</p>
-  <ol class="wf" id="wfSteps"></ol>
-  <div class="wfdetail" id="wfDetail" aria-live="polite"></div>
-
-  <h3>The four proposal approvals <span class="lab off">Official</span></h3>
+<section id="ideas">
+  <h2>Project ideas <span class="lab sug">Suggested</span></h2>
+  <p>Start with an organization and a real need, not with "I want to build something."</p>
+  <div class="howto">
+    <h3>Finding a beneficiary</h3>
+    <ol>
+      <li>List three organizations you could ask (use the tiles and "Places to ask" below).</li>
+      <li>Tell a parent or your Scoutmaster who you're contacting, and include a parent on emails and texts.</li>
+      <li>Ask "What do you need that a team of volunteers could help with?" before you pitch an idea of your own.</li>
+      <li>Write down what each one said, then pick the need you can lead.</li>
+    </ol>
+  </div>
+  <div class="grid" id="ideaTiles"></div>
+  <h3>Places to ask</h3>
+  <p>City and county offices, schools, public libraries, historical societies, senior centers, food banks, churches, and the local college.</p>
+  <p class="fillhead">Fill in</p>
+  <label class="field" for="pjOrgs">Organizations I've asked, the contact's role, and what they need</label>
+  <textarea id="pjOrgs" data-bind="proj.orgsAsked"></textarea>
+  <h3>Turn service into a leadership project</h3>
   <table>
-    <thead><tr><th>Approver</th><th>What they care about</th></tr></thead>
+    <thead><tr><th>Ordinary service</th><th>Eagle-level version</th></tr></thead>
     <tbody>
-      <tr><td>Beneficiary</td><td>It meets a real need of theirs.</td></tr>
-      <tr><td>Scoutmaster</td><td>It's right for you and your growth.</td></tr>
-      <tr><td>Unit committee representative (many troops choose the committee chair)</td><td>It's feasible and meets expectations.</td></tr>
-      <tr><td>Council Eagle coordinator for Silver Sage District</td><td>It meets Eagle project standards. Crossroads of the West handles project approvals centrally through its council advancement committee.</td></tr>
+      <tr><td>Picking up litter</td><td>Organizing a community cleanup with volunteer teams and a waste-removal plan</td></tr>
+      <tr><td>Donating books</td><td>Finding a reading need, then running collection, sorting, and delivery</td></tr>
+      <tr><td>Building a bench</td><td>Finding a seating need, designing the fix, and leading teams to build and install it</td></tr>
+      <tr><td>Teaching kids science</td><td>Designing a science night with trained volunteers at stations</td></tr>
+      <tr><td>Pulling weeds</td><td>Planning habitat restoration: removal, replanting, and volunteer crews</td></tr>
     </tbody>
   </table>
-  <div class="callout warn">
-    <strong>The October 2026 workbook: what changed</strong> (from Scouting America's 2026 workbook FAQ)
-    <ul>
-      <li><strong>Plan approval before work.</strong> You must finish the project plan and get the beneficiary's and Scoutmaster's approval before work begins. Starting January 1, 2027, this applies to every Scout, even those using the 2023 workbook.</li>
-      <li><strong>Which workbook.</strong> A Scout whose proposal was fully approved before January 1, 2027, on the 2023 workbook may keep using it. Everyone else uses the 2026 workbook.</li>
-      <li><strong>Finish before 18.</strong> The project is complete when you finish, sign, and date the report. Do that before your 18th birthday and put the same date on page 2 of the Eagle application. The beneficiary's and Scoutmaster's signatures can come after you turn 18.</li>
-      <li><strong>AI.</strong> The workbook and its Appendix C cover AI use. Talk with your leaders at the very start about whether and how you'll use AI, and disclose any AI use.</li>
-      <li><strong>Safety.</strong> At least two registered adults, age 21 or older, must be present at every work session. Attach copies of any permits to your plan.</li>
-    </ul>
-    <strong>Crossroads of the West:</strong> fill in the workbook in order, front to back, and don't begin the project until every required approval signature is in. <span class="lab loc">Crossroads council</span>
-  </div>
-  <p>Approvers are there to help you succeed. Nobody (troop, district, or council) may add requirements, such as a minimum number of hours.</p>
-</section>
-
-<section id="planner" class="mine">
-  <h2>My Eagle project planner <span class="lab sug">Suggested</span></h2>
-  <p>A planning notebook to get you ready for the official workbook. <strong>It doesn't replace the workbook.</strong> Your proposal, plan, and report must be written by you, in the current official workbook.</p>
-
-  <h3>1. Idea and beneficiary</h3>
-  <div class="two">
-    <div>
-      <label class="field" for="pjCat">Category</label>
-      <select id="pjCat" data-bind="proj.cat">
-        <option value="">Choose…</option>
-        <option>Parks and trails</option><option>Schools</option><option>Science and astronomy</option>
-        <option>Community help</option><option>History</option><option>Conservation</option><option>Other</option>
-      </select>
-      <label class="field" for="pjIdea">Project idea, in one sentence</label>
-      <input type="text" id="pjIdea" data-bind="proj.idea" autocomplete="off">
-      <label class="field" for="pjNeed">What need does it meet, and how did you find out?</label>
-      <textarea id="pjNeed" data-bind="proj.need"></textarea>
-    </div>
-    <div>
-      <label class="field" for="pjBen">Beneficiary organization</label>
-      <input type="text" id="pjBen" data-bind="proj.benef" autocomplete="off">
-      <label class="field" for="pjBenRole">Contact's role (for example, parks director)</label>
-      <input type="text" id="pjBenRole" data-bind="proj.benefRole" autocomplete="off">
-      <label class="check"><input type="checkbox" data-bind="proj.benefAgreed"><span>The beneficiary has said they want this project</span></label>
-      <label class="field" for="pjSuccess">How will you know it worked?</label>
-      <textarea id="pjSuccess" data-bind="proj.success"></textarea>
-    </div>
-  </div>
-  <details>
-    <summary>Stuck? Brainstorm by category</summary>
-    <div id="brainstorm"></div>
-  </details>
-
-  <h3>2. Does it qualify? <span class="lab off">Based on Guide to Advancement 9.0.2</span></h3>
-  <div id="qualList"></div>
-  <p id="qualMsg" class="alert warn"></p>
-
-  <h3>3. Leadership plan <span class="lab sug">Suggested</span></h3>
-  <div id="leadPlanList"></div>
-  <label class="field" for="pjDelegate">Jobs I'll hand off, and to whom</label>
-  <textarea id="pjDelegate" data-bind="proj.delegate"></textarea>
-
-  <h3>4. Proposal approvals <span class="lab off">Official</span></h3>
-  <p class="muted">Enter the date each approver signed your proposal in the workbook.</p>
-  <div class="grid">
-    <div><label class="field" for="apB">Beneficiary</label><input type="date" id="apB" data-bind="proj.apBenef"></div>
-    <div><label class="field" for="apS">Scoutmaster</label><input type="date" id="apS" data-bind="proj.apSM"></div>
-    <div><label class="field" for="apC">Unit committee representative</label><input type="date" id="apC" data-bind="proj.apComm"></div>
-    <div><label class="field" for="apD">Council Eagle coordinator</label><input type="date" id="apD" data-bind="proj.apDist"></div>
-  </div>
-  <p id="apMsg" class="alert warn"></p>
-  <label class="check"><input type="checkbox" data-bind="proj.aiTalk"><span>I've talked with my leaders about whether I'll use AI, and I'll disclose any AI use in the workbook <small>2026 workbook <span class="lab off">Official</span></small></span></label>
-
-  <h3>5. Detailed plan</h3>
-  <div class="two">
-    <div>
-      <label class="field" for="pjMat">Materials and tools</label>
-      <textarea id="pjMat" data-bind="proj.materials"></textarea>
-      <label class="field" for="pjVolN">Volunteers needed</label>
-      <input type="number" id="pjVolN" min="0" data-bind="proj.volNeeded" inputmode="numeric">
-      <label class="field" for="pjVol">Where volunteers will come from, and their jobs</label>
-      <textarea id="pjVol" data-bind="proj.volunteers"></textarea>
-      <label class="field" for="pjDates">Work date(s) and backup date</label>
-      <input type="text" id="pjDates" data-bind="proj.workDates" autocomplete="off">
-    </div>
-    <div>
-      <p class="field" style="margin-bottom:.2rem">Budget</p>
-      <div class="listrow budget listhead" aria-hidden="true"><span>Item</span><span>Cost ($)</span><span></span></div>
-      <div id="budgetList"></div>
-      <div class="row"><button class="ghost small" id="budgetAdd" type="button">+ Add item</button> <strong id="budgetTotal">Total: $0.00</strong></div>
-      <label class="field" for="pjFund">How you'll pay for it (donations, fundraising, beneficiary)</label>
-      <textarea id="pjFund" data-bind="proj.funding"></textarea>
-      <label class="check"><input type="checkbox" data-bind="proj.fundNeeded"><span>I'll need to fundraise <small>Some fundraising needs a separate fundraising application approved first. <span class="lab off">Official</span></small></span></label>
-      <div id="fundRow" class="grid"><div><label class="field" for="apF">Fundraising application approved</label><input type="date" id="apF" data-bind="proj.apFund"></div></div>
-    </div>
-  </div>
-  <h4>Safety <span class="lab off">Official: Guide to Safe Scouting</span></h4>
-  <div id="safetyList"></div>
-  <label class="field" for="pjHaz">Hazards and how you'll handle them</label>
-  <textarea id="pjHaz" data-bind="proj.hazards"></textarea>
-  <label class="check"><input type="checkbox" data-bind="proj.planDone"><span><strong>My project plan is written in the workbook and approved by the beneficiary and Scoutmaster</strong> <small>Required before any work begins <span class="lab off">Official</span></small></span></label>
-
-  <h3>6. Carrying it out and the final report</h3>
-  <div id="execList"></div>
-  <label class="check"><input type="checkbox" data-bind="proj.execDone"><span><strong>Project work is finished</strong></span></label>
-  <label class="check"><input type="checkbox" data-bind="proj.reportSigned"><span><strong>Final report finished, signed, and dated by me</strong> <small>Before my 18th birthday; the same date goes on page 2 of the Eagle application. The beneficiary and Scoutmaster also sign (their signatures may come after 18). <span class="lab off">Official</span></small></span></label>
-
-  <h3>Planning exercise <span class="lab sug">Suggested</span></h3>
-  <p>Trade planners with a partner. Each of you writes down the three things most likely to go wrong in the other's project and one way to prevent each. Then trade back and add the best ones to your hazards and backup plans.</p>
+  <h3>Activity: one-minute pitch</h3>
+  <p>Fill in your answers, then pitch them out loud.</p>
+  <label class="field" for="pit1">1. What problem would I like to fix?</label><input type="text" id="pit1" data-bind="proj.pitch1" autocomplete="off">
+  <label class="field" for="pit2">2. Who could my beneficiary be?</label><input type="text" id="pit2" data-bind="proj.pitch2" autocomplete="off">
+  <label class="field" for="pit3">3. What would I accomplish?</label><input type="text" id="pit3" data-bind="proj.pitch3" autocomplete="off">
+  <label class="field" for="pit4">4. Who could I recruit?</label><input type="text" id="pit4" data-bind="proj.pitch4" autocomplete="off">
+  <label class="field" for="pit5">5. How would I show leadership?</label><input type="text" id="pit5" data-bind="proj.pitch5" autocomplete="off">
+  <label class="field" for="pit6">6. What is my first step?</label><input type="text" id="pit6" data-bind="proj.pitch6" autocomplete="off">
+  <p>Answer these, then pitch your idea in one minute to your Scoutmaster, a parent, or your patrol. Ask them what could be better and what might go wrong.</p>
 </section>
 
 <section id="quiz">
   <h2>Activity: Would it qualify? <span class="lab off">Based on official rules</span></h2>
-  <p>Read each idea and decide, then click to check. Working with a group? Talk it over before anyone clicks.</p>
+  <p>Read each idea and decide, then click to check. Working with a group? Talk it over before anyone clicks. Then run your own idea through <a href="#pl-qual">planner step 2</a>.</p>
   <p class="stat" id="quizScore" aria-live="polite">0 / 0 correct</p>
   <div id="quizList">
     <div class="scenario" data-a="yes" data-why="A real need from an eligible beneficiary, with planning and leadership of others.">
@@ -546,76 +581,213 @@
   </script>
 </section>
 
-<section id="ideas">
-  <h2>Project ideas <span class="lab sug">Suggested</span></h2>
-  <p>Start with an organization and a real need, not with "I want to build something."</p>
-  <div class="grid" id="ideaTiles"></div>
-  <h3>Places to ask</h3>
-  <p>City and county offices, schools, public libraries, historical societies, senior centers, food banks, churches, and the local college.</p>
-  <h3>Turn service into a leadership project</h3>
+<section id="workflow">
+  <h2>From idea to Eagle: the workflow</h2>
+  <p>Click a step to see what happens, who signs, and what's official. Steps turn green as you fill in your project planner and dashboard.</p>
+  <ol class="wf" id="wfSteps"></ol>
+  <div class="wfdetail" id="wfDetail" aria-live="polite"></div>
+
+  <h3>The four proposal approvals <span class="lab off">Official</span></h3>
   <table>
-    <thead><tr><th>Ordinary service</th><th>Eagle-level version</th></tr></thead>
+    <thead><tr><th>Approver</th><th>What they care about</th></tr></thead>
     <tbody>
-      <tr><td>Picking up litter</td><td>Organizing a community cleanup with volunteer teams and a waste-removal plan</td></tr>
-      <tr><td>Donating books</td><td>Finding a reading need, then running collection, sorting, and delivery</td></tr>
-      <tr><td>Building a bench</td><td>Finding a seating need, designing the fix, and leading teams to build and install it</td></tr>
-      <tr><td>Teaching kids science</td><td>Designing a science night with trained volunteers at stations</td></tr>
-      <tr><td>Pulling weeds</td><td>Planning habitat restoration: removal, replanting, and volunteer crews</td></tr>
+      <tr><td>Beneficiary</td><td>It meets a real need of theirs.</td></tr>
+      <tr><td>Scoutmaster</td><td>It's right for you and your growth.</td></tr>
+      <tr><td>Unit committee representative (many troops choose the committee chair)</td><td>It's feasible and meets expectations.</td></tr>
+      <tr><td>Council Eagle coordinator for Silver Sage District</td><td>It meets Eagle project standards. Crossroads of the West handles project approvals centrally through its council advancement committee.</td></tr>
     </tbody>
   </table>
-  <h3>Activity: one-minute pitch</h3>
-  <ol>
-    <li>What problem would I like to fix?</li>
-    <li>Who could my beneficiary be?</li>
-    <li>What would I accomplish?</li>
-    <li>Who could I recruit?</li>
-    <li>How would I show leadership?</li>
-    <li>What is my first step?</li>
-  </ol>
-  <p>Answer these, then pitch your idea in one minute to your Scoutmaster, a parent, or your patrol. Ask them what could be better and what might go wrong.</p>
-</section>
-
-<section id="board">
-  <h2>The board of review</h2>
-  <p>The board isn't a test of Scout skills or merit badge facts. It's a conversation about your experience in Scouting, how you've grown, and whether you're ready for Eagle (<em>Guide to Advancement</em> 8.0.1 and 8.0.3). <span class="lab off">Official</span> A project doesn't have to go perfectly to show good leadership.</p>
-  <ul>
-    <li>Three to six board members, all at least 21. Eagle boards usually run 30 to 45 minutes.</li>
-    <li>It's held only after the council verifies your application. In Crossroads of the West, a council advancement committee member schedules and runs it.</li>
-    <li><strong>Who's in the room:</strong> parents and guardians shouldn't attend the board in any capacity. If they insist after being counseled, they must be allowed to observe. Your unit leader may stay, but only to observe, not to take part (<em>Guide to Advancement</em> 8.0.1.0). <span class="lab off">Official</span> Crossroads of the West encourages your unit leader and parents to come with you, for support before and after. <span class="lab loc">Crossroads council</span></li>
-  </ul>
-  <h3>Practice questions <span class="lab sug">Suggested</span></h3>
-  <p class="muted">These are practice questions, not an official list. Answer honestly in your own words; don't memorize scripts.</p>
-  <div class="row no-print">
-    <label for="boardCat" class="muted">Topic</label>
-    <select id="boardCat" style="width:auto"></select>
-    <button id="boardNext" type="button">Next question</button>
+  <div class="callout warn">
+    <strong>The October 2026 workbook: what changed</strong> (from Scouting America's 2026 workbook FAQ)
+    <ul>
+      <li><strong>Plan approval before work.</strong> You must finish the project plan and get the beneficiary's and Scoutmaster's approval before work begins. Starting January 1, 2027, this applies to every Scout, even those using the 2023 workbook.</li>
+      <li><strong>Which workbook.</strong> A Scout whose proposal was fully approved before January 1, 2027, on the 2023 workbook may keep using it. Everyone else uses the 2026 workbook.</li>
+      <li><strong>Finish before 18.</strong> The project is complete when you finish, sign, and date the report. Do that before your 18th birthday and put the same date on page 2 of the Eagle application. The beneficiary's and Scoutmaster's signatures can come after you turn 18.</li>
+      <li><strong>AI.</strong> The workbook and its Appendix C cover AI use. Talk with your leaders at the very start about whether and how you'll use AI, and disclose any AI use.</li>
+      <li><strong>Safety.</strong> At least two registered adults, age 21 or older, must be present at every work session. Attach copies of any permits to your plan.</li>
+    </ul>
+    <strong>Crossroads of the West:</strong> fill in the workbook in order, front to back, and don't begin the project until every required approval signature is in. <span class="lab loc">Crossroads council</span>
   </div>
-  <div class="flash no-print" id="boardQ" aria-live="polite">Press "Next question" to practice.</div>
-  <details>
-    <summary>See all questions</summary>
-    <div id="boardAll"></div>
-  </details>
+  <p>Approvers are there to help you succeed. Nobody (troop, district, or council) may add requirements, such as a minimum number of hours.</p>
 </section>
 
-<section id="packet" class="mine">
-  <h2>Final Eagle packet <span class="lab loc">Crossroads council</span></h2>
-  <p>This follows the council's <a href="https://www.utahscouts.org/eagle" target="_blank" rel="noopener">Eagle Scout Resources</a> page (read December 2026). Your unit advancement coordinator helps you assemble it.</p>
-  <p class="stat" id="packetCount">0 / 0</p>
-  <div id="packetList"></div>
-  <h3>Personal statement</h3>
-  <p>The application asks for a statement of your ambitions and purpose in life, plus your leadership roles and honors. <span class="lab off">Official</span> Roughly one page works well, though that isn't an official length. <span class="lab sug">Suggested</span> Think about school, career, values, service, and how you plan to keep giving back.</p>
-  <h3>References</h3>
-  <p>Ask the references on your application to write letters about how you live the Scout Oath and Law. Crossroads of the West prefers letters: give each reference a stamped envelope addressed to your district's council advancement vice chair, with your name on the back. You may help deliver them. The vice chair follows up with references, and your board of review won't be delayed if a letter never arrives (<em>Guide to Advancement</em> 9.0.1.7). <span class="lab loc">Crossroads council</span></p>
+<section id="planner" class="mine">
+  <h2>My Eagle project planner <span class="lab sug">Suggested</span></h2>
+  <p>A planning notebook to get you ready for the official workbook. <strong>It doesn't replace the workbook.</strong> Your proposal, plan, and report must be written by you, in the current official workbook.</p>
+
+  <h3 id="pl-idea">1. Idea and beneficiary</h3>
+  <div class="howto"><ol>
+    <li>Write the need in the beneficiary's words, not yours.</li>
+    <li>Confirm with them that they want the project.</li>
+  </ol></div>
+  <div class="two">
+    <div>
+      <label class="field" for="pjCat">Category</label>
+      <select id="pjCat" data-bind="proj.cat">
+        <option value="">Choose…</option>
+        <option>Parks and trails</option><option>Schools</option><option>Science and astronomy</option>
+        <option>Community help</option><option>History</option><option>Conservation</option><option>Other</option>
+      </select>
+      <label class="field" for="pjIdea">Project idea, in one sentence</label>
+      <input type="text" id="pjIdea" data-bind="proj.idea" autocomplete="off">
+      <label class="field" for="pjNeed">What need does it meet, and how did you find out?</label>
+      <textarea id="pjNeed" data-bind="proj.need"></textarea>
+    </div>
+    <div>
+      <label class="field" for="pjBen">Beneficiary organization</label>
+      <input type="text" id="pjBen" data-bind="proj.benef" autocomplete="off">
+      <label class="field" for="pjBenRole">Contact's role (for example, parks director)</label>
+      <input type="text" id="pjBenRole" data-bind="proj.benefRole" autocomplete="off">
+      <label class="check"><input type="checkbox" data-bind="proj.benefAgreed"><span>The beneficiary has said they want this project</span></label>
+      <label class="field" for="pjSuccess">How will you know it worked?</label>
+      <textarea id="pjSuccess" data-bind="proj.success"></textarea>
+      <label class="field" for="pjWhy">Why this project matters to me</label>
+      <textarea id="pjWhy" data-bind="proj.whyMe"></textarea>
+    </div>
+  </div>
+  <details>
+    <summary>Stuck? Brainstorm by category</summary>
+    <div id="brainstorm"></div>
+  </details>
+
+  <h3 id="pl-qual">2. Does it qualify? <span class="lab off">Based on Guide to Advancement 9.0.2</span></h3>
+  <div class="howto"><ol>
+    <li>Check every box honestly.</li>
+    <li>An unchecked box means rework the idea or ask your Scoutmaster, not "start anyway."</li>
+  </ol></div>
+  <div id="qualList"></div>
+  <p id="qualMsg" class="alert warn"></p>
+
+  <h3 id="pl-lead">3. Leadership plan <span class="lab sug">Suggested</span></h3>
+  <div class="howto"><ol>
+    <li>Approvers look for room to plan, develop, and direct others (<em>Guide to Advancement</em> 9.0.2).</li>
+    <li>List the jobs you'll hand off and who will do them (roles are fine, such as "two parents with trucks").</li>
+  </ol></div>
+  <div id="leadPlanList"></div>
+  <label class="field" for="pjDelegate">Jobs I'll hand off, and to whom</label>
+  <textarea id="pjDelegate" data-bind="proj.delegate"></textarea>
+
+  <h3 id="pl-proposal">4. Draft the proposal</h3>
+  <div class="howto"><ol>
+    <li>Get the current workbook from the official link in <a href="#resources">Resources</a>.</li>
+    <li>Talk with your leaders at the start about whether you'll use AI, and disclose any AI use. <span class="lab off">Official</span></li>
+    <li>Draft your answers here, then write the proposal yourself in the workbook, in order, front to back. <span class="lab loc">Crossroads council</span></li>
+    <li>The proposal doesn't need drawings or material lists; the detailed plan comes later (2026 workbook FAQ). <span class="lab off">Official</span></li>
+    <li>Start logging your hours now, in step 7. The 2026 workbook tracks hours from the proposal through the report.</li>
+  </ol></div>
+  <p class="fillhead">Fill in</p>
+  <label class="check"><input type="checkbox" data-bind="proj.aiTalk"><span>I've talked with my leaders about whether I'll use AI, and I'll disclose any AI use in the workbook <small>2026 workbook <span class="lab off">Official</span></small></span></label>
+  <label class="field" for="pjDesc">What the project is and who it helps</label>
+  <textarea id="pjDesc" data-bind="proj.desc"></textarea>
+  <label class="field" for="pjNeeds">What the project will need (people, materials, tools, permissions)</label>
+  <textarea id="pjNeeds" data-bind="proj.needs"></textarea>
+  <label class="field" for="pjPhases">Main phases or steps</label>
+  <textarea id="pjPhases" data-bind="proj.phases"></textarea>
+  <label class="field" for="pjEst">Rough cost estimate</label>
+  <input type="text" id="pjEst" data-bind="proj.estCost" autocomplete="off">
+
+  <h3 id="pl-approve">5. Proposal approvals <span class="lab off">Official</span></h3>
+  <div class="howto"><ol>
+    <li>Meet with each approver. Bring the workbook and be ready to answer the "Be ready to answer" questions in <a href="#project">The project</a>.</li>
+    <li>Crossroads of the West: the council approval comes through a council advancement committee member; contacts are on the council's <a href="https://www.utahscouts.org/eagle" target="_blank" rel="noopener">Eagle page</a>. <span class="lab loc">Crossroads council</span></li>
+    <li>No project work until all four signatures are in.</li>
+  </ol></div>
+  <p class="fillhead">Fill in the date each approver signed your proposal</p>
+  <div class="grid">
+    <div><label class="field" for="apB">Beneficiary</label><input type="date" id="apB" data-bind="proj.apBenef"></div>
+    <div><label class="field" for="apS">Scoutmaster</label><input type="date" id="apS" data-bind="proj.apSM"></div>
+    <div><label class="field" for="apC">Unit committee representative</label><input type="date" id="apC" data-bind="proj.apComm"></div>
+    <div><label class="field" for="apD">Council Eagle coordinator</label><input type="date" id="apD" data-bind="proj.apDist"></div>
+  </div>
+  <p id="apMsg" class="alert warn"></p>
+
+  <h3 id="pl-plan">6. Detailed plan</h3>
+  <div class="howto"><ol>
+    <li>Fill in the plan section of the workbook: materials, volunteers, schedule, budget, permits, and safety.</li>
+    <li>Show it to your beneficiary and Scoutmaster and record their input below.</li>
+    <li>Both must approve the plan before any work begins. From January 1, 2027, this applies to every Scout. <span class="lab off">Official</span></li>
+    <li>If you'll raise money, check the workbook to see whether you need the fundraising application (Appendix D) approved first.</li>
+  </ol></div>
+  <p class="fillhead">Fill in</p>
+  <div class="two">
+    <div>
+      <label class="field" for="pjMat">Materials and tools</label>
+      <textarea id="pjMat" data-bind="proj.materials"></textarea>
+      <label class="field" for="pjVolN">Volunteers needed</label>
+      <input type="number" id="pjVolN" min="0" data-bind="proj.volNeeded" inputmode="numeric">
+      <label class="field" for="pjVol">Where volunteers will come from, and their jobs</label>
+      <textarea id="pjVol" data-bind="proj.volunteers"></textarea>
+      <label class="field" for="pjDates">Work date(s) and backup date</label>
+      <input type="text" id="pjDates" data-bind="proj.workDates" autocomplete="off">
+    </div>
+    <div>
+      <p class="field" style="margin-bottom:.2rem">Budget</p>
+      <div class="listrow budget listhead" aria-hidden="true"><span>Item</span><span>Cost ($)</span><span></span></div>
+      <div id="budgetList"></div>
+      <div class="row"><button class="ghost small" id="budgetAdd" type="button">+ Add item</button> <strong id="budgetTotal">Total: $0.00</strong></div>
+      <label class="field" for="pjFund">How you'll pay for it (donations, fundraising, beneficiary)</label>
+      <textarea id="pjFund" data-bind="proj.funding"></textarea>
+      <label class="check"><input type="checkbox" data-bind="proj.fundNeeded"><span>I'll need to fundraise <small>Some fundraising needs a separate fundraising application approved first. <span class="lab off">Official</span></small></span></label>
+      <div id="fundRow" class="grid"><div><label class="field" for="apF">Fundraising application approved</label><input type="date" id="apF" data-bind="proj.apFund"></div></div>
+    </div>
+  </div>
+  <h4>Safety <span class="lab off">Official: Guide to Safe Scouting</span></h4>
+  <div id="safetyList"></div>
+  <label class="field" for="pjHaz">Hazards and how you'll handle them</label>
+  <textarea id="pjHaz" data-bind="proj.hazards"></textarea>
+  <div class="two">
+    <div><label class="field" for="pjInB">Input from my beneficiary on the plan</label><textarea id="pjInB" data-bind="proj.inBenef"></textarea></div>
+    <div><label class="field" for="pjInS">Input from my Scoutmaster on the plan</label><textarea id="pjInS" data-bind="proj.inSM"></textarea></div>
+  </div>
+  <label class="check"><input type="checkbox" data-bind="proj.planDone"><span><strong>My project plan is written in the workbook and approved by the beneficiary and Scoutmaster</strong> <small>Required before any work begins <span class="lab off">Official</span></small></span></label>
+
+  <h3 id="pl-do">7. Carrying it out and the final report</h3>
+  <div class="howto"><ol>
+    <li>Hold a safety briefing at the start of each work day. <span class="lab sug">Suggested</span></li>
+    <li>Keep the sign-in sheet and log hours below.</li>
+    <li>Write down what changed from the plan.</li>
+    <li>Write the report soon after. Writing it counts toward project hours, and hours don't need billing-level accuracy (2026 workbook FAQ).</li>
+    <li>Sign and date the report before your 18th birthday, and put that same date on page 2 of the Eagle application. <span class="lab off">Official</span></li>
+  </ol></div>
+  <p class="fillhead">Fill in</p>
+  <p class="field" style="margin-bottom:.2rem">Hours log</p>
+  <p class="muted" style="margin-top:0">The 2026 workbook builds an hours table from the proposal through the report. Log as you go; estimates are fine. Use roles or counts, not names.</p>
+  <div class="listrow hours listhead" aria-hidden="true"><span>Date</span><span>Activity</span><span>Who</span><span>Hours</span><span></span></div>
+  <div id="hoursList"></div>
+  <div class="row"><button class="ghost small" id="hoursAdd" type="button">+ Add entry</button> <strong id="hoursTotal"></strong></div>
+  <div id="execList"></div>
+  <label class="field" for="pjChanges">What changed from the plan, and why</label>
+  <textarea id="pjChanges" data-bind="proj.changes"></textarea>
+  <label class="field" for="pjLearned">What I learned about leading</label>
+  <textarea id="pjLearned" data-bind="proj.learned"></textarea>
+  <label class="check"><input type="checkbox" data-bind="proj.execDone"><span><strong>Project work is finished</strong></span></label>
+  <label class="field" for="pjRepDate">Date I signed and dated my report</label>
+  <input type="date" id="pjRepDate" data-bind="proj.reportDate" style="max-width:14rem">
+  <label class="check"><input type="checkbox" data-bind="proj.reportSigned"><span><strong>Final report finished, signed, and dated by me</strong> <small>Before my 18th birthday; the same date goes on page 2 of the Eagle application. The beneficiary and Scoutmaster also sign (their signatures may come after 18). <span class="lab off">Official</span></small></span></label>
+
+  <h3>Planning exercise <span class="lab sug">Suggested</span></h3>
+  <p>Trade planners with a partner. Each of you writes down the three things most likely to go wrong in the other's project and one way to prevent each. Then trade back and add the best ones to your hazards and backup plans.</p>
 </section>
 
 <section id="plan" class="mine">
   <h2>My timeline <span class="lab sug">Suggested</span></h2>
   <p>Pick target dates. The timeline below uses your Life date from the dashboard and flags anything that lands after your 18th birthday.</p>
+  <div class="howto">
+    <h3>Your steps</h3>
+    <ol>
+      <li>Start from your 18th birthday and work backward.</li>
+      <li>Allow time for approvals and the council's verification. Ask your district Eagle contact how long it's taking.</li>
+      <li>Pick a date for each milestone below. Any target other than the board that lands on or after your 18th birthday shows up in "Needs attention" on your dashboard.</li>
+    </ol>
+  </div>
+  <p class="fillhead">Fill in</p>
   <div class="grid">
     <div><label class="field" for="pBadges">All merit badges done</label><input type="date" id="pBadges" data-bind="plan.pBadges"></div>
     <div><label class="field" for="pProposal">Proposal approved</label><input type="date" id="pProposal" data-bind="plan.pProposal"></div>
     <div><label class="field" for="pProject">Project carried out</label><input type="date" id="pProject" data-bind="plan.pProject"></div>
+    <div><label class="field" for="pSMC">Scoutmaster conference</label><input type="date" id="pSMC" data-bind="plan.pSMC"></div>
     <div><label class="field" for="pApp">Application turned in</label><input type="date" id="pApp" data-bind="plan.pApp"></div>
+    <div><label class="field" for="pBoard">Board of review (may be after 18)</label><input type="date" id="pBoard" data-bind="plan.pBoard"></div>
   </div>
   <label class="field" for="pFirst">My very next step</label>
   <input type="text" id="pFirst" data-bind="plan.pFirst" autocomplete="off">
@@ -629,6 +801,70 @@
     <button class="ghost act-print" type="button">Print my plan</button>
     <span class="muted act-msg" aria-live="polite"></span>
   </div>
+</section>
+
+<section id="packet" class="mine">
+  <h2>Final Eagle packet <span class="lab loc">Crossroads council</span></h2>
+  <p>This follows the council's <a href="https://www.utahscouts.org/eagle" target="_blank" rel="noopener">Eagle Scout Resources</a> page (read December 2026). Your unit advancement coordinator helps you assemble it.</p>
+  <div class="howto">
+    <h3>Your steps</h3>
+    <ol>
+      <li>Fill in the whole application and check every date against Scoutbook.</li>
+      <li>Hand out reference envelopes early.</li>
+      <li>Write your statement (draft it below).</li>
+      <li>Your unit advancement coordinator submits the application for council verification.</li>
+      <li>Then the full packet goes to your district's council advancement vice chair.</li>
+    </ol>
+  </div>
+  <p class="fillhead">Fill in</p>
+  <p class="stat" id="packetCount">0 / 0</p>
+  <div id="packetList"></div>
+  <h3>Personal statement</h3>
+  <p>The application asks for a statement of your ambitions and purpose in life, plus your leadership roles and honors. <span class="lab off">Official</span> Roughly one page works well, though that isn't an official length. <span class="lab sug">Suggested</span> Think about school, career, values, service, and how you plan to keep giving back.</p>
+  <label class="field" for="kStmt">Draft: my ambitions and purpose in life</label>
+  <textarea id="kStmt" data-bind="packet.stmtDraft" rows="7"></textarea>
+  <label class="field" for="kHonors">Positions and honors (school, religious group, camp, community, awards)</label>
+  <textarea id="kHonors" data-bind="packet.honors" rows="6"></textarea>
+  <h3>References</h3>
+  <p>Ask the references on your application to write letters about how you live the Scout Oath and Law. Crossroads of the West prefers letters: give each reference a stamped envelope addressed to your district's council advancement vice chair, with your name on the back. You may help deliver them. The vice chair follows up with references, and your board of review won't be delayed if a letter never arrives (<em>Guide to Advancement</em> 9.0.1.7). <span class="lab loc">Crossroads council</span></p>
+</section>
+
+<section id="board">
+  <h2>The board of review</h2>
+  <p>The board isn't a test of Scout skills or merit badge facts. It's a conversation about your experience in Scouting, how you've grown, and whether you're ready for Eagle (<em>Guide to Advancement</em> 8.0.1 and 8.0.3). <span class="lab off">Official</span> A project doesn't have to go perfectly to show good leadership.</p>
+  <ul>
+    <li>Three to six board members, all at least 21. Eagle boards usually run 30 to 45 minutes.</li>
+    <li>It's held only after the council verifies your application. In Crossroads of the West, a council advancement committee member schedules and runs it.</li>
+    <li><strong>Who's in the room:</strong> parents and guardians shouldn't attend the board in any capacity. If they insist after being counseled, they must be allowed to observe. Your unit leader may stay, but only to observe, not to take part (<em>Guide to Advancement</em> 8.0.1.0). <span class="lab off">Official</span> Crossroads of the West encourages your unit leader and parents to come with you, for support before and after. <span class="lab loc">Crossroads council</span></li>
+    <li>Wear your field uniform, as complete and correct as you can. It's preferred, but a board can't turn you down over uniform or attire if you're clean and neat (8.0.0.4). <span class="lab off">Official</span></li>
+  </ul>
+  <div class="howto">
+    <h3>Your steps</h3>
+    <ol>
+      <li>Wait for the council to verify your application. A council advancement committee member will contact you to schedule the board. <span class="lab loc">Crossroads council</span></li>
+      <li>Reread your workbook and your statement.</li>
+      <li>Practice with the questions below, out loud, with a parent or friend. <span class="lab sug">Suggested</span></li>
+      <li>Note a few real stories you can tell.</li>
+    </ol>
+  </div>
+  <h3>Practice questions <span class="lab sug">Suggested</span></h3>
+  <p class="muted">These are practice questions, not an official list. Answer honestly in your own words; don't memorize scripts.</p>
+  <div class="row no-print">
+    <label for="boardCat" class="muted">Topic</label>
+    <select id="boardCat" style="width:auto"></select>
+    <button id="boardNext" type="button">Next question</button>
+  </div>
+  <div class="flash no-print" id="boardQ" aria-live="polite">Press "Next question" to practice.</div>
+  <details>
+    <summary>See all questions</summary>
+    <div id="boardAll"></div>
+  </details>
+  <p class="fillhead">Fill in</p>
+  <div class="two">
+    <div><label class="field" for="dBoardDate">Board date</label><input type="date" id="dBoardDate" data-bind="dash.boardDate"></div>
+    <div><label class="field" for="dBoardNotes">Stories and examples I want to remember</label><textarea id="dBoardNotes" data-bind="dash.boardNotes"></textarea></div>
+  </div>
+  <label class="check"><input type="checkbox" data-bind="dash.board"><span><strong>Board of review passed</strong> <small>Requirement 7</small></span></label>
 </section>
 
 <section id="myths">
@@ -651,7 +887,7 @@
 
 <section id="resources">
   <h2>Official resources</h2>
-  <p>This page summarizes; these sources decide. Rules change, so check them before relying on anything here. Last reviewed December 17, 2026.</p>
+  <p>This page summarizes; these sources decide. Rules change, so check them before relying on anything here. Last reviewed December 18, 2026.</p>
   <h3>Scouting America</h3>
   <ul>
     <li><a href="https://www.scouting.org/programs/scouts-bsa/advancement-and-awards/eagle-scout-workbook/" target="_blank" rel="noopener">Eagle Scout Service Project Workbook</a>: the October 2026 revision, with Appendices A–D (D is the fundraising application)</li>
@@ -714,6 +950,7 @@
     for (var i = 0; i < Math.min(n, 40); i++) S.electives.push({ name: "Elective " + (i + 1), st: "done" });
   }
   if (!S.plan.pRank) S.plan.pRank = "Star";
+  if (!Array.isArray(S.proj.hours)) S.proj.hours = [];
 
   function save(k) { store.set(KEYS[k], S[k]); refresh(); }
 
@@ -833,7 +1070,7 @@
     if (!S.lead.length) box.appendChild(el("p", { "class": "muted" }, "No positions added yet."));
     S.lead.forEach(function (p, i) {
       var row = el("div", { "class": "listrow lead" });
-      var nm = el("input", { type: "text", "class": "nm", placeholder: "e.g. Senior Patrol Leader", "aria-label": "Position " + (i + 1) });
+      var nm = el("input", { type: "text", "class": "nm", list: "porList", placeholder: "e.g. Patrol leader", "aria-label": "Position " + (i + 1) });
       nm.value = p.name || "";
       var st = el("input", { type: "date", "aria-label": "Position " + (i + 1) + " start date" }); st.value = p.start || "";
       var en = el("input", { type: "date", "aria-label": "Position " + (i + 1) + " end date" }); en.value = p.end || "";
@@ -925,6 +1162,46 @@
   function budgetTotal() { return S.proj.budget.reduce(function (s, r) { var v = parseFloat(r.cost); return s + (isFinite(v) && v > 0 ? v : 0); }, 0); }
   $("budgetAdd").addEventListener("click", function () { S.proj.budget.push({ item: "", cost: "" }); save("proj"); renderBudget(); var ins = $("budgetList").querySelectorAll("input[type=text]"); if (ins.length) ins[ins.length - 1].focus(); });
 
+  function reportDone() { return !!S.proj.reportSigned || !!parseDate(S.proj.reportDate); }
+  function smcDone() { return !!S.dash.smc || !!parseDate(S.dash.smcDate); }
+  function refCount() {
+    var n = ["refParent", "refRelig", "refEdu", "refOther1", "refOther2"].filter(function (k) { return S.dash[k]; }).length;
+    if (S.dash.refEmp) n++;
+    return { n: n, need: S.dash.refEmpNA ? 5 : 6 };
+  }
+
+  /* ---------- Hours log ---------- */
+  var HOURTYPES = [["plan", "Planning"], ["work", "Work"], ["report", "Report writing"]];
+  function renderHours() {
+    var box = $("hoursList"); box.innerHTML = "";
+    if (!S.proj.hours.length) box.appendChild(el("p", { "class": "muted" }, "No hours logged yet."));
+    S.proj.hours.forEach(function (r, i) {
+      var row = el("div", { "class": "listrow hours" });
+      var d = el("input", { type: "date", "aria-label": "Hours entry " + (i + 1) + " date" }); d.value = r.date || "";
+      var t = el("select", { "aria-label": "Hours entry " + (i + 1) + " activity" });
+      HOURTYPES.forEach(function (o) { t.appendChild(el("option", { value: o[0] }, o[1])); });
+      t.value = r.type || "plan";
+      var w = el("input", { type: "text", "class": "who", placeholder: "e.g. me, or 8 volunteers", "aria-label": "Hours entry " + (i + 1) + " who" }); w.value = r.who || "";
+      var h = el("input", { type: "number", min: "0", step: "0.25", inputmode: "decimal", "aria-label": "Hours entry " + (i + 1) + " hours" }); h.value = r.hours == null ? "" : r.hours;
+      var del = el("button", { type: "button", "class": "ghost small", "aria-label": "Remove hours entry " + (i + 1) }, "✕");
+      var hd = function () { r.date = d.value; save("proj"); };
+      d.addEventListener("input", hd); d.addEventListener("change", hd);
+      t.addEventListener("change", function () { r.type = t.value; save("proj"); });
+      w.addEventListener("input", function () { r.who = w.value; save("proj"); });
+      h.addEventListener("input", function () { r.hours = h.value; save("proj"); });
+      del.addEventListener("click", function () { S.proj.hours.splice(i, 1); save("proj"); renderHours(); });
+      row.appendChild(d); row.appendChild(t); row.appendChild(w); row.appendChild(h); row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+  function hoursTotals() {
+    var t = { plan: 0, work: 0, report: 0, all: 0 };
+    S.proj.hours.forEach(function (r) { var v = parseFloat(r.hours); if (isFinite(v) && v > 0) { t[t.hasOwnProperty(r.type) ? r.type : "plan"] += v; t.all += v; } });
+    return t;
+  }
+  function fmtH(v) { return (Math.round(v * 100) / 100) + " h"; }
+  $("hoursAdd").addEventListener("click", function () { S.proj.hours.push({ date: "", type: "plan", who: "", hours: "" }); save("proj"); renderHours(); var ins = $("hoursList").querySelectorAll("input[type=date]"); if (ins.length) ins[ins.length - 1].focus(); });
+
   var APPROVALS = [["apBenef", "beneficiary"], ["apSM", "Scoutmaster"], ["apComm", "troop committee"], ["apDist", "district or council"]];
   function approvalsDone() { return APPROVALS.filter(function (a) { return parseDate(S.proj[a[0]]); }).length; }
 
@@ -958,21 +1235,21 @@
 
   /* ---------- Workflow ---------- */
   var WF = [
-    { t: "Idea and need", who: "You", lab: "sug", done: function () { return !!(S.proj.idea && S.proj.need); },
+    { t: "Idea and need", who: "You", lab: "sug", go: ["#pl-idea", "Fill in planner step 1"], done: function () { return !!(S.proj.idea && S.proj.need); },
       d: "Find a real need before you pick a project. Talk to organizations, look around your community, and write the need in one or two sentences." },
-    { t: "Beneficiary", who: "You and the beneficiary", lab: "off", done: function () { return !!(S.proj.benef && S.proj.benefAgreed); },
+    { t: "Beneficiary", who: "You and the beneficiary", lab: "off", go: ["#pl-idea", "Record the beneficiary in planner step 1"], done: function () { return !!(S.proj.benef && S.proj.benefAgreed); },
       d: "The beneficiary must be a school, religious group, or community organization, not Scouting America or a business. Meet with them and confirm they want the project." },
-    { t: "Proposal approved", who: "Beneficiary, Scoutmaster, unit committee representative, council Eagle coordinator", lab: "off", done: function () { return approvalsDone() === 4; },
+    { t: "Proposal approved", who: "Beneficiary, Scoutmaster, unit committee representative, council Eagle coordinator", lab: "off", go: ["#pl-proposal", "Draft the proposal in planner step 4, then record approvals in step 5"], done: function () { return approvalsDone() === 4; },
       d: "Write the proposal yourself in the current workbook, filling it in front to back, then get all four signatures. In Crossroads of the West, the council Eagle coordinator for Silver Sage District gives the council approval. Don't start any project work before this." },
-    { t: "Project plan", who: "You write it; beneficiary and Scoutmaster approve it", lab: "off", done: function () { return !!S.proj.planDone; },
+    { t: "Project plan", who: "You write it; beneficiary and Scoutmaster approve it", lab: "off", go: ["#pl-plan", "Fill in planner step 6"], done: function () { return !!S.proj.planDone; },
       d: "Work out materials, volunteers, schedule, budget, permits, and safety in the workbook's plan section. Under the 2026 workbook (and for every Scout from January 1, 2027), the beneficiary and Scoutmaster must approve the plan before work begins. If you'll fundraise, get the fundraising application (Appendix D) approved first." },
-    { t: "Do the project", who: "You lead; volunteers help; at least two registered adults 21+ present", lab: "off", done: function () { return !!S.proj.execDone; },
+    { t: "Do the project", who: "You lead; volunteers help; at least two registered adults 21+ present", lab: "off", go: ["#pl-do", "Log hours and changes in planner step 7"], done: function () { return !!S.proj.execDone; },
       d: "Lead the work. Delegate jobs, keep everyone safe, keep a sign-in sheet, and take photos. At least two registered adults, age 21 or older, must be at every work session. Adapt when things change and write down what changed." },
-    { t: "Final report", who: "You sign and date it; beneficiary and Scoutmaster sign", lab: "off", done: function () { return !!S.proj.reportSigned; },
+    { t: "Final report", who: "You sign and date it; beneficiary and Scoutmaster sign", lab: "off", go: ["#pl-do", "Record your report date in planner step 7"], done: reportDone,
       d: "Write the report in the workbook: what happened, what changed, what you learned, and the hours. The project is complete when you finish, sign, and date the report, which must happen before your 18th birthday. Put that same date on page 2 of the Eagle application. The beneficiary's and Scoutmaster's signatures may come after you turn 18." },
-    { t: "Eagle application", who: "You, your unit advancement coordinator, the council office", lab: "loc", done: function () { return !!S.dash.appSent; },
+    { t: "Eagle application", who: "You, your unit advancement coordinator, the council office", lab: "loc", go: ["#packet", "Open the final packet checklist"], done: function () { return !!S.dash.appSent; },
       d: "Crossroads of the West: fill in the whole application, including references. Your unit advancement coordinator helps assemble the packet and submits the application to the council office for verification, in person or by email. Then the workbook, application, verification, reference letters, and your statement go to your district's council advancement vice chair." },
-    { t: "Board of review", who: "A council advancement committee member schedules it; 3–6 adults, all 21+", lab: "off", done: function () { return !!S.dash.board; },
+    { t: "Board of review", who: "A council advancement committee member schedules it; 3–6 adults, all 21+", lab: "off", go: ["#board", "Prepare for the board of review"], done: function () { return !!S.dash.board; },
       d: "A conversation about your experience, growth, and readiness, usually 30 to 45 minutes. It's held only after the council verifies your application, and it can't be postponed because references didn't respond. It may be held up to 24 months after your 18th birthday. Your unit leader may sit in only to observe. Parents and guardians shouldn't attend the board itself; if they insist after being counseled, they may observe (Guide to Advancement 8.0.1.0)." }
   ];
   var wfSel = -1;
@@ -996,6 +1273,7 @@
     h.appendChild(el("span", { "class": "lab " + s.lab }, labText[s.lab]));
     d.appendChild(h);
     d.appendChild(el("p", null, s.d));
+    if (s.go) { var gp = el("p"); gp.appendChild(el("a", { href: s.go[0], "class": "go" }, s.go[1] + " →")); d.appendChild(gp); }
     var who = el("p", { "class": "muted" }); who.textContent = "Who's involved: " + s.who; d.appendChild(who);
     d.appendChild(el("p", { "class": s.done() ? "alert ok" : "alert warn" }, s.done() ? "Marked done in your planner or dashboard." : "Not marked done yet."));
   }
@@ -1017,8 +1295,8 @@
       { n: "2. Scout spirit", f: S.dash.spirit ? 1 : 0 },
       { n: "3. 21 merit badges", f: b.counted / 21, txt: b.counted + " / 21" },
       { n: "4. Six months of leadership", f: leadF, txt: leadF >= 1 ? "Done" : ld + " / " + ln + " days" },
-      { n: "5. Eagle project", f: S.proj.reportSigned ? 1 : steps / 6, txt: S.proj.reportSigned ? "Done" : steps + " of 6 steps" },
-      { n: "6. Scoutmaster conference", f: S.dash.smc ? 1 : 0 },
+      { n: "5. Eagle project", f: reportDone() ? 1 : steps / 6, txt: reportDone() ? "Done" : steps + " of 6 steps" },
+      { n: "6. Scoutmaster conference", f: smcDone() ? 1 : 0 },
       { n: "7. Board of review", f: S.dash.board ? 1 : 0 }
     ];
   }
@@ -1052,7 +1330,7 @@
     if (bday) {
       var deadline = addDays(bday, -1), left = days(t, bday);
       out.push([left < 0 ? "bad" : (left < 180 ? "warn" : "ok"), "Requirements 1–6 must be done by " + fmt(deadline) + (left >= 0 ? " (" + left + " days from today)." : ".")]);
-      if (!S.proj.reportSigned && left >= 0) out.push([left < 120 ? "bad" : "warn", "Your Eagle project report must be finished, signed, and dated by you before your 18th birthday."]);
+      if (!reportDone() && left >= 0) out.push([left < 120 ? "bad" : "warn", "Your Eagle project report must be finished, signed, and dated by you before your 18th birthday."]);
       if (life) {
         var earliest = addMonths(life, 6);
         if (earliest >= bday) out.push(["bad", "Six months after your Life date is " + fmt(earliest) + ", after your 18th birthday. Talk to your Scoutmaster now."]);
@@ -1066,13 +1344,15 @@
           if (left >= 0 && w < b.weeks + 4) out.push([w < b.weeks ? "bad" : "warn", b.name + " needs about " + b.weeks + " weeks of tracking, and you have about " + w + " weeks left." + (S.badges[b.id] === "prog" ? " Keep going and finish it." : " Start it now.")]);
         }
       });
-      [["pBadges", "Merit badges"], ["pProposal", "Proposal approval"], ["pProject", "Project"], ["pApp", "Application"]].forEach(function (x) {
+      var rd = parseDate(S.proj.reportDate);
+      if (rd && rd >= bday) out.push(["bad", "Your report date is on or after your 18th birthday. The report must be signed and dated before you turn 18."]);
+      [["pBadges", "Merit badges"], ["pProposal", "Proposal approval"], ["pProject", "Project"], ["pSMC", "Scoutmaster conference"], ["pApp", "Application"]].forEach(function (x) {
         var d = parseDate(S.plan[x[0]]); if (d && d >= bday) out.push(["bad", "Your target date for: " + x[1] + " is on or after your 18th birthday."]);
       });
     }
     var pp = parseDate(S.plan.pProposal), pj = parseDate(S.plan.pProject);
     if (pp && pj && pj < pp) out.push(["warn", "Your project date is before your proposal approval date. Approval has to come first."]);
-    if ((S.proj.execDone || pj && pj <= t) && approvalsDone() < 4 && !S.proj.reportSigned) out.push(["bad", "Project work shouldn't start until all four proposal approvals are signed."]);
+    if ((S.proj.execDone || pj && pj <= t) && approvalsDone() < 4 && !reportDone()) out.push(["bad", "Project work shouldn't start until all four proposal approvals are signed."]);
     if (S.proj.fundNeeded && !parseDate(S.proj.apFund) && S.proj.execDone) out.push(["warn", "You planned to fundraise but haven't recorded a fundraising approval."]);
     if (!out.some(function (a) { return a[0] !== "ok"; })) out.push(["ok", "Nothing urgent. Keep going."]);
     return out;
@@ -1114,6 +1394,10 @@
     else { am.className = "alert warn"; am.textContent = a + " of 4 approvals recorded. Don't start project work yet."; }
     $("fundRow").style.display = S.proj.fundNeeded ? "" : "none";
     $("budgetTotal").textContent = "Total: $" + budgetTotal().toFixed(2);
+    var ht = hoursTotals();
+    $("hoursTotal").textContent = "Planning: " + fmtH(ht.plan) + " · Work: " + fmtH(ht.work) + " · Report: " + fmtH(ht.report) + " · Total: " + fmtH(ht.all);
+    var rc = refCount();
+    $("refMsg").textContent = rc.n + " of " + rc.need + " references asked.";
   }
 
   /* ---------- Board of review ---------- */
@@ -1145,9 +1429,9 @@
   var PACKET = [
     ["p_app", "Eagle Scout Rank Application filled in completely, including the references section", "Dates checked against Scoutbook; project completion date on page 2 matches your report"],
     ["p_env", "Reference letter requests handed out", "Stamped envelopes addressed to your district's council advancement vice chair, your name on the back, given to each reference"],
-    ["p_verify", "Application verified by the council office", "Your unit advancement coordinator submits it, in person or by email"],
-    ["p_workbook", "Completed project workbook", "Proposal, plan, and report filled out completely, with every signature in the report section"],
     ["p_statement", "Statement of your goals (ambitions and life purpose)", "Plus a list of positions held in religious groups, schools, camps, and community organizations"],
+    ["p_workbook", "Completed project workbook", "Proposal, plan, and report filled out completely, with every signature in the report section"],
+    ["p_verify", "Application verified by the council office", "Your unit advancement coordinator submits it, in person or by email"],
     ["p_letters", "Reference letters", "Sent straight to the vice chair; your board won't be held up waiting for them"],
     ["p_submit", "Everything sent to your district's council advancement vice chair", "Workbook, application, council verification, letters, and statement"],
     ["p_copies", "Copies of everything for yourself", "Suggested"]
@@ -1213,11 +1497,16 @@
     L.push("", "Project: " + (S.proj.idea || "not chosen yet"));
     if (S.proj.benef) L.push("Beneficiary: " + S.proj.benef);
     L.push("Proposal approvals: " + approvalsDone() + " of 4");
+    var ht = hoursTotals(); if (ht.all) L.push("Hours logged: " + fmtH(ht.all) + " (planning " + fmtH(ht.plan) + ", work " + fmtH(ht.work) + ", report " + fmtH(ht.report) + ")");
+    if (S.proj.reportDate) L.push("Report signed and dated: " + fmt(parseDate(S.proj.reportDate)));
+    var rc = refCount(); L.push("References asked: " + rc.n + " of " + rc.need);
     L.push("", "Target dates:");
     L.push("  Merit badges done: " + fmt(parseDate(S.plan.pBadges)));
     L.push("  Proposal approved: " + fmt(parseDate(S.plan.pProposal)));
     L.push("  Project carried out: " + fmt(parseDate(S.plan.pProject)));
+    L.push("  Scoutmaster conference: " + fmt(parseDate(S.plan.pSMC)));
     L.push("  Application turned in: " + fmt(parseDate(S.plan.pApp)));
+    L.push("  Board of review: " + fmt(parseDate(S.plan.pBoard)));
     L.push("", "My next step: " + (S.plan.pFirst || ""));
     return L.join("\n");
   }
@@ -1239,7 +1528,7 @@
   function refresh() {
     updateBadges(); updatePlannerMsgs(); updateDashboard(); renderWorkflow(); renderTimeline(); countPacket();
   }
-  renderRequired(); renderElectives(); renderLead(); renderBudget();
+  renderRequired(); renderElectives(); renderLead(); renderBudget(); renderHours();
   refresh();
   window.__t2e = { S: S, planText: planText, exportData: exportData, leadershipDays: leadershipDays, alerts: alerts };
 })();
