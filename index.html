@@ -780,12 +780,12 @@
     <ol>
       <li>Start from your 18th birthday and work backward.</li>
       <li>Allow time for approvals and the council's verification. Ask your district Eagle contact how long it's taking.</li>
-      <li>Pick a date for each milestone below. Any target other than the board that lands on or after your 18th birthday shows up in "Needs attention" on your dashboard.</li>
+      <li>For each milestone below, enter the date it happened if it's done, or the date you're aiming for if it isn't. A past date counts as done, and the rest of the timeline moves to start from there.</li>
     </ol>
   </div>
-  <p class="fillhead">Fill in</p>
+  <p class="fillhead">Fill in: the date it happened, or the date you're aiming for</p>
   <div class="grid">
-    <div><label class="field" for="pBadges">All merit badges done</label><input type="date" id="pBadges" data-bind="plan.pBadges"></div>
+    <div><label class="field" for="pBadges">All merit badges earned</label><input type="date" id="pBadges" data-bind="plan.pBadges"></div>
     <div><label class="field" for="pProposal">Proposal approved</label><input type="date" id="pProposal" data-bind="plan.pProposal"></div>
     <div><label class="field" for="pProject">Project carried out</label><input type="date" id="pProject" data-bind="plan.pProject"></div>
     <div><label class="field" for="pSMC">Scoutmaster conference</label><input type="date" id="pSMC" data-bind="plan.pSMC"></div>
@@ -795,7 +795,7 @@
   <label class="field" for="pFirst">My very next step</label>
   <input type="text" id="pFirst" data-bind="plan.pFirst" autocomplete="off">
   <h3>My timeline</h3>
-  <p class="muted"><span class="kind done">Done</span> you've marked it on this page. <span class="kind target">Your target</span> a date you picked above. <span class="kind">Estimate</span> a suggested pace counted from the step before it or from today, whichever is later. Estimates are a planning suggestion, not a requirement; move faster if you can.</p>
+  <p class="muted"><span class="kind done">Done</span> you've marked it on this page or entered a date that has passed. <span class="kind target">Your target</span> a future date you picked above. <span class="kind">Estimate</span> a suggested pace counted from the step before it or from today, whichever is later. Estimates are a planning suggestion, not a requirement; move faster if you can.</p>
   <ul class="timeline" id="timeline"></ul>
   <div class="toolbar">
     <button class="act-copy" type="button">Copy my plan as text</button>
@@ -1376,6 +1376,7 @@
     var cur = life && life > t ? life : t, items = [];
     function step(o) {
       var d = null, kind;
+      if (o.target && o.target <= t) { o.done = true; o.actual = o.actual || o.target; }
       if (o.done) { kind = "done"; d = o.actual || null; }
       else if (o.target) { kind = "target"; d = o.target; }
       else { kind = "est"; d = ("fixed" in o) ? o.fixed : addDays(later(o.after || cur, t), o.gap || 0); }
@@ -1384,23 +1385,33 @@
       items.push({ d: d, kind: kind, text: o.text, tag: o.tag, late: o.late === false ? false : true, lateLimit: o.lateLimit });
       return d;
     }
+    // Project stages: a later stage done (by checkbox or a past date) means the earlier ones are done too.
+    var apDates0 = APPROVALS.map(function (a) { return parseDate(S.proj[a[0]]); }).filter(Boolean);
+    function past(x) { var d = parseDate(x); return !!(d && d <= t); }
+    var stage = 0;
+    if (WF[0].done() && WF[1].done()) stage = 1;
+    if (apDates0.length === 4 || past(S.plan.pProposal)) stage = 2;
+    if (S.proj.planDone) stage = 3;
+    if (S.proj.execDone || past(S.plan.pProject)) stage = 4;
+    if (reportDone()) stage = 5;
+    if (S.dash.appSent || past(S.plan.pApp) || S.dash.board || past(S.plan.pBoard)) stage = 5;
     // 1. Life
     step({ tag: "adv", text: "Earn Life. Start a leadership position and the long merit badges (Personal Fitness, Personal Management, Family Life) if not done.",
       done: isLife && life && life <= t, actual: life, target: life, gap: 0 });
     // 2. Need and beneficiary
-    step({ tag: "proj", text: "Find a need and a beneficiary who wants the project.", done: WF[0].done() && WF[1].done(), gap: 14 });
+    step({ tag: "proj", text: "Find a need and a beneficiary who wants the project.", done: stage >= 1, gap: 14 });
     // 3. Proposal approved
     var apDates = APPROVALS.map(function (a) { return parseDate(S.proj[a[0]]); }).filter(Boolean);
     var apLast = apDates.length === 4 ? apDates.reduce(function (a, b) { return a > b ? a : b; }) : null;
-    step({ tag: "proj", text: "Write the proposal and get all four approvals.", done: !!apLast, actual: apLast, target: parseDate(S.plan.pProposal), gap: 30 });
+    step({ tag: "proj", text: "Write the proposal and get all four approvals.", done: !!apLast || stage >= 2, actual: apLast, target: parseDate(S.plan.pProposal), gap: 30 });
     // 4. Plan approved
-    step({ tag: "proj", text: "Write the detailed plan; beneficiary and Scoutmaster approve it. Recruit volunteers and line up materials.", done: !!S.proj.planDone, gap: 30 });
+    step({ tag: "proj", text: "Write the detailed plan; beneficiary and Scoutmaster approve it. Recruit volunteers and line up materials.", done: stage >= 3, gap: 30 });
     // 5. Project work
     var pj = parseDate(S.plan.pProject);
-    step({ tag: "proj", text: "Carry out the project.", done: !!S.proj.execDone, actual: pj && pj <= t ? pj : null, target: pj, gap: 30 });
+    step({ tag: "proj", text: "Carry out the project.", done: stage >= 4, actual: pj && pj <= t ? pj : null, target: pj, gap: 30 });
     // 6. Report
     var rd = parseDate(S.proj.reportDate);
-    var reportD = step({ tag: "proj", text: "Finish, sign, and date the project report (before your 18th birthday).", done: reportDone(), actual: rd, gap: 14 });
+    var reportD = step({ tag: "proj", text: "Finish, sign, and date the project report (before your 18th birthday).", done: stage >= 5, actual: rd, gap: 14 });
     // 7. Merit badges (in parallel)
     var b = badgeStats();
     var badgesD = step({ tag: "adv", text: "All 21 merit badges earned.", done: b.reqDone === 13 && b.elecDone >= 8, target: parseDate(S.plan.pBadges), after: reportD, gap: 0, chain: false });
