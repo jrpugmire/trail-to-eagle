@@ -460,8 +460,90 @@
   <h2>Activity: Would it qualify? <span class="lab off">Based on official rules</span></h2>
   <p>Read each idea and decide, then click to check. Working with a group? Talk it over before anyone clicks.</p>
   <p class="stat" id="quizScore" aria-live="polite">0 / 0 correct</p>
-  <div id="quizList"></div>
+  <div id="quizList">
+    <div class="scenario" data-a="yes" data-why="A real need from an eligible beneficiary, with planning and leadership of others.">
+      <div class="q">1. Plan and lead a crew of volunteers to build and install six trail-information signs the city parks department asked for.</div>
+      <div class="row"><button type="button" class="ghost choice" data-pick="yes" aria-pressed="false">Qualifies</button><button type="button" class="ghost choice" data-pick="no" aria-pressed="false">Doesn't qualify</button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="scenario" data-a="no" data-why="Fundraising for another organization isn't an Eagle project. Fundraising is only allowed to pay for your own project.">
+      <div class="q">2. Run a car wash and give the money to the local animal shelter.</div>
+      <div class="row"><button type="button" class="ghost choice" data-pick="yes" aria-pressed="false">Qualifies</button><button type="button" class="ghost choice" data-pick="no" aria-pressed="false">Doesn't qualify</button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="scenario" data-a="no" data-why="Hours don't make an Eagle project. You must lead others, and routine maintenance done alone doesn't qualify.">
+      <div class="q">3. Spend 120 hours by yourself repainting your church's fence.</div>
+      <div class="row"><button type="button" class="ghost choice" data-pick="yes" aria-pressed="false">Qualifies</button><button type="button" class="ghost choice" data-pick="no" aria-pressed="false">Doesn't qualify</button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="scenario" data-a="yes" data-why="Projects don't have to be construction. This has planning, development, and leadership.">
+      <div class="q">4. Organize a science night for an elementary school: design five stations, train teen volunteers, and run the event.</div>
+      <div class="row"><button type="button" class="ghost choice" data-pick="yes" aria-pressed="false">Qualifies</button><button type="button" class="ghost choice" data-pick="no" aria-pressed="false">Doesn't qualify</button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="scenario" data-a="no" data-why="The beneficiary can't be Scouting America, including your own unit.">
+      <div class="q">5. Build new storage shelves for your troop's equipment trailer.</div>
+      <div class="row"><button type="button" class="ghost choice" data-pick="yes" aria-pressed="false">Qualifies</button><button type="button" class="ghost choice" data-pick="no" aria-pressed="false">Doesn't qualify</button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="scenario" data-a="no" data-why="Projects may not benefit a business.">
+      <div class="q">6. Build a display stand for a local restaurant.</div>
+      <div class="row"><button type="button" class="ghost choice" data-pick="yes" aria-pressed="false">Qualifies</button><button type="button" class="ghost choice" data-pick="no" aria-pressed="false">Doesn't qualify</button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="scenario" data-a="yes" data-why="Collections can qualify when the Scout plans and leads the whole effort to meet a real need.">
+      <div class="q">7. Lead volunteers to collect, sort, and deliver 800 books to a school library that asked for help, then set up a reading corner.</div>
+      <div class="row"><button type="button" class="ghost choice" data-pick="yes" aria-pressed="false">Qualifies</button><button type="button" class="ghost choice" data-pick="no" aria-pressed="false">Doesn't qualify</button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="scenario" data-a="no" data-why="Routine maintenance with little planning. It could become a project as a planned habitat restoration with replanting and volunteer crews.">
+      <div class="q">8. Pull weeds at the city park every Saturday for a month with your family.</div>
+      <div class="row"><button type="button" class="ghost choice" data-pick="yes" aria-pressed="false">Qualifies</button><button type="button" class="ghost choice" data-pick="no" aria-pressed="false">Doesn't qualify</button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="scenario" data-a="yes" data-why="Historical documentation for an eligible group, with clear leadership.">
+      <div class="q">9. Plan a county cemetery records project: lead volunteers to photograph and record 400 headstones for the historical society.</div>
+      <div class="row"><button type="button" class="ghost choice" data-pick="yes" aria-pressed="false">Qualifies</button><button type="button" class="ghost choice" data-pick="no" aria-pressed="false">Doesn't qualify</button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+  </div>
+  <noscript><p class="muted">Turn on JavaScript to check your answers. Answers: 1, 4, 7, and 9 qualify; 2, 3, 5, 6, and 8 don't.</p></noscript>
   <button class="ghost" id="quizReset" type="button">Reset activity</button>
+  <script>
+  /* Quiz runs on its own so nothing else on the page can stop it. */
+  (function () {
+    var KEY = "t2e.quiz", saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+    if (typeof saved !== "object" || Array.isArray(saved)) saved = {};
+    var items = Array.prototype.slice.call(document.querySelectorAll("#quizList .scenario"));
+    function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+    function score() {
+      var tried = 0, right = 0;
+      items.forEach(function (d, i) { if (saved[i] !== undefined) { tried++; if (saved[i] === (d.getAttribute("data-a") === "yes")) right++; } });
+      document.getElementById("quizScore").textContent = right + " / " + tried + " correct";
+    }
+    function show(d, i) {
+      var answer = d.getAttribute("data-a") === "yes", pick = saved[i], fb = d.querySelector(".fb");
+      Array.prototype.forEach.call(d.querySelectorAll("button[data-pick]"), function (b) {
+        var on = pick !== undefined && (b.getAttribute("data-pick") === "yes") === pick;
+        if (on) b.classList.add("picked"); else b.classList.remove("picked");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (pick === undefined) { d.className = "scenario"; fb.textContent = ""; return; }
+      var ok = pick === answer;
+      d.className = "scenario " + (ok ? "right" : "wrong");
+      fb.textContent = (ok ? "Correct! " : "Not quite. ") + (answer ? "It qualifies. " : "It doesn't qualify. ") + d.getAttribute("data-why");
+    }
+    items.forEach(function (d, i) {
+      Array.prototype.forEach.call(d.querySelectorAll("button[data-pick]"), function (b) {
+        b.addEventListener("click", function () { saved[i] = b.getAttribute("data-pick") === "yes"; store(); show(d, i); score(); });
+      });
+      show(d, i);
+    });
+    document.getElementById("quizReset").addEventListener("click", function () { saved = {}; store(); items.forEach(show); score(); });
+    score();
+  })();
+  </script>
 </section>
 
 <section id="ideas">
@@ -1034,50 +1116,6 @@
     $("budgetTotal").textContent = "Total: $" + budgetTotal().toFixed(2);
   }
 
-  /* ---------- Quiz ---------- */
-  var SCENARIOS = [
-    { q: "Plan and lead a crew of volunteers to build and install six trail-information signs the city parks department asked for.", a: true, why: "A real need from an eligible beneficiary, with planning and leadership of others." },
-    { q: "Run a car wash and give the money to the local animal shelter.", a: false, why: "Fundraising for another organization isn't an Eagle project. Fundraising is only allowed to pay for your own project." },
-    { q: "Spend 120 hours by yourself repainting your church's fence.", a: false, why: "Hours don't make an Eagle project. You must lead others, and routine maintenance done alone doesn't qualify." },
-    { q: "Organize a science night for an elementary school: design five stations, train teen volunteers, and run the event.", a: true, why: "Projects don't have to be construction. This has planning, development, and leadership." },
-    { q: "Build new storage shelves for your troop's equipment trailer.", a: false, why: "The beneficiary can't be Scouting America, including your own unit." },
-    { q: "Build a display stand for a local restaurant.", a: false, why: "Projects may not benefit a business." },
-    { q: "Lead volunteers to collect, sort, and deliver 800 books to a school library that asked for help, then set up a reading corner.", a: true, why: "Collections can qualify when the Scout plans and leads the whole effort to meet a real need." },
-    { q: "Pull weeds at the city park every Saturday for a month with your family.", a: false, why: "Routine maintenance with little planning. It could become a project as a planned habitat restoration with replanting and volunteer crews." },
-    { q: "Plan a county cemetery records project: lead volunteers to photograph and record 400 headstones for the historical society.", a: true, why: "Historical documentation for an eligible group, with clear leadership." }
-  ];
-  function renderQuiz() {
-    var box = $("quizList"); box.innerHTML = "";
-    SCENARIOS.forEach(function (s, i) {
-      var d = el("div", { "class": "scenario" });
-      d.appendChild(el("div", { "class": "q" }, (i + 1) + ". " + s.q));
-      var row = el("div", { "class": "row" });
-      var yes = el("button", { type: "button", "class": "ghost choice", "aria-pressed": "false" }, "Qualifies");
-      var no = el("button", { type: "button", "class": "ghost choice", "aria-pressed": "false" }, "Doesn't qualify");
-      var fb = el("div", { "class": "fb" });
-      function show() {
-        yes.classList.toggle("picked", S.quiz[i] === true); yes.setAttribute("aria-pressed", String(S.quiz[i] === true));
-        no.classList.toggle("picked", S.quiz[i] === false); no.setAttribute("aria-pressed", String(S.quiz[i] === false));
-        if (S.quiz[i] === undefined) { d.className = "scenario"; return; }
-        var ok = S.quiz[i] === s.a;
-        d.className = "scenario " + (ok ? "right" : "wrong");
-        fb.textContent = (ok ? "Correct. " : "Not quite. ") + (s.a ? "It qualifies. " : "It doesn't qualify. ") + s.why;
-      }
-      function pick(v) { S.quiz[i] = v; save("quiz"); show(); }
-      yes.addEventListener("click", function () { pick(true); });
-      no.addEventListener("click", function () { pick(false); });
-      row.appendChild(yes); row.appendChild(no);
-      d.appendChild(row); d.appendChild(fb);
-      box.appendChild(d); show();
-    });
-  }
-  function updateScore() {
-    var tried = 0, right = 0;
-    SCENARIOS.forEach(function (s, i) { if (S.quiz[i] !== undefined) { tried++; if (S.quiz[i] === s.a) right++; } });
-    $("quizScore").textContent = right + " / " + tried + " correct";
-  }
-  $("quizReset").addEventListener("click", function () { S.quiz = {}; save("quiz"); renderQuiz(); });
-
   /* ---------- Board of review ---------- */
   var BOARD = {
     "Scouting experience": ["What has been your most meaningful experience in Scouting?", "Which campout or trip do you remember most, and why?"],
@@ -1120,6 +1158,7 @@
   /* ---------- Save, export, import, print ---------- */
   function flash(t) { document.querySelectorAll(".act-msg").forEach(function (m) { m.textContent = t; }); setTimeout(function () { document.querySelectorAll(".act-msg").forEach(function (m) { m.textContent = ""; }); }, 3000); }
   function exportData() {
+    S.quiz = store.get("quiz", {}); // the quiz saves on its own
     var data = {}; Object.keys(KEYS).forEach(function (k) { data[KEYS[k]] = S[k]; });
     return { app: "trail-to-eagle", version: 2, exported: new Date().toISOString(), data: data };
   }
@@ -1198,9 +1237,9 @@
 
   /* ---------- Refresh everything that's computed ---------- */
   function refresh() {
-    updateBadges(); updatePlannerMsgs(); updateDashboard(); renderWorkflow(); renderTimeline(); updateScore(); countPacket();
+    updateBadges(); updatePlannerMsgs(); updateDashboard(); renderWorkflow(); renderTimeline(); countPacket();
   }
-  renderRequired(); renderElectives(); renderLead(); renderBudget(); renderQuiz();
+  renderRequired(); renderElectives(); renderLead(); renderBudget();
   refresh();
   window.__t2e = { S: S, planText: planText, exportData: exportData, leadershipDays: leadershipDays, alerts: alerts };
 })();
