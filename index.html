@@ -82,6 +82,11 @@
   .timeline li { position: relative; padding: .3rem 0 .9rem 1.2rem; }
   .timeline li::before { content: ""; position: absolute; left: -9px; top: .55rem; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
   .timeline li.late { color: var(--bad); }
+  .timeline li.isdone::before { background: var(--accent); }
+  .timeline li.isdone { color: var(--muted); }
+  .timeline .kind { font-size: .75rem; font-weight: 700; margin-left: .4rem; padding: .05rem .45rem; border-radius: 99px; background: #ececE6; color: var(--muted); vertical-align: middle; }
+  .timeline .kind.done { background: var(--accent); color: #fff; }
+  .timeline .kind.target { background: var(--blue-soft); color: var(--blue); }
   .timeline .when { font-weight: 700; color: var(--accent); display: block; }
   .tag { display: inline-block; font-size: .75rem; padding: .05rem .45rem; border-radius: 99px; margin-left: .3rem; background: var(--accent-soft); color: var(--accent); vertical-align: middle; font-weight: 600; }
   .tag.proj { background: var(--blue-soft); color: var(--blue); }
@@ -769,7 +774,7 @@
 
 <section id="plan" class="mine">
   <h2>My timeline <span class="lab sug">Suggested</span></h2>
-  <p>Pick target dates. The timeline below uses your Life date from the dashboard and flags anything that lands after your 18th birthday.</p>
+  <p>Your timeline builds itself from what you've already done and the target dates you pick. Finished steps show as done (with the real date when you've entered one), and everything still ahead is planned from today, so it never shows future work in the past. Anything that lands on or after your 18th birthday turns red.</p>
   <div class="howto">
     <h3>Your steps</h3>
     <ol>
@@ -789,8 +794,8 @@
   </div>
   <label class="field" for="pFirst">My very next step</label>
   <input type="text" id="pFirst" data-bind="plan.pFirst" autocomplete="off">
-  <h3>Suggested timeline</h3>
-  <p class="muted">A planning suggestion, not an extra requirement. Scouts who already have six months as Life can go faster.</p>
+  <h3>My timeline</h3>
+  <p class="muted"><span class="kind done">Done</span> you've marked it on this page. <span class="kind target">Your target</span> a date you picked above. <span class="kind">Estimate</span> a suggested pace counted from the step before it or from today, whichever is later. Estimates are a planning suggestion, not a requirement; move faster if you can.</p>
   <ul class="timeline" id="timeline"></ul>
   <div class="toolbar">
     <button class="act-copy" type="button">Copy my plan as text</button>
@@ -1364,26 +1369,76 @@
 
   /* ---------- Timeline ---------- */
   function renderTimeline() {
-    var life = parseDate(S.plan.pLife), bday = parseDate(S.plan.pBday), ul = $("timeline"); ul.innerHTML = "";
-    var steps = [
-      [0, "adv", "Earn Life. Start a leadership position. Start Personal Fitness, Personal Management, and Family Life if not done."],
-      [0, "proj", "Talk to possible beneficiaries. Pick a need."],
-      [1, "proj", "Write the proposal. Get the four approvals."],
-      [2, "proj", "Write the detailed project plan. Recruit volunteers. Line up materials."],
-      [3, "proj", "Carry out the project."],
-      [4, "proj", "Write the project report and get the sign-offs. Finish remaining merit badges."],
-      [5, "app", "Write the personal statement. List references. Fill in the application."],
-      [6, "adv", "Six months as Life and in leadership complete. Scoutmaster conference."],
-      [6, "app", "Turn in the application. Schedule the board of review."]
-    ];
+    var t = today(), life = parseDate(S.plan.pLife), bday = parseDate(S.plan.pBday), ul = $("timeline"); ul.innerHTML = "";
+    var isLife = S.plan.pRank === "Life";
+    function later(a, b) { return !a ? b : (!b ? a : (a > b ? a : b)); }
+    // Each step: done (with optional real date), or a target date, or an estimate from max(previous step, today).
+    var cur = life && life > t ? life : t, items = [];
+    function step(o) {
+      var d = null, kind;
+      if (o.done) { kind = "done"; d = o.actual || null; }
+      else if (o.target) { kind = "target"; d = o.target; }
+      else { kind = "est"; d = ("fixed" in o) ? o.fixed : addDays(later(o.after || cur, t), o.gap || 0); }
+      if (o.chain !== false && d && kind !== "done") cur = later(cur, d);
+      if (o.chain !== false && kind === "done" && d) cur = later(cur, d);
+      items.push({ d: d, kind: kind, text: o.text, tag: o.tag, late: o.late === false ? false : true, lateLimit: o.lateLimit });
+      return d;
+    }
+    // 1. Life
+    step({ tag: "adv", text: "Earn Life. Start a leadership position and the long merit badges (Personal Fitness, Personal Management, Family Life) if not done.",
+      done: isLife && life && life <= t, actual: life, target: life, gap: 0 });
+    // 2. Need and beneficiary
+    step({ tag: "proj", text: "Find a need and a beneficiary who wants the project.", done: WF[0].done() && WF[1].done(), gap: 14 });
+    // 3. Proposal approved
+    var apDates = APPROVALS.map(function (a) { return parseDate(S.proj[a[0]]); }).filter(Boolean);
+    var apLast = apDates.length === 4 ? apDates.reduce(function (a, b) { return a > b ? a : b; }) : null;
+    step({ tag: "proj", text: "Write the proposal and get all four approvals.", done: !!apLast, actual: apLast, target: parseDate(S.plan.pProposal), gap: 30 });
+    // 4. Plan approved
+    step({ tag: "proj", text: "Write the detailed plan; beneficiary and Scoutmaster approve it. Recruit volunteers and line up materials.", done: !!S.proj.planDone, gap: 30 });
+    // 5. Project work
+    var pj = parseDate(S.plan.pProject);
+    step({ tag: "proj", text: "Carry out the project.", done: !!S.proj.execDone, actual: pj && pj <= t ? pj : null, target: pj, gap: 30 });
+    // 6. Report
+    var rd = parseDate(S.proj.reportDate);
+    var reportD = step({ tag: "proj", text: "Finish, sign, and date the project report (before your 18th birthday).", done: reportDone(), actual: rd, gap: 14 });
+    // 7. Merit badges (in parallel)
+    var b = badgeStats();
+    var badgesD = step({ tag: "adv", text: "All 21 merit badges earned.", done: b.reqDone === 13 && b.elecDone >= 8, target: parseDate(S.plan.pBadges), after: reportD, gap: 0, chain: false });
+    // 8. Six months active and in leadership (fixed by the calendar)
+    var sixD = null;
+    if (life) {
+      var ld = leadershipDays(life), ln = sixMonthsDays(life), sixActive = addMonths(life, 6);
+      var leadD = ld >= ln ? null : addDays(t, ln - ld);
+      sixD = later(sixActive, leadD);
+      step({ tag: "adv", text: "Six months active as a Life Scout and six months in a leadership position" + (leadD ? " (leadership date assumes you serve every day from now)." : "."),
+        done: sixActive <= t && ld >= ln, actual: null, fixed: sixD, chain: false });
+    } else {
+      step({ tag: "adv", text: "Six months active as a Life Scout and six months in a leadership position. Enter your Life date on the dashboard to see when.", done: false, fixed: null, chain: false, late: false });
+    }
+    // 9. Scoutmaster conference
+    var smcD = step({ tag: "adv", text: "Scoutmaster conference.", done: smcDone(), actual: parseDate(S.dash.smcDate), target: parseDate(S.plan.pSMC),
+      after: later(later(cur, badgesD), sixD), gap: 7 });
+    // 10. Application
+    var appD = step({ tag: "app", text: "Write your statement, collect references, and turn in the application for council verification.", done: !!S.dash.appSent, target: parseDate(S.plan.pApp),
+      after: later(cur, smcD), gap: 14, late: false });
+    // 11. Board
+    step({ tag: "app", text: "Board of review (may be up to 24 months after your 18th birthday).", done: !!S.dash.board, actual: parseDate(S.dash.boardDate), target: parseDate(S.plan.pBoard),
+      after: later(cur, appD), gap: 45, lateLimit: bday ? addMonths(bday, 24) : null });
+
     var tagName = { adv: "Advancement", proj: "Project", app: "Application" };
-    steps.forEach(function (s) {
+    var kindName = { done: "Done", target: "Your target", est: "Estimate" };
+    items.forEach(function (it) {
       var li = el("li");
-      var when = life ? fmt(addMonths(life, s[0])) : (s[0] === 0 ? "Month 0 (Life)" : "Month " + s[0]);
-      var w = el("span", { "class": "when" }, when);
-      w.appendChild(el("span", { "class": "tag " + s[1] }, tagName[s[1]]));
-      li.appendChild(w); li.appendChild(document.createTextNode(s[2]));
-      if (life && bday && addMonths(life, s[0]) >= bday) { li.className = "late"; li.appendChild(el("strong", null, " (after your 18th birthday)")); }
+      var w = el("span", { "class": "when" }, it.d ? fmt(it.d) : (it.kind === "done" ? "" : "Date not set"));
+      w.appendChild(el("span", { "class": "kind " + it.kind }, kindName[it.kind]));
+      w.appendChild(el("span", { "class": "tag " + it.tag }, tagName[it.tag]));
+      li.appendChild(w); li.appendChild(document.createTextNode(it.text));
+      if (it.kind === "done") li.className = "isdone";
+      else if (it.kind === "target" && it.d < t) { li.className = "late"; li.appendChild(el("strong", null, " (this target date has passed; pick a new one)")); }
+      else if (bday && it.d && (it.lateLimit ? it.d > it.lateLimit : (it.late && it.d >= bday))) {
+        li.className = "late";
+        li.appendChild(el("strong", null, it.lateLimit ? " (more than 24 months after your 18th birthday)" : " (on or after your 18th birthday)"));
+      }
       ul.appendChild(li);
     });
   }
