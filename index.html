@@ -9,25 +9,29 @@
   :root {
     --bg: #f7f6f2; --card: #ffffff; --ink: #1f2a24; --muted: #5b675f;
     --accent: #2f6b4f; --accent-soft: #e3efe8; --warn: #8a5a00; --warn-soft: #fff4dc;
-    --bad: #a23b2a; --bad-soft: #fbe6e2; --line: #dcdcd4; --radius: 10px;
+    --bad: #a23b2a; --bad-soft: #fbe6e2; --blue: #2b4f8a; --blue-soft: #e6eefb;
+    --line: #dcdcd4; --radius: 10px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
   body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
   header.hero { background: var(--accent); color: #fff; padding: 2.5rem 1rem 2rem; }
-  header.hero .wrap { max-width: 960px; margin: 0 auto; }
+  header.hero .wrap { max-width: 980px; margin: 0 auto; }
   header.hero h1 { margin: 0 0 .4rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
-  header.hero p { margin: 0; max-width: 46rem; opacity: .92; }
+  header.hero p { margin: 0; max-width: 46rem; opacity: .94; }
+  header.hero p.troop { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .85rem; opacity: .85; margin-bottom: .3rem; }
   .badge-unofficial { display: inline-block; margin-top: 1rem; font-size: .8rem; background: rgba(255,255,255,.15); padding: .25rem .6rem; border-radius: 99px; }
   nav.toc { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); overflow-x: auto; white-space: nowrap; }
-  nav.toc .wrap { max-width: 960px; margin: 0 auto; padding: 0 .5rem; }
-  nav.toc a { display: inline-block; padding: .8rem .6rem; color: var(--muted); text-decoration: none; font-size: .9rem; }
+  nav.toc .wrap { max-width: 980px; margin: 0 auto; padding: 0 .5rem; }
+  nav.toc a { display: inline-block; padding: .8rem .55rem; color: var(--muted); text-decoration: none; font-size: .9rem; }
   nav.toc a:hover { color: var(--accent); }
-  main { max-width: 960px; margin: 0 auto; padding: 1rem; }
+  nav.toc a.mine { color: var(--accent); font-weight: 600; }
+  main { max-width: 980px; margin: 0 auto; padding: 1rem; }
   section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem 1.4rem 1.2rem; margin: 1.2rem 0; }
+  section.mine { border-top: 5px solid var(--accent); }
   h2 { margin: 0 0 .8rem; font-size: 1.45rem; color: var(--accent); }
   h3 { margin: 1.4rem 0 .5rem; font-size: 1.1rem; }
-  p, li { max-width: 70ch; }
+  p, li { max-width: 72ch; }
   a { color: var(--accent); }
   table { width: 100%; border-collapse: collapse; margin: .6rem 0 1rem; font-size: .95rem; }
   th, td { text-align: left; padding: .55rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -41,19 +45,22 @@
   .big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; text-align: center; }
   .big3 div { background: var(--accent); color: #fff; border-radius: var(--radius); padding: 1rem .5rem; }
   .big3 strong { display: block; font-size: 1.3rem; }
-  button, .btn { font: inherit; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: .5rem .95rem; border-radius: 8px; }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: .5rem .95rem; border-radius: 8px; }
   button.ghost { background: #fff; color: var(--accent); }
-  button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+  button.small { padding: .25rem .6rem; font-size: .85rem; }
+  button.danger { background: #fff; color: var(--bad); border-color: var(--bad); }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
   .row { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: .6rem 0; }
-  .check { display: flex; gap: .55rem; align-items: flex-start; padding: .35rem 0; }
-  .check input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+  .check { display: flex; gap: .55rem; align-items: flex-start; padding: .3rem 0; }
+  .check input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); flex: none; }
   .check small { color: var(--muted); display: block; }
   .meter { height: 14px; background: #ebebe4; border-radius: 99px; overflow: hidden; }
   .meter > span { display: block; height: 100%; background: var(--accent); width: 0; transition: width .25s; }
   .stat { font-size: 1.6rem; font-weight: 700; color: var(--accent); }
   .two { display: grid; gap: 1.2rem; grid-template-columns: 1fr 1fr; }
-  label.field { display: block; font-weight: 600; font-size: .92rem; margin: .5rem 0 .2rem; }
-  input[type=text], input[type=date], input[type=number], select { font: inherit; padding: .45rem .55rem; border: 1px solid #bfc4bc; border-radius: 6px; width: 100%; background: #fff; }
+  label.field { display: block; font-weight: 600; font-size: .92rem; margin: .6rem 0 .2rem; }
+  input[type=text], input[type=date], input[type=number], select, textarea { font: inherit; padding: .45rem .55rem; border: 1px solid #bfc4bc; border-radius: 6px; width: 100%; background: #fff; color: var(--ink); }
+  textarea { min-height: 4.5rem; resize: vertical; }
   .scenario { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; margin: .7rem 0; }
   .scenario .q { font-weight: 600; margin-bottom: .5rem; }
   .scenario .fb { margin-top: .6rem; padding: .6rem .8rem; border-radius: 8px; display: none; }
@@ -64,19 +71,74 @@
   .timeline { list-style: none; padding: 0; margin: .6rem 0; border-left: 3px solid var(--accent); }
   .timeline li { position: relative; padding: .3rem 0 .9rem 1.2rem; }
   .timeline li::before { content: ""; position: absolute; left: -9px; top: .55rem; width: 15px; height: 15px; border-radius: 50%; background: #fff; border: 3px solid var(--accent); }
+  .timeline li.late { color: var(--bad); }
   .timeline .when { font-weight: 700; color: var(--accent); display: block; }
-  .tag { display: inline-block; font-size: .75rem; padding: .05rem .45rem; border-radius: 99px; margin-left: .3rem; background: var(--accent-soft); color: var(--accent); vertical-align: middle; }
-  .tag.proj { background: #e6eefb; color: #2b4f8a; }
+  .tag { display: inline-block; font-size: .75rem; padding: .05rem .45rem; border-radius: 99px; margin-left: .3rem; background: var(--accent-soft); color: var(--accent); vertical-align: middle; font-weight: 600; }
+  .tag.proj { background: var(--blue-soft); color: var(--blue); }
   .tag.app { background: var(--warn-soft); color: var(--warn); }
-  .alert { padding: .6rem .8rem; border-radius: 8px; margin: .5rem 0; }
+  .tag.time { background: var(--warn-soft); color: var(--warn); }
+  /* Official / suggested labels */
+  .lab { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; padding: .12rem .5rem; border-radius: 4px; vertical-align: middle; margin-left: .5rem; }
+  .lab.off { background: var(--accent); color: #fff; }
+  .lab.sug { background: var(--blue-soft); color: var(--blue); }
+  .lab.loc { background: var(--warn-soft); color: var(--warn); }
+  h2 .lab { font-size: .7rem; position: relative; top: -2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .9rem; margin: .4rem 0 0; }
+  .legend .lab { margin-left: 0; margin-right: .3rem; }
+  .alert { padding: .6rem .8rem; border-radius: 8px; margin: .45rem 0; }
   .alert.bad { background: var(--bad-soft); color: var(--bad); }
+  .alert.warn { background: var(--warn-soft); color: var(--warn); }
   .alert.ok { background: var(--accent-soft); color: var(--accent); }
-  footer { max-width: 960px; margin: 0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size: .85rem; }
-  @media (max-width: 700px) { .two, .big3 { grid-template-columns: 1fr; } section { padding: 1.1rem; } }
+  /* Dashboard */
+  .reqs { list-style: none; padding: 0; margin: .4rem 0; }
+  .reqs li { display: flex; justify-content: space-between; gap: .8rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  .pill { font-size: .8rem; font-weight: 600; padding: .15rem .6rem; border-radius: 99px; white-space: nowrap; background: #ececE6; color: var(--muted); }
+  .pill.done { background: var(--accent); color: #fff; }
+  .pill.prog { background: var(--warn-soft); color: var(--warn); }
+  .bigpct { font-size: 3rem; font-weight: 800; color: var(--accent); line-height: 1; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; padding: .8rem; background: #f3f5f1; border-radius: var(--radius); margin: 1rem 0 .2rem; align-items: center; }
+  .toolbar .muted { margin-left: auto; }
+  /* Lists with rows */
+  .listrow { display: grid; gap: .5rem; align-items: center; padding: .35rem 0; border-bottom: 1px dashed var(--line); }
+  .listrow.badge { grid-template-columns: 1fr 9.5rem; }
+  .listrow.elective { grid-template-columns: 1fr 9.5rem auto; }
+  .listrow.lead { grid-template-columns: 1.4fr 1fr 1fr auto; }
+  .listrow.budget { grid-template-columns: 1.6fr .8fr auto; }
+  .listrow select { padding: .3rem .4rem; }
+  .listrow button { justify-self: start; }
+  .listrow.st-done .bname { color: var(--accent); font-weight: 600; }
+  .listhead { font-size: .8rem; color: var(--muted); font-weight: 600; }
+  /* Workflow */
+  .wf { display: flex; flex-wrap: wrap; gap: .5rem; align-items: stretch; margin: .8rem 0; padding: 0; list-style: none; }
+  .wf li { display: flex; align-items: center; gap: .5rem; }
+  .wf li:not(:last-child)::after { content: "→"; color: var(--muted); font-size: 1.2rem; }
+  .wf button { background: #fff; color: var(--ink); border: 2px solid var(--line); text-align: left; padding: .5rem .7rem; min-width: 7.5rem; }
+  .wf button .n { display: block; font-size: .75rem; color: var(--muted); font-weight: 700; }
+  .wf button.done { border-color: var(--accent); background: var(--accent-soft); }
+  .wf button.done .n::after { content: " ✓ done"; color: var(--accent); }
+  .wf button.current { border-color: #f0b429; background: #fffaf0; }
+  .wf button.current .n::after { content: " • next"; color: var(--warn); }
+  .wf button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--ink) inset; }
+  .wfdetail { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem; background: #fbfbf8; }
+  .wfdetail h3 { margin-top: 0; }
+  details > summary { cursor: pointer; font-weight: 600; margin: .6rem 0; }
+  footer { max-width: 980px; margin: 0 auto; padding: 1rem 1rem 3rem; color: var(--muted); font-size: .85rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 760px) {
+    .two, .big3 { grid-template-columns: 1fr; }
+    section { padding: 1.1rem; }
+    .listrow.lead { grid-template-columns: 1fr 1fr; }
+    .listrow.lead .nm { grid-column: 1 / -1; }
+    .listrow.elective { grid-template-columns: 1fr 8rem auto; }
+    .wf li::after { display: none; }
+    .wf, .wf li, .wf button { width: 100%; }
+  }
   @media print {
-    nav.toc, button, .no-print { display: none !important; }
-    body { background: #fff; } section { border: none; padding: 0; page-break-inside: avoid; }
+    nav.toc, button, .no-print, .toolbar { display: none !important; }
+    body { background: #fff; } section { border: none !important; padding: 0; margin: 0 0 1rem; }
     header.hero { background: #fff; color: #000; padding: 0 0 1rem; }
+    body.print-mine section:not(.mine), body.print-mine header.hero p, body.print-mine footer { display: none; }
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; }
   }
 </style>
 </head>
@@ -84,8 +146,9 @@
 
 <header class="hero">
   <div class="wrap">
+    <p class="troop">Troop 527 · Silver Sage District · Crossroads of the West Council</p>
     <h1>Trail to Eagle Night</h1>
-    <p>A working night for Star and Life Scouts who are close to Eagle. Every Scout leaves with a checklist, two or three project ideas, a timeline, and a clear picture of the application and board of review.</p>
+    <p>A working night for Star and Life Scouts who are close to Eagle. Every Scout leaves with a dashboard, a merit badge tracker, a project plan, and a timeline. It all saves in your own browser.</p>
     <span class="badge-unofficial">Unofficial troop resource. Not produced or endorsed by Scouting America. Always check the official sources linked below.</span>
   </div>
 </header>
@@ -93,14 +156,16 @@
 <nav class="toc" aria-label="Sections">
   <div class="wrap">
     <a href="#requirements">Requirements</a>
-    <a href="#badges">Merit badges</a>
+    <a href="#dashboard" class="mine">My dashboard</a>
+    <a href="#badges" class="mine">Merit badges</a>
     <a href="#project">The project</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#planner" class="mine">Project planner</a>
     <a href="#quiz">Would it qualify?</a>
     <a href="#ideas">Ideas</a>
-    <a href="#process">Approvals</a>
     <a href="#board">Board of review</a>
-    <a href="#packet">Final packet</a>
-    <a href="#plan">My plan</a>
+    <a href="#packet" class="mine">Final packet</a>
+    <a href="#plan" class="mine">My timeline</a>
     <a href="#myths">Myths</a>
     <a href="#leaders">For leaders</a>
     <a href="#resources">Resources</a>
@@ -109,8 +174,18 @@
 
 <main>
 
+<section id="key">
+  <h2>How to read this page</h2>
+  <div class="legend">
+    <span><span class="lab off">Official</span>A Scouting America requirement or rule. Check the source when in doubt.</span>
+    <span><span class="lab sug">Suggested</span>Planning advice from this page. Not a requirement.</span>
+    <span><span class="lab loc">Check locally</span>Varies by council or district. Ask your district Eagle contact.</span>
+  </div>
+  <p class="muted">Sections with a green top edge are yours to fill in. What you type stays in this browser on this device. Use <strong>Export</strong> to back it up or move it to another device.</p>
+</section>
+
 <section id="requirements">
-  <h2>The seven Eagle requirements</h2>
+  <h2>The seven Eagle requirements <span class="lab off">Official</span></h2>
   <table>
     <thead><tr><th>Requirement</th><th>What it means</th></tr></thead>
     <tbody>
@@ -124,37 +199,83 @@
     </tbody>
   </table>
   <div class="callout">
-    <strong>The 18th birthday deadline.</strong> Requirements 1–6 must be finished before you turn 18. The board of review may be held after your birthday. A board held more than three months after the birthday needs a written explanation for the delay (see <em>Guide to Advancement</em> 8.0.3.1).
+    <strong>The 18th birthday deadline.</strong> Requirements 1–6 must be finished before you turn 18. The board of review may be held up to 24 months after your 18th birthday without special approval; after that it takes a Belated Rank Application (<em>Guide to Advancement</em> 8.0.3.1). Your project report must be finished, signed, and dated by you before you turn 18 (2026 workbook).
   </div>
   <div class="callout warn">
     <strong>Star Scouts:</strong> your first job is earning Life. You can finish Eagle-required merit badges and look for project ideas now, but the project itself and the six-month clocks only start once you are a Life Scout. If you are already 17½, talk to your Scoutmaster this week.
   </div>
 </section>
 
-<section id="badges">
-  <h2>Merit badge checklist</h2>
-  <p>Check off what you have earned. Your checks are saved in this browser only, on this device. Nothing is sent anywhere.</p>
+<section id="dashboard" class="mine">
+  <h2>My Eagle dashboard</h2>
   <div class="two">
     <div>
-      <h3>Eagle-required (13)</h3>
-      <div id="reqList"></div>
+      <label class="field" for="pName">First name</label>
+      <input type="text" id="pName" data-bind="plan.pName" autocomplete="off">
+      <label class="field" for="pRank">Current rank</label>
+      <select id="pRank" data-bind="plan.pRank"><option>Star</option><option>Life</option></select>
+      <label class="field" for="pLife">Date I earned (or expect to earn) Life</label>
+      <input type="date" id="pLife" data-bind="plan.pLife">
+      <label class="field" for="pBday">My 18th birthday</label>
+      <input type="date" id="pBday" data-bind="plan.pBday">
+      <h3>Things only you can check off</h3>
+      <label class="check"><input type="checkbox" data-bind="dash.spirit"><span>Scout spirit: discussed with my Scoutmaster, and references listed <small>Requirement 2</small></span></label>
+      <label class="check"><input type="checkbox" data-bind="dash.smc"><span>Scoutmaster conference held while a Life Scout <small>Requirement 6</small></span></label>
+      <label class="check"><input type="checkbox" data-bind="dash.appSent"><span>Eagle application turned in</span></label>
+      <label class="check"><input type="checkbox" data-bind="dash.board"><span>Board of review passed <small>Requirement 7</small></span></label>
     </div>
     <div>
-      <h3>Progress</h3>
-      <p><span class="stat" id="totalCount">0</span> <span class="muted">of 21 merit badges</span></p>
+      <p class="muted" style="margin:0">Overall progress</p>
+      <div class="bigpct" id="dashPct">0%</div>
+      <div class="meter" aria-hidden="true" style="margin:.5rem 0 .8rem"><span id="dashBar"></span></div>
+      <ul class="reqs" id="dashReqs"></ul>
+      <p class="muted">Progress estimates how far along each requirement is and averages the seven. It's a planning aid; Scoutbook and your Scoutmaster are the official record.</p>
+    </div>
+  </div>
+
+  <h3>Needs attention</h3>
+  <div id="dashAlerts" role="status"></div>
+
+  <h3>Leadership positions <span class="lab off">Official</span></h3>
+  <p class="muted">Requirement 4: six months in an approved position of responsibility while a Life Scout. Only days after your Life date count, and overlapping positions count once. Leave the end date blank if you still hold the position.</p>
+  <div class="listrow lead listhead" aria-hidden="true"><span>Position</span><span>Start</span><span>End</span><span></span></div>
+  <div id="leadList"></div>
+  <div class="row"><button class="ghost small" id="leadAdd" type="button">+ Add position</button></div>
+  <p id="leadSummary" class="alert ok"></p>
+
+  <div class="toolbar">
+    <button class="act-export" type="button">Export progress</button>
+    <button class="ghost act-import" type="button">Import progress</button>
+    <button class="ghost act-print" type="button">Print my plan</button>
+    <button class="danger act-clear" type="button">Clear everything</button>
+    <span class="muted act-msg" aria-live="polite"></span>
+  </div>
+</section>
+
+<section id="badges" class="mine">
+  <h2>Merit badge tracker <span class="lab off">Official list</span></h2>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">Eagle-required (13)</h3>
+      <div id="reqList"></div>
+      <p class="muted"><span class="tag time">Takes weeks</span> marks badges with a long tracking period. Start them early and run them at the same time.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Progress</h3>
+      <p><span class="stat" id="totalCount">0</span> <span class="muted">of 21 earned</span></p>
       <div class="meter" aria-hidden="true"><span id="totalBar"></span></div>
-      <p class="muted" id="reqCount">0 of 13 required</p>
-      <label class="field" for="electives">Other (elective) merit badges earned</label>
-      <input type="number" id="electives" min="0" max="120" value="0" inputmode="numeric">
-      <p class="muted">You need at least 8 electives. Extra badges from an either/or group (for example, both Swimming and Hiking) also count as electives.</p>
+      <p class="muted" id="reqCount"></p>
       <div id="badgeMsg" class="alert ok" role="status"></div>
-      <button class="ghost" id="badgeReset" type="button">Reset checklist</button>
+      <h3>Electives (need 8)</h3>
+      <div id="elecList"></div>
+      <div class="row"><button class="ghost small" id="elecAdd" type="button">+ Add elective</button></div>
+      <p class="muted">Earning more than one badge from an either/or group (for example, both Swimming and Hiking)? Add the extra one here as an elective.</p>
     </div>
   </div>
   <div class="callout warn">
     <strong>Citizenship in Society</strong> was discontinued on February 27, 2026, which dropped the required list from 14 to 13. A Scout who had started it before then may finish it during 2026 and count it toward Eagle. That window ends December 31, 2026.
   </div>
-  <h3>Start these now: they take weeks</h3>
+  <h3>Badges that take weeks</h3>
   <table>
     <thead><tr><th>Merit badge</th><th>Why it takes time</th></tr></thead>
     <tbody>
@@ -165,11 +286,11 @@
       <tr><td>Cooking</td><td>Several meals planned and cooked in camp and on the trail</td></tr>
     </tbody>
   </table>
-  <p>Run these at the same time instead of one after another. Confirm the current requirements with each counselor.</p>
+  <p class="muted">Confirm the current requirements with each counselor.</p>
 </section>
 
 <section id="project">
-  <h2>What makes an Eagle project</h2>
+  <h2>What makes an Eagle project <span class="lab off">Official</span></h2>
   <p>The Eagle project is a <strong>leadership</strong> project, not just a service project. You plan it, develop it, and lead other people in doing it.</p>
   <div class="big3">
     <div><strong>Plan</strong>Decide what needs doing and how.</div>
@@ -200,7 +321,7 @@
   </div>
   <p class="muted">The proposal doesn't need every measurement and quantity. Those go in the project plan that follows.</p>
 
-  <h3>Be ready to answer</h3>
+  <h3>Be ready to answer <span class="lab sug">Suggested</span></h3>
   <ul>
     <li>Who benefits, and why do they need this?</li>
     <li>How did you find the need?</li>
@@ -212,8 +333,129 @@
   </ul>
 </section>
 
+<section id="workflow">
+  <h2>From idea to Eagle: the workflow</h2>
+  <p>Click a step to see what happens, who signs, and what's official. Steps turn green as you fill in your project planner and dashboard.</p>
+  <ol class="wf" id="wfSteps"></ol>
+  <div class="wfdetail" id="wfDetail" aria-live="polite"></div>
+
+  <h3>The four proposal approvals <span class="lab off">Official</span></h3>
+  <table>
+    <thead><tr><th>Approver</th><th>What they care about</th></tr></thead>
+    <tbody>
+      <tr><td>Beneficiary</td><td>It meets a real need of theirs.</td></tr>
+      <tr><td>Scoutmaster</td><td>It's right for you and your growth.</td></tr>
+      <tr><td>Unit committee representative (many troops choose the committee chair)</td><td>It's feasible and meets expectations.</td></tr>
+      <tr><td>Council Eagle coordinator for Silver Sage District</td><td>It meets Eagle project standards. Crossroads of the West handles project approvals centrally through its council advancement committee.</td></tr>
+    </tbody>
+  </table>
+  <div class="callout warn">
+    <strong>The October 2026 workbook: what changed</strong> (from Scouting America's 2026 workbook FAQ)
+    <ul>
+      <li><strong>Plan approval before work.</strong> You must finish the project plan and get the beneficiary's and Scoutmaster's approval before work begins. Starting January 1, 2027, this applies to every Scout, even those using the 2023 workbook.</li>
+      <li><strong>Which workbook.</strong> A Scout whose proposal was fully approved before January 1, 2027, on the 2023 workbook may keep using it. Everyone else uses the 2026 workbook.</li>
+      <li><strong>Finish before 18.</strong> The project is complete when you finish, sign, and date the report. Do that before your 18th birthday and put the same date on page 2 of the Eagle application. The beneficiary's and Scoutmaster's signatures can come after you turn 18.</li>
+      <li><strong>AI.</strong> The workbook and its Appendix C cover AI use. Talk with your leaders at the very start about whether and how you'll use AI, and disclose any AI use.</li>
+      <li><strong>Safety.</strong> At least two registered adults, age 21 or older, must be present at every work session. Attach copies of any permits to your plan.</li>
+    </ul>
+    <strong>Crossroads of the West:</strong> fill in the workbook in order, front to back, and don't begin the project until every required approval signature is in. <span class="lab loc">Council procedure</span>
+  </div>
+  <p>Approvers are there to help you succeed. Nobody (troop, district, or council) may add requirements, such as a minimum number of hours.</p>
+</section>
+
+<section id="planner" class="mine">
+  <h2>My Eagle project planner <span class="lab sug">Suggested</span></h2>
+  <p>A planning notebook to get you ready for the official workbook. <strong>It doesn't replace the workbook.</strong> Your proposal, plan, and report must be written by you, in the current official workbook.</p>
+
+  <h3>1. Idea and beneficiary</h3>
+  <div class="two">
+    <div>
+      <label class="field" for="pjCat">Category</label>
+      <select id="pjCat" data-bind="proj.cat">
+        <option value="">Choose…</option>
+        <option>Parks and trails</option><option>Schools</option><option>Science and astronomy</option>
+        <option>Community help</option><option>History</option><option>Conservation</option><option>Other</option>
+      </select>
+      <label class="field" for="pjIdea">Project idea, in one sentence</label>
+      <input type="text" id="pjIdea" data-bind="proj.idea" autocomplete="off">
+      <label class="field" for="pjNeed">What need does it meet, and how did you find out?</label>
+      <textarea id="pjNeed" data-bind="proj.need"></textarea>
+    </div>
+    <div>
+      <label class="field" for="pjBen">Beneficiary organization</label>
+      <input type="text" id="pjBen" data-bind="proj.benef" autocomplete="off">
+      <label class="field" for="pjBenRole">Contact's role (for example, parks director)</label>
+      <input type="text" id="pjBenRole" data-bind="proj.benefRole" autocomplete="off">
+      <label class="check"><input type="checkbox" data-bind="proj.benefAgreed"><span>The beneficiary has said they want this project</span></label>
+      <label class="field" for="pjSuccess">How will you know it worked?</label>
+      <textarea id="pjSuccess" data-bind="proj.success"></textarea>
+    </div>
+  </div>
+  <details>
+    <summary>Stuck? Brainstorm by category</summary>
+    <div id="brainstorm"></div>
+  </details>
+
+  <h3>2. Does it qualify? <span class="lab off">Based on Guide to Advancement 9.0.2</span></h3>
+  <div id="qualList"></div>
+  <p id="qualMsg" class="alert warn"></p>
+
+  <h3>3. Leadership plan <span class="lab sug">Suggested</span></h3>
+  <div id="leadPlanList"></div>
+  <label class="field" for="pjDelegate">Jobs I'll hand off, and to whom</label>
+  <textarea id="pjDelegate" data-bind="proj.delegate"></textarea>
+
+  <h3>4. Proposal approvals <span class="lab off">Official</span></h3>
+  <p class="muted">Enter the date each approver signed your proposal in the workbook.</p>
+  <div class="grid">
+    <div><label class="field" for="apB">Beneficiary</label><input type="date" id="apB" data-bind="proj.apBenef"></div>
+    <div><label class="field" for="apS">Scoutmaster</label><input type="date" id="apS" data-bind="proj.apSM"></div>
+    <div><label class="field" for="apC">Unit committee representative</label><input type="date" id="apC" data-bind="proj.apComm"></div>
+    <div><label class="field" for="apD">Council Eagle coordinator</label><input type="date" id="apD" data-bind="proj.apDist"></div>
+  </div>
+  <p id="apMsg" class="alert warn"></p>
+  <label class="check"><input type="checkbox" data-bind="proj.aiTalk"><span>I've talked with my leaders about whether I'll use AI, and I'll disclose any AI use in the workbook <small>2026 workbook <span class="lab off">Official</span></small></span></label>
+
+  <h3>5. Detailed plan</h3>
+  <div class="two">
+    <div>
+      <label class="field" for="pjMat">Materials and tools</label>
+      <textarea id="pjMat" data-bind="proj.materials"></textarea>
+      <label class="field" for="pjVolN">Volunteers needed</label>
+      <input type="number" id="pjVolN" min="0" data-bind="proj.volNeeded" inputmode="numeric">
+      <label class="field" for="pjVol">Where volunteers will come from, and their jobs</label>
+      <textarea id="pjVol" data-bind="proj.volunteers"></textarea>
+      <label class="field" for="pjDates">Work date(s) and backup date</label>
+      <input type="text" id="pjDates" data-bind="proj.workDates" autocomplete="off">
+    </div>
+    <div>
+      <p class="field" style="margin-bottom:.2rem">Budget</p>
+      <div class="listrow budget listhead" aria-hidden="true"><span>Item</span><span>Cost ($)</span><span></span></div>
+      <div id="budgetList"></div>
+      <div class="row"><button class="ghost small" id="budgetAdd" type="button">+ Add item</button> <strong id="budgetTotal">Total: $0.00</strong></div>
+      <label class="field" for="pjFund">How you'll pay for it (donations, fundraising, beneficiary)</label>
+      <textarea id="pjFund" data-bind="proj.funding"></textarea>
+      <label class="check"><input type="checkbox" data-bind="proj.fundNeeded"><span>I'll need to fundraise <small>Some fundraising needs a separate fundraising application approved first. <span class="lab off">Official</span></small></span></label>
+      <div id="fundRow" class="grid"><div><label class="field" for="apF">Fundraising application approved</label><input type="date" id="apF" data-bind="proj.apFund"></div></div>
+    </div>
+  </div>
+  <h4>Safety <span class="lab loc">Check the Guide to Safe Scouting</span></h4>
+  <div id="safetyList"></div>
+  <label class="field" for="pjHaz">Hazards and how you'll handle them</label>
+  <textarea id="pjHaz" data-bind="proj.hazards"></textarea>
+  <label class="check"><input type="checkbox" data-bind="proj.planDone"><span><strong>My project plan is written in the workbook and approved by the beneficiary and Scoutmaster</strong> <small>Required before any work begins <span class="lab off">Official</span></small></span></label>
+
+  <h3>6. Carrying it out and the final report</h3>
+  <div id="execList"></div>
+  <label class="check"><input type="checkbox" data-bind="proj.execDone"><span><strong>Project work is finished</strong></span></label>
+  <label class="check"><input type="checkbox" data-bind="proj.reportSigned"><span><strong>Final report finished, signed, and dated by me</strong> <small>Before my 18th birthday; the same date goes on page 2 of the Eagle application. The beneficiary and Scoutmaster also sign (their signatures may come after 18). <span class="lab off">Official</span></small></span></label>
+
+  <h3>Planning exercise <span class="lab sug">Suggested</span></h3>
+  <p>Trade planners with a partner. Each of you writes down the three things most likely to go wrong in the other's project and one way to prevent each. Then trade back and add the best ones to your hazards and backup plans.</p>
+</section>
+
 <section id="quiz">
-  <h2>Activity: Would it qualify?</h2>
+  <h2>Activity: Would it qualify? <span class="lab off">Based on official rules</span></h2>
   <p>Read each idea and decide. Discuss as a group before you click.</p>
   <p class="stat" id="quizScore" aria-live="polite">0 / 0 correct</p>
   <div id="quizList"></div>
@@ -221,16 +463,9 @@
 </section>
 
 <section id="ideas">
-  <h2>Project ideas</h2>
+  <h2>Project ideas <span class="lab sug">Suggested</span></h2>
   <p>Start with an organization and a real need, not with "I want to build something."</p>
-  <div class="grid">
-    <div class="tile"><h4>Parks and trails</h4><p>Trail signs, interpretive displays, trail repair, native plant gardens, erosion control.</p></div>
-    <div class="tile"><h4>Schools</h4><p>Outdoor classrooms, playground learning stations, reading programs, science kits, school gardens.</p></div>
-    <div class="tile"><h4>Science and astronomy</h4><p>Scale solar-system walks, hands-on displays, telescope or astronomy kits, sundials, outreach nights.</p></div>
-    <div class="tile"><h4>Community help</h4><p>Emergency-preparedness programs, hygiene kits, food pantry reorganization, accessibility improvements.</p></div>
-    <div class="tile"><h4>History</h4><p>Cemetery records, historical markers, museum displays, oral histories, veterans memorials.</p></div>
-    <div class="tile"><h4>Conservation</h4><p>Pollinator habitat, invasive-weed removal with replanting, wildlife habitat, water-conservation education.</p></div>
-  </div>
+  <div class="grid" id="ideaTiles"></div>
   <h3>Places to ask</h3>
   <p>City and county offices, schools, public libraries, historical societies, senior centers, food banks, churches, and the local college.</p>
   <h3>Turn service into a leadership project</h3>
@@ -256,36 +491,15 @@
   <p>Each Scout pitches for one minute. The group suggests improvements and spots problems.</p>
 </section>
 
-<section id="process">
-  <h2>Approvals and steps</h2>
-  <ol>
-    <li>Find a beneficiary and a real need.</li>
-    <li>Write the proposal in the current workbook.</li>
-    <li>Get the four proposal approvals (below).</li>
-    <li>Write the detailed project plan.</li>
-    <li>Get fundraising approval, if your fundraising needs it.</li>
-    <li>Carry out the project and lead your volunteers.</li>
-    <li>Write the project report and get the sign-offs.</li>
-  </ol>
-  <table>
-    <thead><tr><th>Approver</th><th>What they care about</th></tr></thead>
-    <tbody>
-      <tr><td>Beneficiary</td><td>It meets a real need of theirs.</td></tr>
-      <tr><td>Scoutmaster</td><td>It's right for you and your growth.</td></tr>
-      <tr><td>Troop committee</td><td>It's feasible and meets expectations.</td></tr>
-      <tr><td>District or council representative</td><td>It meets Eagle project standards.</td></tr>
-    </tbody>
-  </table>
-  <div class="callout warn">
-    <strong>Don't start project work before you have the approvals.</strong> The workbook was revised in 2026. Some guides describe new rules: the plan must be approved before work begins, the report must be signed before age 18, and any AI help must be limited and disclosed. Read the current workbook's own instructions and checklist to confirm these before relying on them.
-  </div>
-  <p>Approvers are there to help you succeed. Nobody (troop, district, or council) may add requirements, such as a minimum number of hours.</p>
-</section>
-
 <section id="board">
   <h2>The board of review</h2>
-  <p>The board isn't a test of Scout skills or merit badge facts. It's a conversation about your experience in Scouting, how you've grown, and whether you're ready for Eagle (<em>Guide to Advancement</em> 8.0.1 and 8.0.3). A project doesn't have to go perfectly to show good leadership.</p>
-  <h3>Practice questions</h3>
+  <p>The board isn't a test of Scout skills or merit badge facts. It's a conversation about your experience in Scouting, how you've grown, and whether you're ready for Eagle (<em>Guide to Advancement</em> 8.0.1 and 8.0.3). <span class="lab off">Official</span> A project doesn't have to go perfectly to show good leadership.</p>
+  <ul>
+    <li>Three to six board members, all at least 21. Eagle boards usually run 30 to 45 minutes.</li>
+    <li>It's held only after the council verifies your application. In Crossroads of the West, a council advancement committee member schedules and runs it.</li>
+    <li>Bring your unit leader and a parent or guardian if you can.</li>
+  </ul>
+  <h3>Practice questions <span class="lab sug">Suggested</span></h3>
   <p class="muted">These are practice questions, not an official list. Answer honestly in your own words; don't memorize scripts.</p>
   <div class="row no-print">
     <label for="boardCat" class="muted">Topic</label>
@@ -299,59 +513,42 @@
   </details>
 </section>
 
-<section id="packet">
-  <h2>Final Eagle packet</h2>
-  <p>Check items off as you gather them (saved in this browser only). Your council may want more or fewer items, so ask your district Eagle contact.</p>
+<section id="packet" class="mine">
+  <h2>Final Eagle packet <span class="lab loc">Crossroads of the West procedure</span></h2>
+  <p>This follows the council's <a href="https://www.utahscouts.org/eagle" target="_blank" rel="noopener">Eagle Scout Resources</a> page (read December 2026). Your unit advancement coordinator helps you assemble it.</p>
   <p class="stat" id="packetCount">0 / 0</p>
   <div id="packetList"></div>
-  <button class="ghost" id="packetReset" type="button">Reset packet</button>
   <h3>Personal statement</h3>
-  <p>The application asks for a statement of your ambitions and purpose in life, plus your leadership roles and honors. Roughly one page works well, though that isn't an official length. Think about school, career, values, service, and how you plan to keep giving back.</p>
+  <p>The application asks for a statement of your ambitions and purpose in life, plus your leadership roles and honors. <span class="lab off">Official</span> Roughly one page works well, though that isn't an official length. <span class="lab sug">Suggested</span> Think about school, career, values, service, and how you plan to keep giving back.</p>
   <h3>References</h3>
-  <p>You list the references; your council handles contacting them. Many councils, including Crossroads of the West, prefer written letters. A board shouldn't be held up just because a reference didn't respond after reasonable effort.</p>
+  <p>Ask the references on your application to write letters about how you live the Scout Oath and Law. Crossroads of the West prefers letters: give each reference a stamped envelope addressed to your district's council advancement vice chair, with your name on the back. You may help deliver them. The vice chair follows up with references, and your board of review won't be delayed if a letter never arrives (<em>Guide to Advancement</em> 9.0.1.7). <span class="lab loc">Council procedure</span></p>
 </section>
 
-<section id="plan">
-  <h2>My Trail to Eagle plan</h2>
-  <p>Fill this in before you leave. It stays in this browser only. Use Copy or Print to keep it.</p>
-  <div class="two">
-    <div>
-      <label class="field" for="pName">First name</label>
-      <input type="text" id="pName" autocomplete="off">
-      <label class="field" for="pRank">Current rank</label>
-      <select id="pRank"><option>Star</option><option>Life</option></select>
-      <label class="field" for="pLife">Date I earned (or expect to earn) Life</label>
-      <input type="date" id="pLife">
-      <label class="field" for="pBday">My 18th birthday</label>
-      <input type="date" id="pBday">
-    </div>
-    <div>
-      <label class="field" for="pBadges">Target: all merit badges done</label>
-      <input type="date" id="pBadges">
-      <label class="field" for="pProposal">Target: proposal approved</label>
-      <input type="date" id="pProposal">
-      <label class="field" for="pProject">Target: project carried out</label>
-      <input type="date" id="pProject">
-      <label class="field" for="pApp">Target: application turned in</label>
-      <input type="date" id="pApp">
-      <label class="field" for="pFirst">My very next step</label>
-      <input type="text" id="pFirst" autocomplete="off">
-    </div>
+<section id="plan" class="mine">
+  <h2>My timeline <span class="lab sug">Suggested</span></h2>
+  <p>Pick target dates. The timeline below uses your Life date from the dashboard and flags anything that lands after your 18th birthday.</p>
+  <div class="grid">
+    <div><label class="field" for="pBadges">All merit badges done</label><input type="date" id="pBadges" data-bind="plan.pBadges"></div>
+    <div><label class="field" for="pProposal">Proposal approved</label><input type="date" id="pProposal" data-bind="plan.pProposal"></div>
+    <div><label class="field" for="pProject">Project carried out</label><input type="date" id="pProject" data-bind="plan.pProject"></div>
+    <div><label class="field" for="pApp">Application turned in</label><input type="date" id="pApp" data-bind="plan.pApp"></div>
   </div>
-  <div id="planMsgs" role="status"></div>
+  <label class="field" for="pFirst">My very next step</label>
+  <input type="text" id="pFirst" data-bind="plan.pFirst" autocomplete="off">
   <h3>Suggested timeline</h3>
-  <p class="muted">Based on your Life date. This is a planning suggestion, not an extra requirement. Scouts who already have six months as Life can go faster.</p>
+  <p class="muted">A planning suggestion, not an extra requirement. Scouts who already have six months as Life can go faster.</p>
   <ul class="timeline" id="timeline"></ul>
-  <div class="row no-print">
-    <button id="planCopy" type="button">Copy my plan</button>
-    <button class="ghost" id="planPrint" type="button">Print</button>
-    <button class="ghost" id="planClear" type="button">Clear</button>
-    <span class="muted" id="copyMsg" aria-live="polite"></span>
+  <div class="toolbar">
+    <button class="act-copy" type="button">Copy my plan as text</button>
+    <button class="ghost act-export" type="button">Export progress</button>
+    <button class="ghost act-import" type="button">Import progress</button>
+    <button class="ghost act-print" type="button">Print my plan</button>
+    <span class="muted act-msg" aria-live="polite"></span>
   </div>
 </section>
 
 <section id="myths">
-  <h2>Common myths</h2>
+  <h2>Common myths <span class="lab off">Official facts</span></h2>
   <table>
     <thead><tr><th>Myth</th><th>Fact</th></tr></thead>
     <tbody>
@@ -369,47 +566,62 @@
 </section>
 
 <section id="leaders">
-  <h2>For leaders: the 90-minute night</h2>
+  <h2>For leaders: the 90-minute night <span class="lab sug">Suggested</span></h2>
   <table>
     <thead><tr><th>Time</th><th>Activity</th></tr></thead>
     <tbody>
       <tr><td>0–5</td><td>Welcome: what it means to be an Eagle Scout</td></tr>
       <tr><td>5–15</td><td>The seven requirements and recent changes</td></tr>
-      <tr><td>15–30</td><td>Advancement audit: each Scout with an adult and their Scoutbook report</td></tr>
-      <tr><td>30–45</td><td>What makes an Eagle project, and the approvals</td></tr>
+      <tr><td>15–30</td><td>Advancement audit: each Scout fills in "My dashboard" and the badge tracker with an adult and their Scoutbook report</td></tr>
+      <tr><td>30–45</td><td>What makes an Eagle project, and the workflow</td></tr>
       <tr><td>45–60</td><td>"Would it qualify?" and one-minute pitches</td></tr>
       <tr><td>60–70</td><td>Walk through the real workbook on a projector</td></tr>
       <tr><td>70–80</td><td>The application and practice board questions</td></tr>
-      <tr><td>80–90</td><td>Each Scout fills in "My plan"</td></tr>
+      <tr><td>80–90</td><td>Each Scout fills in "My timeline" and exports or prints their plan</td></tr>
     </tbody>
   </table>
+  <h3>Discussion questions</h3>
+  <ul>
+    <li>What's the difference between doing service and leading service?</li>
+    <li>What makes a project hard to approve? What makes it easy?</li>
+    <li>Which of your remaining requirements has a clock on it?</li>
+    <li>Who in this room could help you with your project, and how could you help theirs?</li>
+  </ul>
   <h3>Bring</h3>
   <ul>
     <li>Printed Scoutbook advancement reports for each Scout</li>
     <li>The current Eagle requirements, project workbook, and rank application</li>
     <li>A list of local organizations that might need help</li>
-    <li>Your district's current Eagle project and board-of-review contacts (from the council website)</li>
+    <li>The Silver Sage District contacts for project approval and for boards of review, from the council's <a href="https://www.utahscouts.org/eagle" target="_blank" rel="noopener">Eagle Scout Resources</a> page</li>
+    <li>The 2026 workbook FAQ, to answer "what changed?" questions</li>
     <li>One or two finished workbooks with personal details removed</li>
     <li>A laptop and projector</li>
     <li>A recent Eagle Scout, and your district Eagle representative if they can come</li>
   </ul>
+  <p class="muted">Tip: shared computers keep each Scout's entries in that browser. Have each Scout export their progress (or print it) and then press "Clear everything" before the next Scout uses the computer.</p>
   <h3>Keep it going</h3>
   <div class="grid">
     <div class="tile"><h4>Night 1: Trail to Eagle</h4><p>Audit, requirements, ideas, timelines.</p></div>
-    <div class="tile"><h4>Night 2: Project workshop</h4><p>Two to four weeks later. Bring ideas, beneficiary contacts, and draft proposals.</p></div>
+    <div class="tile"><h4>Night 2: Project workshop</h4><p>Two to four weeks later. Bring planners, beneficiary contacts, and draft proposals.</p></div>
     <div class="tile"><h4>Monthly: Eagle check-in</h4><p>10–15 minutes per Scout: milestones, obstacles, next step.</p></div>
   </div>
 </section>
 
 <section id="resources">
   <h2>Official resources</h2>
-  <p>This page summarizes; these sources decide. Rules change, so check them before relying on anything here.</p>
+  <p>This page summarizes; these sources decide. Rules change, so check them before relying on anything here. Last reviewed December 17, 2026.</p>
+  <h3>Scouting America</h3>
   <ul>
-    <li><a href="https://www.scouting.org/programs/scouts-bsa/advancement-and-awards/eagle-scout-workbook/" target="_blank" rel="noopener">Eagle Scout Service Project Workbook</a>: use the current version</li>
-    <li><a href="https://www.scouting.org/resources/guide-to-advancement/" target="_blank" rel="noopener">Guide to Advancement</a>: national rules (sections 8.0 and 9.0)</li>
-    <li><a href="https://www.scouting.org/program-updates/citizenship-in-society-merit-badge-discontinuance/" target="_blank" rel="noopener">Citizenship in Society discontinuance</a>: the 2026 merit badge change</li>
+    <li><a href="https://www.scouting.org/programs/scouts-bsa/advancement-and-awards/eagle-scout-workbook/" target="_blank" rel="noopener">Eagle Scout Service Project Workbook</a>: the October 2026 revision, with Appendices A–D (D is the fundraising application)</li>
+    <li><a href="https://filestore.scouting.org/filestore/scoutsbsa/Project-Workbook/2026-Eagle-Scout-leadership-service-project-workbook-update-FAQs.pdf" target="_blank" rel="noopener">2026 workbook FAQs</a>: what changed, transition rules, AI, safety</li>
+    <li><a href="https://www.scouting.org/resources/guide-to-advancement/" target="_blank" rel="noopener">Guide to Advancement 2025</a>: national rules. <a href="https://filestore.scouting.org/filestore/pdf/gta-section-8.pdf" target="_blank" rel="noopener">Section 8, Boards of Review</a> covers Eagle boards (8.0.3.0) and boards after 18 (8.0.3.1). A 2027 edition is due January 2027; where they differ, the 2026 workbook takes precedence until then.</li>
+    <li><a href="https://www.scouting.org/program-updates/citizenship-in-society-merit-badge-discontinuance/" target="_blank" rel="noopener">Citizenship in Society discontinuance</a> (February 27, 2026): the merit badge change</li>
     <li><a href="https://www.scouting.org/health-and-safety/gss/" target="_blank" rel="noopener">Guide to Safe Scouting</a>: safety, supervision, and tools</li>
-    <li><a href="https://www.crossroadsbsa.org/" target="_blank" rel="noopener">Crossroads of the West Council</a>: local Eagle procedures and district contacts</li>
+  </ul>
+  <h3>Crossroads of the West Council</h3>
+  <ul>
+    <li><a href="https://www.utahscouts.org/eagle" target="_blank" rel="noopener">Eagle Scout Resources</a>: project approval, application, references, and board of review steps, plus the current district contacts</li>
+    <li><a href="https://www.utahscouts.org/districts" target="_blank" rel="noopener">Districts</a>: Silver Sage District covers Juab, Sanpete, Carbon, Millard, Emery, Grand, and San Juan counties and southern Utah County</li>
   </ul>
 </section>
 
@@ -417,15 +629,18 @@
 
 <footer>
   An unofficial planning aid made for a troop's Trail to Eagle night. Not affiliated with or endorsed by Scouting America.
-  Everything you enter stays in your own browser.
+  Everything you enter stays in your own browser; nothing is sent to a server.
 </footer>
+
+<input type="file" id="importFile" accept="application/json,.json" class="sr" tabindex="-1" aria-hidden="true">
 
 <script>
 (function () {
   "use strict";
+  var PREFIX = "t2e.";
   var store = {
-    get: function (k, d) { try { var v = localStorage.getItem("t2e." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem("t2e." + k, JSON.stringify(v)); } catch (e) {} }
+    get: function (k, d) { try { var v = localStorage.getItem(PREFIX + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch (e) {} }
   };
   function $(id) { return document.getElementById(id); }
   function el(tag, attrs, text) {
@@ -434,195 +649,396 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  function isObj(v) { return v && typeof v === "object" && !Array.isArray(v); }
+
+  /* ---------- State ---------- */
+  var S = {
+    badges: store.get("badges", {}),
+    electives: store.get("electivesList", null),
+    plan: store.get("plan", {}),
+    dash: store.get("dash", {}),
+    lead: store.get("lead", []),
+    proj: store.get("proj", {}),
+    quiz: store.get("quiz", {}),
+    packet: store.get("packet", {})
+  };
+  var KEYS = { badges: "badges", electives: "electivesList", plan: "plan", dash: "dash", lead: "lead", proj: "proj", quiz: "quiz", packet: "packet" };
+  ["badges", "plan", "dash", "proj", "quiz", "packet"].forEach(function (k) { if (!isObj(S[k])) S[k] = {}; });
+  if (!Array.isArray(S.lead)) S.lead = [];
+  // Migrate the first version: badges were true/false and electives a number.
+  Object.keys(S.badges).forEach(function (k) { if (S.badges[k] === true) S.badges[k] = "done"; else if (S.badges[k] === false) delete S.badges[k]; });
+  if (!Array.isArray(S.electives)) {
+    var n = parseInt(store.get("electives", 0), 10) || 0; S.electives = [];
+    for (var i = 0; i < Math.min(n, 40); i++) S.electives.push({ name: "Elective " + (i + 1), st: "done" });
+  }
+  if (!S.plan.pRank) S.plan.pRank = "Star";
+
+  function save(k) { store.set(KEYS[k], S[k]); refresh(); }
+
+  /* ---------- Dates ---------- */
+  function parseDate(s) { if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function addMonths(d, m) { var r = new Date(d.getTime()); var day = r.getDate(); r.setDate(1); r.setMonth(r.getMonth() + m); var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate(); r.setDate(Math.min(day, last)); return r; }
+  function addDays(d, n) { var r = new Date(d.getTime()); r.setDate(r.getDate() + n); return r; }
+  function days(a, b) { return Math.round((b - a) / 86400000); }
+  function fmt(d) { return d ? d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "—"; }
+
+  /* ---------- Generic field binding ---------- */
+  document.querySelectorAll("[data-bind]").forEach(function (f) {
+    var parts = f.getAttribute("data-bind").split("."), obj = parts[0], key = parts[1];
+    function load() { var v = S[obj][key]; if (f.type === "checkbox") f.checked = !!v; else f.value = v == null ? "" : v; }
+    load(); f._load = load;
+    var h = function () { S[obj][key] = f.type === "checkbox" ? f.checked : f.value; save(obj); };
+    f.addEventListener(f.type === "checkbox" || f.tagName === "SELECT" ? "change" : "input", h);
+    if (f.type === "date") f.addEventListener("change", h);
+  });
+
+  function makeChecks(boxId, obj, items) {
+    var box = $(boxId);
+    items.forEach(function (it) {
+      var lab = el("label", { "class": "check" });
+      var cb = el("input", { type: "checkbox" });
+      cb.checked = !!S[obj][it[0]];
+      cb.addEventListener("change", function () { S[obj][it[0]] = cb.checked; save(obj); });
+      var span = el("span", null, it[1]);
+      if (it[2]) span.appendChild(el("small", null, it[2]));
+      lab.appendChild(cb); lab.appendChild(span); box.appendChild(lab);
+    });
+  }
+  function countChecks(obj, items) { return items.filter(function (it) { return S[obj][it[0]]; }).length; }
 
   /* ---------- Merit badges ---------- */
   var REQUIRED = [
     { id: "firstaid", name: "First Aid" },
-    { id: "camping", name: "Camping" },
-    { id: "cooking", name: "Cooking" },
+    { id: "camping", name: "Camping", long: "20 days and nights", weeks: 0 },
+    { id: "cooking", name: "Cooking", long: "several camp and trail meals", weeks: 0 },
     { id: "citcom", name: "Citizenship in the Community" },
     { id: "citnat", name: "Citizenship in the Nation" },
     { id: "citworld", name: "Citizenship in the World" },
     { id: "comm", name: "Communication" },
-    { id: "fitness", name: "Personal Fitness" },
-    { id: "pm", name: "Personal Management" },
-    { id: "family", name: "Family Life" },
+    { id: "fitness", name: "Personal Fitness", long: "12 weeks", weeks: 12 },
+    { id: "pm", name: "Personal Management", long: "13 weeks", weeks: 13 },
+    { id: "family", name: "Family Life", long: "90 days", weeks: 13 },
     { id: "ep", name: "Emergency Preparedness or Lifesaving" },
     { id: "env", name: "Environmental Science or Sustainability" },
     { id: "swim", name: "Swimming, Hiking, or Cycling" }
   ];
-  var badges = store.get("badges", {});
-  function renderBadges() {
+  var STATUS = [["", "Not started"], ["prog", "In progress"], ["done", "Earned"]];
+  function statusSelect(value, label, onChange) {
+    var s = el("select", { "aria-label": label });
+    STATUS.forEach(function (o) { var op = el("option", { value: o[0] }, o[1]); s.appendChild(op); });
+    s.value = value || "";
+    s.addEventListener("change", function () { onChange(s.value); });
+    return s;
+  }
+  function renderRequired() {
     var box = $("reqList"); box.innerHTML = "";
     REQUIRED.forEach(function (b) {
-      var lab = el("label", { "class": "check" });
-      var cb = el("input", { type: "checkbox" });
-      cb.checked = !!badges[b.id];
-      cb.addEventListener("change", function () { badges[b.id] = cb.checked; store.set("badges", badges); updateBadges(); });
-      lab.appendChild(cb); lab.appendChild(el("span", null, b.name));
-      box.appendChild(lab);
+      var row = el("div", { "class": "listrow badge" + (S.badges[b.id] === "done" ? " st-done" : "") });
+      var nm = el("span", { "class": "bname" }, b.name);
+      if (b.long) nm.appendChild(el("span", { "class": "tag time", title: b.long }, "Takes weeks"));
+      row.appendChild(nm);
+      row.appendChild(statusSelect(S.badges[b.id], b.name + " status", function (v) {
+        if (v) S.badges[b.id] = v; else delete S.badges[b.id];
+        row.className = "listrow badge" + (v === "done" ? " st-done" : "");
+        save("badges");
+      }));
+      box.appendChild(row);
     });
-    $("electives").value = store.get("electives", 0);
-    updateBadges();
+  }
+  function renderElectives() {
+    var box = $("elecList"); box.innerHTML = "";
+    if (!S.electives.length) box.appendChild(el("p", { "class": "muted" }, "No electives added yet."));
+    S.electives.forEach(function (e, i) {
+      var row = el("div", { "class": "listrow elective" });
+      var nm = el("input", { type: "text", "aria-label": "Elective " + (i + 1) + " name", placeholder: "Merit badge name" });
+      nm.value = e.name || "";
+      nm.addEventListener("input", function () { e.name = nm.value; save("electives"); });
+      var del = el("button", { type: "button", "class": "ghost small", "aria-label": "Remove " + (e.name || "elective") }, "✕");
+      del.addEventListener("click", function () { S.electives.splice(i, 1); save("electives"); renderElectives(); });
+      row.appendChild(nm);
+      row.appendChild(statusSelect(e.st, (e.name || "Elective") + " status", function (v) { e.st = v; save("electives"); }));
+      row.appendChild(del);
+      box.appendChild(row);
+    });
+  }
+  $("elecAdd").addEventListener("click", function () { S.electives.push({ name: "", st: "prog" }); save("electives"); renderElectives(); var ins = $("elecList").querySelectorAll("input"); if (ins.length) ins[ins.length - 1].focus(); });
+
+  function badgeStats() {
+    var reqDone = 0, reqProg = 0, elecDone = 0, elecProg = 0;
+    REQUIRED.forEach(function (b) { if (S.badges[b.id] === "done") reqDone++; else if (S.badges[b.id] === "prog") reqProg++; });
+    S.electives.forEach(function (e) { if (e.st === "done") elecDone++; else if (e.st === "prog") elecProg++; });
+    return { reqDone: reqDone, reqProg: reqProg, elecDone: elecDone, elecProg: elecProg, counted: reqDone + Math.min(elecDone, 8) };
   }
   function updateBadges() {
-    var req = REQUIRED.filter(function (b) { return badges[b.id]; }).length;
-    var elec = Math.max(0, parseInt($("electives").value, 10) || 0);
-    var counted = req + Math.min(elec, 8);
-    var total = req + elec;
-    $("totalCount").textContent = total;
-    $("reqCount").textContent = req + " of 13 required";
-    $("totalBar").style.width = Math.min(100, counted / 21 * 100) + "%";
+    var b = badgeStats();
+    $("totalCount").textContent = b.reqDone + b.elecDone;
+    $("reqCount").textContent = b.reqDone + " of 13 required earned, " + b.reqProg + " in progress · " + b.elecDone + " of 8 electives earned, " + b.elecProg + " in progress";
+    $("totalBar").style.width = Math.min(100, b.counted / 21 * 100) + "%";
     var msg = $("badgeMsg");
-    if (req === 13 && elec >= 8) { msg.className = "alert ok"; msg.textContent = "Merit badge requirement complete."; }
+    if (b.reqDone === 13 && b.elecDone >= 8) { msg.className = "alert ok"; msg.textContent = "Merit badge requirement complete."; }
     else {
       var parts = [];
-      if (req < 13) parts.push((13 - req) + " required");
-      if (elec < 8) parts.push((8 - elec) + " elective");
-      msg.className = "alert bad"; msg.textContent = "Still to go: " + parts.join(" and ") + ".";
+      if (b.reqDone < 13) parts.push((13 - b.reqDone) + " required");
+      if (b.elecDone < 8) parts.push((8 - b.elecDone) + " elective");
+      msg.className = "alert warn"; msg.textContent = "Still to earn: " + parts.join(" and ") + ".";
     }
   }
-  $("electives").addEventListener("input", function () { store.set("electives", Math.max(0, parseInt(this.value, 10) || 0)); updateBadges(); });
-  $("badgeReset").addEventListener("click", function () { badges = {}; store.set("badges", badges); store.set("electives", 0); renderBadges(); });
-  renderBadges();
 
-  /* ---------- Would it qualify? ---------- */
-  var SCENARIOS = [
-    { q: "Plan and lead a crew of volunteers to build and install six trail-information signs the city parks department asked for.", a: true, why: "A real need from an eligible beneficiary, with planning and leadership of others." },
-    { q: "Run a car wash and give the money to the local animal shelter.", a: false, why: "Fundraising for another organization isn't an Eagle project. Fundraising is only allowed to pay for your own project." },
-    { q: "Spend 120 hours by yourself repainting your church's fence.", a: false, why: "Hours don't make an Eagle project. You must lead others, and routine maintenance done alone doesn't qualify." },
-    { q: "Organize a science night for an elementary school: design five stations, train teen volunteers, and run the event.", a: true, why: "Projects don't have to be construction. This has planning, development, and leadership." },
-    { q: "Build new storage shelves for your troop's equipment trailer.", a: false, why: "The beneficiary can't be Scouting America, including your own unit." },
-    { q: "Build a display stand for a local restaurant.", a: false, why: "Projects may not benefit a business." },
-    { q: "Lead volunteers to collect, sort, and deliver 800 books to a school library that asked for help, then set up a reading corner.", a: true, why: "Collections can qualify when the Scout plans and leads the whole effort to meet a real need." },
-    { q: "Pull weeds at the city park every Saturday for a month with your family.", a: false, why: "Routine maintenance with little planning. It could become a project as a planned habitat restoration with replanting and volunteer crews." },
-    { q: "Plan a county cemetery records project: lead volunteers to photograph and record 400 headstones for the historical society.", a: true, why: "Historical documentation for an eligible group, with clear leadership." }
-  ];
-  var answers = store.get("quiz", {});
-  function renderQuiz() {
-    var box = $("quizList"); box.innerHTML = "";
-    SCENARIOS.forEach(function (s, i) {
-      var d = el("div", { "class": "scenario" });
-      d.appendChild(el("div", { "class": "q" }, (i + 1) + ". " + s.q));
-      var row = el("div", { "class": "row" });
-      var yes = el("button", { type: "button" }, "Qualifies");
-      var no = el("button", { type: "button", "class": "ghost" }, "Doesn't qualify");
-      var fb = el("div", { "class": "fb" });
-      function pick(v) { answers[i] = v; store.set("quiz", answers); show(); }
-      function show() {
-        if (answers[i] === undefined) { d.className = "scenario"; return; }
-        var ok = answers[i] === s.a;
-        d.className = "scenario " + (ok ? "right" : "wrong");
-        fb.textContent = (ok ? "Correct. " : "Not quite. ") + (s.a ? "It qualifies. " : "It doesn't qualify. ") + s.why;
-        updateScore();
-      }
-      yes.addEventListener("click", function () { pick(true); });
-      no.addEventListener("click", function () { pick(false); });
-      row.appendChild(yes); row.appendChild(no);
-      d.appendChild(row); d.appendChild(fb);
-      box.appendChild(d); show();
+  /* ---------- Leadership ---------- */
+  function renderLead() {
+    var box = $("leadList"); box.innerHTML = "";
+    if (!S.lead.length) box.appendChild(el("p", { "class": "muted" }, "No positions added yet."));
+    S.lead.forEach(function (p, i) {
+      var row = el("div", { "class": "listrow lead" });
+      var nm = el("input", { type: "text", "class": "nm", placeholder: "e.g. Senior Patrol Leader", "aria-label": "Position " + (i + 1) });
+      nm.value = p.name || "";
+      var st = el("input", { type: "date", "aria-label": "Position " + (i + 1) + " start date" }); st.value = p.start || "";
+      var en = el("input", { type: "date", "aria-label": "Position " + (i + 1) + " end date" }); en.value = p.end || "";
+      var del = el("button", { type: "button", "class": "ghost small", "aria-label": "Remove position " + (i + 1) }, "✕");
+      nm.addEventListener("input", function () { p.name = nm.value; save("lead"); });
+      [["start", st], ["end", en]].forEach(function (pair) {
+        var h = function () { p[pair[0]] = pair[1].value; save("lead"); };
+        pair[1].addEventListener("input", h); pair[1].addEventListener("change", h);
+      });
+      del.addEventListener("click", function () { S.lead.splice(i, 1); save("lead"); renderLead(); });
+      row.appendChild(nm); row.appendChild(st); row.appendChild(en); row.appendChild(del);
+      box.appendChild(row);
     });
-    updateScore();
   }
-  function updateScore() {
-    var tried = 0, right = 0;
-    SCENARIOS.forEach(function (s, i) { if (answers[i] !== undefined) { tried++; if (answers[i] === s.a) right++; } });
-    $("quizScore").textContent = right + " / " + tried + " correct";
-  }
-  $("quizReset").addEventListener("click", function () { answers = {}; store.set("quiz", answers); renderQuiz(); });
-  renderQuiz();
+  $("leadAdd").addEventListener("click", function () { S.lead.push({ name: "", start: "", end: "" }); save("lead"); renderLead(); var ins = $("leadList").querySelectorAll("input.nm"); if (ins.length) ins[ins.length - 1].focus(); });
 
-  /* ---------- Board of review ---------- */
-  var BOARD = {
-    "Scouting experience": ["What has been your most meaningful experience in Scouting?", "Which campout or trip do you remember most, and why?"],
-    "Leadership": ["What is the difference between a leader and a boss?", "Tell us about a time a group you led didn't cooperate. What did you do?"],
-    "Your project": ["Why did you choose your Eagle project?", "How did you recruit and organize your volunteers?", "What went wrong during your project, and how did you handle it?", "What would you do differently next time?"],
-    "Character": ["Which point of the Scout Law is hardest for you to live?", "How do you live the Scout Oath when no one is watching?"],
-    "Duty to God": ["How has your understanding of duty to God grown?"],
-    "Growth and future": ["How are you different from when you joined Scouts?", "How will you keep serving others after Eagle?", "What advice would you give a new Scout?", "What does becoming an Eagle Scout mean to you?"]
-  };
-  var cat = $("boardCat");
-  cat.appendChild(el("option", { value: "" }, "Any topic"));
-  Object.keys(BOARD).forEach(function (k) { cat.appendChild(el("option", { value: k }, k)); });
-  var last = "";
-  $("boardNext").addEventListener("click", function () {
-    var pool = [];
-    Object.keys(BOARD).forEach(function (k) { if (!cat.value || cat.value === k) BOARD[k].forEach(function (q) { pool.push(q); }); });
-    if (pool.length > 1) pool = pool.filter(function (q) { return q !== last; });
-    last = pool[Math.floor(Math.random() * pool.length)];
-    $("boardQ").textContent = last;
-  });
-  var all = $("boardAll");
-  Object.keys(BOARD).forEach(function (k) {
-    all.appendChild(el("h3", null, k));
-    var ul = el("ul"); BOARD[k].forEach(function (q) { ul.appendChild(el("li", null, q)); }); all.appendChild(ul);
-  });
-
-  /* ---------- Final packet ---------- */
-  var PACKET = [
-    ["Eagle Scout Rank Application, filled in and signed", "Dates checked against Scoutbook"],
-    ["Personal statement of ambitions and purpose", "About one page"],
-    ["List of leadership positions and dates", ""],
-    ["Reference names and contact information", "Your council may want letters"],
-    ["Completed Eagle Scout Service Project Workbook", "Proposal, plan, and report, all signed"],
-    ["Project photos (before, during, after)", ""],
-    ["Fundraising application, if you used one", ""],
-    ["Merit badge records match Scoutbook", ""],
-    ["Copies of everything for yourself", "Keep your own set"]
-  ];
-  var packet = store.get("packet", {});
-  function renderPacket() {
-    var box = $("packetList"); box.innerHTML = "";
-    PACKET.forEach(function (p, i) {
-      var lab = el("label", { "class": "check" });
-      var cb = el("input", { type: "checkbox" }); cb.checked = !!packet[i];
-      cb.addEventListener("change", function () { packet[i] = cb.checked; store.set("packet", packet); countPacket(); });
-      var span = el("span", null, p[0]);
-      if (p[1]) span.appendChild(el("small", null, p[1]));
-      lab.appendChild(cb); lab.appendChild(span); box.appendChild(lab);
+  // Days served in positions after the Life date, overlaps merged, up to today.
+  function leadershipDays(life) {
+    var t = today(), iv = [];
+    S.lead.forEach(function (p) {
+      var s = parseDate(p.start); if (!s) return;
+      var e = parseDate(p.end) || t; if (e > t) e = t;
+      if (life && s < life) s = life;
+      if (e > s) iv.push([s, e]);
     });
-    countPacket();
+    iv.sort(function (a, b) { return a[0] - b[0]; });
+    var total = 0, cur = null;
+    iv.forEach(function (x) {
+      if (!cur) { cur = [x[0], x[1]]; return; }
+      if (x[0] <= cur[1]) { if (x[1] > cur[1]) cur[1] = x[1]; }
+      else { total += days(cur[0], cur[1]); cur = [x[0], x[1]]; }
+    });
+    if (cur) total += days(cur[0], cur[1]);
+    return total;
   }
-  function countPacket() {
-    var n = PACKET.filter(function (_, i) { return packet[i]; }).length;
-    $("packetCount").textContent = n + " / " + PACKET.length;
+  function sixMonthsDays(life) { return life ? days(life, addMonths(life, 6)) : 182; }
+
+  /* ---------- Project planner ---------- */
+  var QUAL = [
+    ["q_elig", "The beneficiary is a school, religious group, or community organization, not Scouting America or a business."],
+    ["q_need", "The beneficiary has told me they need this."],
+    ["q_fund", "It isn't mainly fundraising for someone else."],
+    ["q_maint", "It isn't mainly routine maintenance."],
+    ["q_plan", "I'll do the planning myself, with advice from adults."],
+    ["q_lead", "I'll lead other people, not do the work alone."],
+    ["q_feas", "It can be done with the time, money, and help I can get."],
+    ["q_safe", "I've thought about what could be dangerous."]
+  ];
+  var LEADPLAN = [
+    ["l_jobs", "I know which jobs I'll hand off, and to whom."],
+    ["l_recruit", "I have a plan to recruit enough volunteers."],
+    ["l_brief", "I know how I'll explain the work and safety rules at the start."],
+    ["l_helper", "Someone will handle sign-in and photos so I can lead."],
+    ["l_problem", "I have a backup plan for weather, missing supplies, or no-shows."]
+  ];
+  var SAFETY = [
+    ["s_adults", "At least two registered adults, age 21 or older, at every work session", "Required by the 2026 workbook and the Guide to Safe Scouting"],
+    ["s_tools", "Tools reviewed, including which ages may use which tools", "See the Guide to Safe Scouting age guidelines"],
+    ["s_first", "First-aid kit and a trained person on site"],
+    ["s_weather", "Plan for heat, cold, and weather"],
+    ["s_site", "Beneficiary approved the site, and copies of any permits are attached to the plan", "Required by the 2026 workbook"]
+  ];
+  var EXEC = [
+    ["e_sign", "Volunteer sign-in sheet with hours"],
+    ["e_photos", "Before, during, and after photos"],
+    ["e_changes", "Changes from the plan written down"],
+    ["e_thanks", "Thank-you notes sent to volunteers, donors, and the beneficiary"],
+    ["e_money", "Leftover money and materials handled the way the workbook says"]
+  ];
+  makeChecks("qualList", "proj", QUAL);
+  makeChecks("leadPlanList", "proj", LEADPLAN);
+  makeChecks("safetyList", "proj", SAFETY);
+  makeChecks("execList", "proj", EXEC);
+
+  if (!Array.isArray(S.proj.budget)) S.proj.budget = [];
+  function renderBudget() {
+    var box = $("budgetList"); box.innerHTML = "";
+    S.proj.budget.forEach(function (r, i) {
+      var row = el("div", { "class": "listrow budget" });
+      var it = el("input", { type: "text", placeholder: "Item", "aria-label": "Budget item " + (i + 1) }); it.value = r.item || "";
+      var c = el("input", { type: "number", min: "0", step: "0.01", inputmode: "decimal", "aria-label": "Cost of item " + (i + 1) }); c.value = r.cost == null ? "" : r.cost;
+      var del = el("button", { type: "button", "class": "ghost small", "aria-label": "Remove budget item " + (i + 1) }, "✕");
+      it.addEventListener("input", function () { r.item = it.value; save("proj"); });
+      c.addEventListener("input", function () { r.cost = c.value; save("proj"); });
+      del.addEventListener("click", function () { S.proj.budget.splice(i, 1); save("proj"); renderBudget(); });
+      row.appendChild(it); row.appendChild(c); row.appendChild(del); box.appendChild(row);
+    });
   }
-  $("packetReset").addEventListener("click", function () { packet = {}; store.set("packet", packet); renderPacket(); });
-  renderPacket();
+  function budgetTotal() { return S.proj.budget.reduce(function (s, r) { var v = parseFloat(r.cost); return s + (isFinite(v) && v > 0 ? v : 0); }, 0); }
+  $("budgetAdd").addEventListener("click", function () { S.proj.budget.push({ item: "", cost: "" }); save("proj"); renderBudget(); var ins = $("budgetList").querySelectorAll("input[type=text]"); if (ins.length) ins[ins.length - 1].focus(); });
 
-  /* ---------- My plan ---------- */
-  var FIELDS = ["pName", "pRank", "pLife", "pBday", "pBadges", "pProposal", "pProject", "pApp", "pFirst"];
-  var plan = store.get("plan", {});
-  function parseDate(s) { if (!s) return null; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
-  function addMonths(d, m) { var r = new Date(d.getTime()); var day = r.getDate(); r.setDate(1); r.setMonth(r.getMonth() + m); var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate(); r.setDate(Math.min(day, last)); return r; }
-  function fmt(d) { return d ? d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "—"; }
-  function dayBefore(d) { var r = new Date(d.getTime()); r.setDate(r.getDate() - 1); return r; }
+  var APPROVALS = [["apBenef", "beneficiary"], ["apSM", "Scoutmaster"], ["apComm", "troop committee"], ["apDist", "district or council"]];
+  function approvalsDone() { return APPROVALS.filter(function (a) { return parseDate(S.proj[a[0]]); }).length; }
 
-  function updatePlan() {
-    var life = parseDate(plan.pLife), bday = parseDate(plan.pBday);
-    var msgs = $("planMsgs"); msgs.innerHTML = "";
-    function alert(cls, txt) { msgs.appendChild(el("div", { "class": "alert " + cls }, txt)); }
+  /* ---------- Ideas and brainstorm ---------- */
+  var IDEAS = [
+    ["Parks and trails", "Trail signs, interpretive displays, trail repair, native plant gardens, erosion control."],
+    ["Schools", "Outdoor classrooms, playground learning stations, reading programs, science kits, school gardens."],
+    ["Science and astronomy", "Scale solar-system walks, hands-on displays, telescope or astronomy kits, sundials, outreach nights."],
+    ["Community help", "Emergency-preparedness programs, hygiene kits, food pantry reorganization, accessibility improvements."],
+    ["History", "Cemetery records, historical markers, museum displays, oral histories, veterans memorials."],
+    ["Conservation", "Pollinator habitat, invasive-weed removal with replanting, wildlife habitat, water-conservation education."]
+  ];
+  IDEAS.forEach(function (x) {
+    var t = el("div", { "class": "tile" }); t.appendChild(el("h4", null, x[0])); t.appendChild(el("p", null, x[1])); $("ideaTiles").appendChild(t);
+  });
+  (function () {
+    var bs = $("brainstorm");
+    var sel = el("select", { "aria-label": "Brainstorm category" });
+    IDEAS.forEach(function (x, i) { sel.appendChild(el("option", { value: i }, x[0])); });
+    var out = el("div", { "class": "tile", style: "margin-top:.6rem" });
+    var qs = el("ul");
+    function show() {
+      var x = IDEAS[+sel.value];
+      out.innerHTML = ""; out.appendChild(el("h4", null, x[0])); out.appendChild(el("p", null, x[1]));
+    }
+    ["Who in this area serves the community and might have a need here?", "What have you noticed that's broken, missing, or hard to use?", "What could you lead that a group of 5–15 volunteers could finish in a day or two?"].forEach(function (q) { qs.appendChild(el("li", null, q)); });
+    sel.addEventListener("change", show);
+    bs.appendChild(sel); bs.appendChild(out); bs.appendChild(el("p", { "class": "field" }, "Ask yourself:")); bs.appendChild(qs);
+    show();
+  })();
+
+  /* ---------- Workflow ---------- */
+  var WF = [
+    { t: "Idea and need", who: "You", lab: "sug", done: function () { return !!(S.proj.idea && S.proj.need); },
+      d: "Find a real need before you pick a project. Talk to organizations, look around your community, and write the need in one or two sentences." },
+    { t: "Beneficiary", who: "You and the beneficiary", lab: "off", done: function () { return !!(S.proj.benef && S.proj.benefAgreed); },
+      d: "The beneficiary must be a school, religious group, or community organization, not Scouting America or a business. Meet with them and confirm they want the project." },
+    { t: "Proposal approved", who: "Beneficiary, Scoutmaster, unit committee representative, council Eagle coordinator", lab: "off", done: function () { return approvalsDone() === 4; },
+      d: "Write the proposal yourself in the current workbook, filling it in front to back, then get all four signatures. In Crossroads of the West, the council Eagle coordinator for Silver Sage District gives the council approval. Don't start any project work before this." },
+    { t: "Project plan", who: "You write it; beneficiary and Scoutmaster approve it", lab: "off", done: function () { return !!S.proj.planDone; },
+      d: "Work out materials, volunteers, schedule, budget, permits, and safety in the workbook's plan section. Under the 2026 workbook (and for every Scout from January 1, 2027), the beneficiary and Scoutmaster must approve the plan before work begins. If you'll fundraise, get the fundraising application (Appendix D) approved first." },
+    { t: "Do the project", who: "You lead; volunteers help; at least two registered adults 21+ present", lab: "off", done: function () { return !!S.proj.execDone; },
+      d: "Lead the work. Delegate jobs, keep everyone safe, keep a sign-in sheet, and take photos. At least two registered adults, age 21 or older, must be at every work session. Adapt when things change and write down what changed." },
+    { t: "Final report", who: "You sign and date it; beneficiary and Scoutmaster sign", lab: "off", done: function () { return !!S.proj.reportSigned; },
+      d: "Write the report in the workbook: what happened, what changed, what you learned, and the hours. The project is complete when you finish, sign, and date the report, which must happen before your 18th birthday. Put that same date on page 2 of the Eagle application. The beneficiary's and Scoutmaster's signatures may come after you turn 18." },
+    { t: "Eagle application", who: "You, your unit advancement coordinator, the council office", lab: "loc", done: function () { return !!S.dash.appSent; },
+      d: "Crossroads of the West: fill in the whole application, including references. Your unit advancement coordinator helps assemble the packet and submits the application to the council office for verification, in person or by email. Then the workbook, application, verification, reference letters, and your statement go to your district's council advancement vice chair." },
+    { t: "Board of review", who: "A council advancement committee member schedules it; 3–6 adults, all 21+", lab: "off", done: function () { return !!S.dash.board; },
+      d: "A conversation about your experience, growth, and readiness, usually 30 to 45 minutes. It's held only after the council verifies your application, and it can't be postponed because references didn't respond. It may be held up to 24 months after your 18th birthday. Bring your unit leader and a parent or guardian if you can." }
+  ];
+  var wfSel = -1;
+  function renderWorkflow() {
+    var ol = $("wfSteps"); ol.innerHTML = "";
+    var firstOpen = -1;
+    WF.forEach(function (s, i) { if (firstOpen < 0 && !s.done()) firstOpen = i; });
+    if (wfSel < 0) wfSel = firstOpen < 0 ? WF.length - 1 : firstOpen;
+    WF.forEach(function (s, i) {
+      var li = el("li");
+      var b = el("button", { type: "button", "aria-pressed": String(i === wfSel) });
+      b.className = s.done() ? "done" : (i === firstOpen ? "current" : "");
+      b.appendChild(el("span", { "class": "n" }, "Step " + (i + 1)));
+      b.appendChild(document.createTextNode(s.t));
+      b.addEventListener("click", function () { wfSel = i; renderWorkflow(); });
+      li.appendChild(b); ol.appendChild(li);
+    });
+    var s = WF[wfSel], d = $("wfDetail"); d.innerHTML = "";
+    var h = el("h3", null, "Step " + (wfSel + 1) + ": " + s.t);
+    var labText = { off: "Official", sug: "Suggested", loc: "Check locally" };
+    h.appendChild(el("span", { "class": "lab " + s.lab }, labText[s.lab]));
+    d.appendChild(h);
+    d.appendChild(el("p", null, s.d));
+    var who = el("p", { "class": "muted" }); who.textContent = "Who's involved: " + s.who; d.appendChild(who);
+    d.appendChild(el("p", { "class": s.done() ? "alert ok" : "alert warn" }, s.done() ? "Marked done in your planner or dashboard." : "Not marked done yet."));
+  }
+
+  /* ---------- Dashboard ---------- */
+  function reqStatus() {
+    var life = parseDate(S.plan.pLife), t = today(), b = badgeStats();
+    var activeF = 0, activeTxt = "Enter Life date";
+    if (life) {
+      var need = sixMonthsDays(life), have = Math.max(0, Math.min(need, days(life, t)));
+      activeF = have / need; activeTxt = activeF >= 1 ? "Done" : Math.round(activeF * 100) + "% · " + fmt(addMonths(life, 6));
+    }
+    if (S.plan.pRank !== "Life" && (!life || life > t)) { activeF = 0; activeTxt = "Starts at Life"; }
+    var ld = leadershipDays(life), ln = sixMonthsDays(life), leadF = Math.min(1, ld / ln);
+    if (S.plan.pRank !== "Life" && (!life || life > t)) leadF = 0;
+    var steps = WF.slice(0, 6).filter(function (s) { return s.done(); }).length;
+    return [
+      { n: "1. Active six months as Life", f: activeF, txt: activeTxt },
+      { n: "2. Scout spirit", f: S.dash.spirit ? 1 : 0 },
+      { n: "3. 21 merit badges", f: b.counted / 21, txt: b.counted + " / 21" },
+      { n: "4. Six months of leadership", f: leadF, txt: leadF >= 1 ? "Done" : ld + " / " + ln + " days" },
+      { n: "5. Eagle project", f: S.proj.reportSigned ? 1 : steps / 6, txt: S.proj.reportSigned ? "Done" : steps + " of 6 steps" },
+      { n: "6. Scoutmaster conference", f: S.dash.smc ? 1 : 0 },
+      { n: "7. Board of review", f: S.dash.board ? 1 : 0 }
+    ];
+  }
+  function updateDashboard() {
+    var rs = reqStatus(), sum = 0, ul = $("dashReqs"); ul.innerHTML = "";
+    rs.forEach(function (r) {
+      sum += r.f;
+      var li = el("li"); li.appendChild(el("span", null, r.n));
+      var cls = r.f >= 1 ? "pill done" : (r.f > 0 ? "pill prog" : "pill");
+      li.appendChild(el("span", { "class": cls }, r.f >= 1 ? "Done" : (r.txt || "Not yet")));
+      ul.appendChild(li);
+    });
+    var pct = Math.round(sum / rs.length * 100);
+    $("dashPct").textContent = pct + "%"; $("dashBar").style.width = pct + "%";
+
+    var life = parseDate(S.plan.pLife), ld = leadershipDays(life), ln = sixMonthsDays(life);
+    var ls = $("leadSummary");
+    if (!S.lead.length) { ls.className = "alert warn"; ls.textContent = "Add your leadership positions to track requirement 4."; }
+    else if (!life) { ls.className = "alert warn"; ls.textContent = "Enter your Life date above so only time after Life counts."; }
+    else if (ld >= ln) { ls.className = "alert ok"; ls.textContent = "Leadership requirement met: " + ld + " days served since Life (" + ln + " needed)."; }
+    else { ls.className = "alert warn"; ls.textContent = ld + " of " + ln + " days served since Life. If you keep serving, you'll reach six months on " + fmt(addDays(today(), ln - ld)) + "."; }
+
+    var box = $("dashAlerts"); box.innerHTML = "";
+    alerts().forEach(function (a) { box.appendChild(el("div", { "class": "alert " + a[0] }, a[1])); });
+  }
+
+  function alerts() {
+    var out = [], life = parseDate(S.plan.pLife), bday = parseDate(S.plan.pBday), t = today();
+    if (S.plan.pRank === "Star") out.push(["warn", "First goal: earn Life. The six-month clocks and the Eagle project start then."]);
+    if (!bday) out.push(["warn", "Enter your 18th birthday to see your deadline."]);
     if (bday) {
-      var deadline = dayBefore(bday);
-      var days = Math.round((bday - new Date()) / 86400000);
-      alert(days < 0 ? "bad" : "ok", "Requirements 1–6 must be done by " + fmt(deadline) + (days >= 0 ? " (" + days + " days from today)." : "."));
+      var deadline = addDays(bday, -1), left = days(t, bday);
+      out.push([left < 0 ? "bad" : (left < 180 ? "warn" : "ok"), "Requirements 1–6 must be done by " + fmt(deadline) + (left >= 0 ? " (" + left + " days from today)." : ".")]);
+      if (!S.proj.reportSigned && left >= 0) out.push([left < 120 ? "bad" : "warn", "Your Eagle project report must be finished, signed, and dated by you before your 18th birthday."]);
       if (life) {
         var earliest = addMonths(life, 6);
-        if (earliest >= bday) alert("bad", "Six months after your Life date is " + fmt(earliest) + ", after your 18th birthday. Talk to your Scoutmaster now.");
-        else alert("ok", "Earliest date you can finish the six-month requirements: " + fmt(earliest) + ".");
+        if (earliest >= bday) out.push(["bad", "Six months after your Life date is " + fmt(earliest) + ", after your 18th birthday. Talk to your Scoutmaster now."]);
+        var ld = leadershipDays(life), ln = sixMonthsDays(life);
+        if (ld < ln && days(t, bday) < ln - ld) out.push(["bad", "Even serving every day from now, you won't reach six months of leadership before your birthday. Talk to your Scoutmaster."]);
+        else if (ld < ln && S.lead.every(function (p) { return p.end && parseDate(p.end) < t; })) out.push(["warn", "You don't have a current leadership position. Ask your Scoutmaster about one."]);
       }
-      ["pBadges", "pProposal", "pProject", "pApp"].forEach(function (k) {
-        var d = parseDate(plan[k]);
-        if (d && d >= bday) alert("bad", labelFor(k) + " is on or after your 18th birthday.");
+      REQUIRED.forEach(function (b) {
+        if (b.weeks && S.badges[b.id] !== "done") {
+          var w = Math.floor(left / 7);
+          if (left >= 0 && w < b.weeks + 4) out.push([w < b.weeks ? "bad" : "warn", b.name + " needs about " + b.weeks + " weeks of tracking, and you have about " + w + " weeks left." + (S.badges[b.id] === "prog" ? " Keep going and finish it." : " Start it now.")]);
+        }
+      });
+      [["pBadges", "Merit badges"], ["pProposal", "Proposal approval"], ["pProject", "Project"], ["pApp", "Application"]].forEach(function (x) {
+        var d = parseDate(S.plan[x[0]]); if (d && d >= bday) out.push(["bad", "Your target date for: " + x[1] + " is on or after your 18th birthday."]);
       });
     }
-    if (plan.pRank === "Star") alert("ok", "First goal: earn Life. The six-month clocks start then.");
-    renderTimeline(life, bday);
+    var pp = parseDate(S.plan.pProposal), pj = parseDate(S.plan.pProject);
+    if (pp && pj && pj < pp) out.push(["warn", "Your project date is before your proposal approval date. Approval has to come first."]);
+    if ((S.proj.execDone || pj && pj <= t) && approvalsDone() < 4 && !S.proj.reportSigned) out.push(["bad", "Project work shouldn't start until all four proposal approvals are signed."]);
+    if (S.proj.fundNeeded && !parseDate(S.proj.apFund) && S.proj.execDone) out.push(["warn", "You planned to fundraise but haven't recorded a fundraising approval."]);
+    if (!out.some(function (a) { return a[0] !== "ok"; })) out.push(["ok", "Nothing urgent. Keep going."]);
+    return out;
   }
-  function labelFor(k) { var l = document.querySelector('label[for="' + k + '"]'); return l ? l.textContent.replace("Target: ", "Target date for ") : k; }
 
-  function renderTimeline(life, bday) {
-    var ul = $("timeline"); ul.innerHTML = "";
+  /* ---------- Timeline ---------- */
+  function renderTimeline() {
+    var life = parseDate(S.plan.pLife), bday = parseDate(S.plan.pBday), ul = $("timeline"); ul.innerHTML = "";
     var steps = [
       [0, "adv", "Earn Life. Start a leadership position. Start Personal Fitness, Personal Management, and Family Life if not done."],
       [0, "proj", "Talk to possible beneficiaries. Pick a need."],
@@ -641,59 +1057,190 @@
       var w = el("span", { "class": "when" }, when);
       w.appendChild(el("span", { "class": "tag " + s[1] }, tagName[s[1]]));
       li.appendChild(w); li.appendChild(document.createTextNode(s[2]));
-      if (life && bday && addMonths(life, s[0]) >= bday) li.style.color = "var(--bad)";
+      if (life && bday && addMonths(life, s[0]) >= bday) { li.className = "late"; li.appendChild(el("strong", null, " (after your 18th birthday)")); }
       ul.appendChild(li);
     });
   }
 
-  FIELDS.forEach(function (k) {
-    var f = $(k);
-    if (plan[k] !== undefined) f.value = plan[k];
-    f.addEventListener("input", function () { plan[k] = f.value; store.set("plan", plan); updatePlan(); });
-    f.addEventListener("change", function () { plan[k] = f.value; store.set("plan", plan); updatePlan(); });
+  /* ---------- Planner messages ---------- */
+  function updatePlannerMsgs() {
+    var q = countChecks("proj", QUAL), qm = $("qualMsg");
+    if (q === QUAL.length) { qm.className = "alert ok"; qm.textContent = "All " + QUAL.length + " checked. You're ready to talk to your Scoutmaster about a proposal."; }
+    else { qm.className = "alert warn"; qm.textContent = q + " of " + QUAL.length + " checked. Rework the idea or talk to your Scoutmaster about the unchecked ones."; }
+    var a = approvalsDone(), am = $("apMsg");
+    if (a === 4) { am.className = "alert ok"; am.textContent = "All four approvals recorded. Next: the detailed plan."; }
+    else { am.className = "alert warn"; am.textContent = a + " of 4 approvals recorded. Don't start project work yet."; }
+    $("fundRow").style.display = S.proj.fundNeeded ? "" : "none";
+    $("budgetTotal").textContent = "Total: $" + budgetTotal().toFixed(2);
+  }
+
+  /* ---------- Quiz ---------- */
+  var SCENARIOS = [
+    { q: "Plan and lead a crew of volunteers to build and install six trail-information signs the city parks department asked for.", a: true, why: "A real need from an eligible beneficiary, with planning and leadership of others." },
+    { q: "Run a car wash and give the money to the local animal shelter.", a: false, why: "Fundraising for another organization isn't an Eagle project. Fundraising is only allowed to pay for your own project." },
+    { q: "Spend 120 hours by yourself repainting your church's fence.", a: false, why: "Hours don't make an Eagle project. You must lead others, and routine maintenance done alone doesn't qualify." },
+    { q: "Organize a science night for an elementary school: design five stations, train teen volunteers, and run the event.", a: true, why: "Projects don't have to be construction. This has planning, development, and leadership." },
+    { q: "Build new storage shelves for your troop's equipment trailer.", a: false, why: "The beneficiary can't be Scouting America, including your own unit." },
+    { q: "Build a display stand for a local restaurant.", a: false, why: "Projects may not benefit a business." },
+    { q: "Lead volunteers to collect, sort, and deliver 800 books to a school library that asked for help, then set up a reading corner.", a: true, why: "Collections can qualify when the Scout plans and leads the whole effort to meet a real need." },
+    { q: "Pull weeds at the city park every Saturday for a month with your family.", a: false, why: "Routine maintenance with little planning. It could become a project as a planned habitat restoration with replanting and volunteer crews." },
+    { q: "Plan a county cemetery records project: lead volunteers to photograph and record 400 headstones for the historical society.", a: true, why: "Historical documentation for an eligible group, with clear leadership." }
+  ];
+  function renderQuiz() {
+    var box = $("quizList"); box.innerHTML = "";
+    SCENARIOS.forEach(function (s, i) {
+      var d = el("div", { "class": "scenario" });
+      d.appendChild(el("div", { "class": "q" }, (i + 1) + ". " + s.q));
+      var row = el("div", { "class": "row" });
+      var yes = el("button", { type: "button" }, "Qualifies");
+      var no = el("button", { type: "button", "class": "ghost" }, "Doesn't qualify");
+      var fb = el("div", { "class": "fb" });
+      function show() {
+        if (S.quiz[i] === undefined) { d.className = "scenario"; return; }
+        var ok = S.quiz[i] === s.a;
+        d.className = "scenario " + (ok ? "right" : "wrong");
+        fb.textContent = (ok ? "Correct. " : "Not quite. ") + (s.a ? "It qualifies. " : "It doesn't qualify. ") + s.why;
+      }
+      function pick(v) { S.quiz[i] = v; save("quiz"); show(); }
+      yes.addEventListener("click", function () { pick(true); });
+      no.addEventListener("click", function () { pick(false); });
+      row.appendChild(yes); row.appendChild(no);
+      d.appendChild(row); d.appendChild(fb);
+      box.appendChild(d); show();
+    });
+  }
+  function updateScore() {
+    var tried = 0, right = 0;
+    SCENARIOS.forEach(function (s, i) { if (S.quiz[i] !== undefined) { tried++; if (S.quiz[i] === s.a) right++; } });
+    $("quizScore").textContent = right + " / " + tried + " correct";
+  }
+  $("quizReset").addEventListener("click", function () { S.quiz = {}; save("quiz"); renderQuiz(); });
+
+  /* ---------- Board of review ---------- */
+  var BOARD = {
+    "Scouting experience": ["What has been your most meaningful experience in Scouting?", "Which campout or trip do you remember most, and why?"],
+    "Leadership": ["What is the difference between a leader and a boss?", "Tell us about a time a group you led didn't cooperate. What did you do?"],
+    "Your project": ["Why did you choose your Eagle project?", "How did you recruit and organize your volunteers?", "What went wrong during your project, and how did you handle it?", "What would you do differently next time?"],
+    "Character": ["Which point of the Scout Law is hardest for you to live?", "How do you live the Scout Oath when no one is watching?"],
+    "Duty to God": ["How has your understanding of duty to God grown?"],
+    "Growth and future": ["How are you different from when you joined Scouts?", "How will you keep serving others after Eagle?", "What advice would you give a new Scout?", "What does becoming an Eagle Scout mean to you?"]
+  };
+  var cat = $("boardCat");
+  cat.appendChild(el("option", { value: "" }, "Any topic"));
+  Object.keys(BOARD).forEach(function (k) { cat.appendChild(el("option", { value: k }, k)); });
+  var lastQ = "";
+  $("boardNext").addEventListener("click", function () {
+    var pool = [];
+    Object.keys(BOARD).forEach(function (k) { if (!cat.value || cat.value === k) BOARD[k].forEach(function (q) { pool.push(q); }); });
+    if (pool.length > 1) pool = pool.filter(function (q) { return q !== lastQ; });
+    lastQ = pool[Math.floor(Math.random() * pool.length)];
+    $("boardQ").textContent = lastQ;
   });
-  if (!plan.pRank) plan.pRank = $("pRank").value;
-  updatePlan();
+  Object.keys(BOARD).forEach(function (k) {
+    $("boardAll").appendChild(el("h3", null, k));
+    var ul = el("ul"); BOARD[k].forEach(function (q) { ul.appendChild(el("li", null, q)); }); $("boardAll").appendChild(ul);
+  });
+
+  /* ---------- Packet ---------- */
+  var PACKET = [
+    ["p_app", "Eagle Scout Rank Application filled in completely, including the references section", "Dates checked against Scoutbook; project completion date on page 2 matches your report"],
+    ["p_env", "Reference letter requests handed out", "Stamped envelopes addressed to your district's council advancement vice chair, your name on the back, given to each reference"],
+    ["p_verify", "Application verified by the council office", "Your unit advancement coordinator submits it, in person or by email"],
+    ["p_workbook", "Completed project workbook", "Proposal, plan, and report filled out completely, with every signature in the report section"],
+    ["p_statement", "Statement of your goals (ambitions and life purpose)", "Plus a list of positions held in religious groups, schools, camps, and community organizations"],
+    ["p_letters", "Reference letters", "Sent straight to the vice chair; your board won't be held up waiting for them"],
+    ["p_submit", "Everything sent to your district's council advancement vice chair", "Workbook, application, council verification, letters, and statement"],
+    ["p_copies", "Copies of everything for yourself", "Suggested"]
+  ];
+  makeChecks("packetList", "packet", PACKET);
+  function countPacket() { $("packetCount").textContent = countChecks("packet", PACKET) + " / " + PACKET.length; }
+
+  /* ---------- Save, export, import, print ---------- */
+  function flash(t) { document.querySelectorAll(".act-msg").forEach(function (m) { m.textContent = t; }); setTimeout(function () { document.querySelectorAll(".act-msg").forEach(function (m) { m.textContent = ""; }); }, 3000); }
+  function exportData() {
+    var data = {}; Object.keys(KEYS).forEach(function (k) { data[KEYS[k]] = S[k]; });
+    return { app: "trail-to-eagle", version: 2, exported: new Date().toISOString(), data: data };
+  }
+  document.querySelectorAll(".act-export").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var blob = new Blob([JSON.stringify(exportData(), null, 2)], { type: "application/json" });
+      var a = el("a", { href: URL.createObjectURL(blob), download: "trail-to-eagle-progress-" + new Date().toISOString().slice(0, 10) + ".json" });
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      flash("Exported. Keep the file somewhere safe.");
+    });
+  });
+  document.querySelectorAll(".act-import").forEach(function (b) { b.addEventListener("click", function () { $("importFile").value = ""; $("importFile").click(); }); });
+  $("importFile").addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    if (f.size > 1000000) { flash("That file is too large to be a progress file."); return; }
+    var r = new FileReader();
+    r.onload = function () {
+      var obj; try { obj = JSON.parse(r.result); } catch (e) { flash("That file isn't a valid progress file."); return; }
+      if (!isObj(obj) || obj.app !== "trail-to-eagle" || !isObj(obj.data)) { flash("That file isn't a Trail to Eagle progress file."); return; }
+      if (!confirm("Replace what's on this page with the imported progress?")) return;
+      var allowed = {}; Object.keys(KEYS).forEach(function (k) { allowed[KEYS[k]] = true; });
+      clearAll();
+      Object.keys(obj.data).forEach(function (k) { if (allowed[k]) store.set(k, obj.data[k]); });
+      location.reload();
+    };
+    r.readAsText(f);
+  });
+  function clearAll() { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(PREFIX) === 0) localStorage.removeItem(k); }); }
+  document.querySelectorAll(".act-clear").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (!confirm("Clear all your progress on this device? Export first if you want to keep it.")) return;
+      clearAll(); location.reload();
+    });
+  });
+  document.querySelectorAll(".act-print").forEach(function (b) {
+    b.addEventListener("click", function () { document.body.classList.add("print-mine"); window.print(); });
+  });
+  window.addEventListener("afterprint", function () { document.body.classList.remove("print-mine"); });
 
   function planText() {
-    var lines = ["My Trail to Eagle plan", ""];
-    lines.push("Name: " + (plan.pName || ""));
-    lines.push("Current rank: " + (plan.pRank || ""));
-    lines.push("Life date: " + fmt(parseDate(plan.pLife)));
-    if (plan.pBday) lines.push("Finish requirements 1–6 by: " + fmt(dayBefore(parseDate(plan.pBday))));
-    lines.push("");
-    lines.push("Merit badges done: " + fmt(parseDate(plan.pBadges)));
-    lines.push("Proposal approved: " + fmt(parseDate(plan.pProposal)));
-    lines.push("Project carried out: " + fmt(parseDate(plan.pProject)));
-    lines.push("Application turned in: " + fmt(parseDate(plan.pApp)));
-    lines.push("");
-    var req = REQUIRED.filter(function (b) { return !badges[b.id]; }).map(function (b) { return b.name; });
-    lines.push("Required merit badges still to earn: " + (req.length ? req.join(", ") : "none"));
-    var elec = Math.max(0, 8 - (store.get("electives", 0) || 0));
-    lines.push("Electives still needed: " + elec);
-    lines.push("");
-    lines.push("My next step: " + (plan.pFirst || ""));
-    return lines.join("\n");
+    var b = badgeStats(), life = parseDate(S.plan.pLife), bday = parseDate(S.plan.pBday);
+    var L = ["My Trail to Eagle plan", ""];
+    L.push("Name: " + (S.plan.pName || "")); L.push("Current rank: " + (S.plan.pRank || ""));
+    L.push("Life date: " + fmt(life));
+    if (bday) L.push("Finish requirements 1–6 by: " + fmt(addDays(bday, -1)));
+    L.push("", "Requirements:");
+    reqStatus().forEach(function (r) { L.push("  " + r.n + ": " + (r.f >= 1 ? "done" : (r.txt || "not yet"))); });
+    L.push("", "Required merit badges still to earn: " + (REQUIRED.filter(function (x) { return S.badges[x.id] !== "done"; }).map(function (x) { return x.name + (S.badges[x.id] === "prog" ? " (in progress)" : ""); }).join(", ") || "none"));
+    L.push("Electives still needed: " + Math.max(0, 8 - b.elecDone));
+    if (S.lead.length) { L.push("", "Leadership:"); S.lead.forEach(function (p) { L.push("  " + (p.name || "Position") + ": " + fmt(parseDate(p.start)) + " to " + (p.end ? fmt(parseDate(p.end)) : "now")); }); }
+    L.push("", "Project: " + (S.proj.idea || "not chosen yet"));
+    if (S.proj.benef) L.push("Beneficiary: " + S.proj.benef);
+    L.push("Proposal approvals: " + approvalsDone() + " of 4");
+    L.push("", "Target dates:");
+    L.push("  Merit badges done: " + fmt(parseDate(S.plan.pBadges)));
+    L.push("  Proposal approved: " + fmt(parseDate(S.plan.pProposal)));
+    L.push("  Project carried out: " + fmt(parseDate(S.plan.pProject)));
+    L.push("  Application turned in: " + fmt(parseDate(S.plan.pApp)));
+    L.push("", "My next step: " + (S.plan.pFirst || ""));
+    return L.join("\n");
   }
-  $("planCopy").addEventListener("click", function () {
-    var t = planText(), msg = $("copyMsg");
-    function done() { msg.textContent = "Copied."; setTimeout(function () { msg.textContent = ""; }, 2500); }
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback);
-    else fallback();
-    function fallback() {
-      var ta = el("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); done(); } catch (e) { msg.textContent = "Copy failed. Select and copy by hand."; }
-      document.body.removeChild(ta);
-    }
+  document.querySelectorAll(".act-copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var t = planText();
+      function done() { flash("Copied."); }
+      function fallback() {
+        var ta = el("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) { flash("Copy failed. Select and copy by hand."); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+    });
   });
-  $("planPrint").addEventListener("click", function () { window.print(); });
-  $("planClear").addEventListener("click", function () {
-    if (!confirm("Clear your plan on this device?")) return;
-    plan = { pRank: "Star" }; store.set("plan", plan);
-    FIELDS.forEach(function (k) { $(k).value = plan[k] || ""; });
-    $("pRank").value = "Star"; updatePlan();
-  });
+
+  /* ---------- Refresh everything that's computed ---------- */
+  function refresh() {
+    updateBadges(); updatePlannerMsgs(); updateDashboard(); renderWorkflow(); renderTimeline(); updateScore(); countPacket();
+  }
+  renderRequired(); renderElectives(); renderLead(); renderBudget(); renderQuiz();
+  refresh();
+  window.__t2e = { S: S, planText: planText, exportData: exportData, leadershipDays: leadershipDays, alerts: alerts };
 })();
 </script>
 </body>
