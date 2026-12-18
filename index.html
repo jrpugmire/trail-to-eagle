@@ -63,6 +63,9 @@
   textarea { min-height: 4.5rem; resize: vertical; }
   .scenario { border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem 1rem; margin: .7rem 0; }
   .scenario .q { font-weight: 600; margin-bottom: .5rem; }
+  .scenario button.choice:hover { background: var(--accent-soft); }
+  .scenario button.choice.picked { background: var(--accent); color: #fff; }
+  .scenario button.choice.picked::before { content: "✓ "; }
   .scenario .fb { margin-top: .6rem; padding: .6rem .8rem; border-radius: 8px; display: none; }
   .scenario.right .fb { display: block; background: var(--accent-soft); }
   .scenario.wrong .fb { display: block; background: var(--bad-soft); }
@@ -497,7 +500,7 @@
   <ul>
     <li>Three to six board members, all at least 21. Eagle boards usually run 30 to 45 minutes.</li>
     <li>It's held only after the council verifies your application. In Crossroads of the West, a council advancement committee member schedules and runs it.</li>
-    <li>Bring your unit leader and a parent or guardian if you can.</li>
+    <li><strong>Who's in the room:</strong> parents and guardians shouldn't attend the board in any capacity. If they insist after being counseled, they must be allowed to observe. Your unit leader may stay, but only to observe, not to take part (<em>Guide to Advancement</em> 8.0.1.0). <span class="lab off">Official</span> Crossroads of the West encourages your unit leader and parents to come with you, for support before and after. <span class="lab loc">Council procedure</span></li>
   </ul>
   <h3>Practice questions <span class="lab sug">Suggested</span></h3>
   <p class="muted">These are practice questions, not an official list. Answer honestly in your own words; don't memorize scripts.</p>
@@ -931,7 +934,7 @@
     { t: "Eagle application", who: "You, your unit advancement coordinator, the council office", lab: "loc", done: function () { return !!S.dash.appSent; },
       d: "Crossroads of the West: fill in the whole application, including references. Your unit advancement coordinator helps assemble the packet and submits the application to the council office for verification, in person or by email. Then the workbook, application, verification, reference letters, and your statement go to your district's council advancement vice chair." },
     { t: "Board of review", who: "A council advancement committee member schedules it; 3–6 adults, all 21+", lab: "off", done: function () { return !!S.dash.board; },
-      d: "A conversation about your experience, growth, and readiness, usually 30 to 45 minutes. It's held only after the council verifies your application, and it can't be postponed because references didn't respond. It may be held up to 24 months after your 18th birthday. Bring your unit leader and a parent or guardian if you can." }
+      d: "A conversation about your experience, growth, and readiness, usually 30 to 45 minutes. It's held only after the council verifies your application, and it can't be postponed because references didn't respond. It may be held up to 24 months after your 18th birthday. Your unit leader may sit in only to observe. Parents and guardians shouldn't attend the board itself; if they insist after being counseled, they may observe (Guide to Advancement 8.0.1.0)." }
   ];
   var wfSel = -1;
   function renderWorkflow() {
@@ -1092,10 +1095,12 @@
       var d = el("div", { "class": "scenario" });
       d.appendChild(el("div", { "class": "q" }, (i + 1) + ". " + s.q));
       var row = el("div", { "class": "row" });
-      var yes = el("button", { type: "button" }, "Qualifies");
-      var no = el("button", { type: "button", "class": "ghost" }, "Doesn't qualify");
+      var yes = el("button", { type: "button", "class": "ghost choice", "aria-pressed": "false" }, "Qualifies");
+      var no = el("button", { type: "button", "class": "ghost choice", "aria-pressed": "false" }, "Doesn't qualify");
       var fb = el("div", { "class": "fb" });
       function show() {
+        yes.classList.toggle("picked", S.quiz[i] === true); yes.setAttribute("aria-pressed", String(S.quiz[i] === true));
+        no.classList.toggle("picked", S.quiz[i] === false); no.setAttribute("aria-pressed", String(S.quiz[i] === false));
         if (S.quiz[i] === undefined) { d.className = "scenario"; return; }
         var ok = S.quiz[i] === s.a;
         d.className = "scenario " + (ok ? "right" : "wrong");
